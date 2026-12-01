@@ -1,16 +1,27 @@
 {% assign persons = include.persons | split: ", " %}
-{% for person in persons %}
-  {% capture query %} item.title contains '{{ person | remove: 'Dr.' | remove: 'Prof.' | remove: '*' | remove: '<sup>†</sup>' | escape | strip }}'{% endcapture %}
-  {% assign found_person = site.people | where_exp:"item", query | first %}
-  {% if found_person != nil %}
-    <a href="{{ found_person.url | relative_url}}">{{person}}</a>{% unless forloop.last %},&nbsp;{% endunless %}
-  {% else %}
-    {% capture query %} item.name contains '{{ person | remove: 'Dr.' | remove: 'Prof.' | remove: '*' | remove: '<sup>†</sup>' | escape | strip }}'{% endcapture %}
-    {% assign found_person = site.data.externals | where_exp:"item", query | first %}
-    {% if found_person != nil %}
-      <a href="{{ found_person.url}}">{{person}}</a>{% unless forloop.last %},&nbsp;{% endunless %}
-    {% else %}
-      {{person}}{% unless forloop.last %},&nbsp;{% endunless %}
-    {% endif %}
-  {% endif %}
+{% assign candidates = site.people | concat: site.data.externals -%}
+{% for person in persons -%}
+  {% assign lookup_name = person | remove: 'Dr.' | remove: 'Prof.' | remove: '*' | remove: '<sup>†</sup>' | strip -%}
+  {% assign lookup_slug = lookup_name | slugify: 'latin' -%}
+  {% assign found_person = nil -%}
+  {% for candidate in candidates -%}
+    {% assign candidate_name = candidate.title | default: candidate.name -%}
+    {% if lookup_name != empty and candidate_name contains lookup_name -%}
+      {% assign found_person = candidate -%}
+      {% break -%}
+    {% elsif found_person == nil and lookup_slug != empty -%}
+      {% assign candidate_slug = candidate_name | slugify: 'latin' -%}
+      {% if candidate_slug contains lookup_slug -%}
+        {% assign found_person = candidate -%}
+      {% endif -%}
+    {% endif -%}
+  {% endfor -%}
+  {% if found_person -%}
+    <a href="{{ found_person.url | relative_url }}">{{ person }}</a>
+  {%- else -%}
+    {{ person }}
+  {%- endif -%}
+  {% unless forloop.last -%}
+    ,&nbsp;
+  {% endunless -%}
 {% endfor %}
