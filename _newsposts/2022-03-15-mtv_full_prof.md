@@ -7,4 +7,4 @@ image: martin-full-prof.jpg
 ---
 
 
-[]() Professor Martin Vechev was appointed Full Professor of Computer Science in the Department of Computer Science. His achievements in a number of areas are globally regarded as groundbreaking.
+[]() Professor [Martin Vechev](/people/martin) was appointed Full Professor of Computer Science in the Department of Computer Science. His achievements in a number of areas are globally regarded as groundbreaking.
