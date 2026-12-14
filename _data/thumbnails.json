@@ -5763,6 +5763,26 @@
     ],
     "width": 3200
   },
+  "/assets/media/aiweekly_watermarks.png": {
+    "digest": "bbc1851fcbb1e94f",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/bbc1851fcbb1e94f-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/bbc1851fcbb1e94f-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/bbc1851fcbb1e94f-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/bbc1851fcbb1e94f-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
   "/assets/media/chatprotect_news.png": {
     "digest": "0d98f5aaa2024c56",
     "height": 315,
@@ -5959,6 +5979,46 @@
     ],
     "width": 764
   },
+  "/assets/media/eth_honeyval.png": {
+    "digest": "dde77b2e4d3e92a3",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/dde77b2e4d3e92a3-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/dde77b2e4d3e92a3-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/dde77b2e4d3e92a3-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/dde77b2e4d3e92a3-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
+  "/assets/media/eth_regulations.png": {
+    "digest": "f3065ffa2c94dcab",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/f3065ffa2c94dcab-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/f3065ffa2c94dcab-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/f3065ffa2c94dcab-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/f3065ffa2c94dcab-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
   "/assets/media/fixedcode.png": {
     "digest": "e01069553ee76fd1",
     "height": 846,
@@ -6083,6 +6143,26 @@
     ],
     "width": 1267
   },
+  "/assets/media/iclr_agentsmd.png": {
+    "digest": "0228716ab5b6b328",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/0228716ab5b6b328-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/0228716ab5b6b328-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/0228716ab5b6b328-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/0228716ab5b6b328-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
   "/assets/media/icml2025.jpg": {
     "digest": "ab711b6955530d71",
     "height": 625,
@@ -6102,6 +6182,26 @@
       }
     ],
     "width": 887
+  },
+  "/assets/media/icml2026.png": {
+    "digest": "a9522c5348f0af7e",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/a9522c5348f0af7e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a9522c5348f0af7e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a9522c5348f0af7e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a9522c5348f0af7e-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
   },
   "/assets/media/invariant_snyk.png": {
     "digest": "21be23dc82aa1ea2",
@@ -6379,6 +6479,26 @@
     ],
     "width": 887
   },
+  "/assets/media/nature_brokenmath.png": {
+    "digest": "df9e112d8808c587",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/df9e112d8808c587-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/df9e112d8808c587-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/df9e112d8808c587-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/df9e112d8808c587-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
   "/assets/media/neurips2026.png": {
     "digest": "8ec11f1ff5c613ea",
     "height": 900,
@@ -6547,6 +6667,26 @@
     ],
     "width": 764
   },
+  "/assets/media/straitstimes_privacy.png": {
+    "digest": "769746e97f7a8bf1",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/769746e97f7a8bf1-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/769746e97f7a8bf1-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/769746e97f7a8bf1-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/769746e97f7a8bf1-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
   "/assets/media/tg-doctoral-awards.jpg": {
     "digest": "6a3f6c24663e3cb1",
     "height": 382,
@@ -6663,21 +6803,21 @@
     ],
     "width": 1200
   },
-  "/assets/media/wired_logo.png": {
-    "digest": "81840fd2d7d11a73",
+  "/assets/media/wired_humanlean.png": {
+    "digest": "567e66e1ceb3408f",
     "height": 900,
-    "src": "/assets/generated/thumbnails/81840fd2d7d11a73-640.webp",
+    "src": "/assets/generated/thumbnails/567e66e1ceb3408f-640.webp",
     "variants": [
       {
-        "url": "/assets/generated/thumbnails/81840fd2d7d11a73-320.webp",
+        "url": "/assets/generated/thumbnails/567e66e1ceb3408f-320.webp",
         "width": 320
       },
       {
-        "url": "/assets/generated/thumbnails/81840fd2d7d11a73-640.webp",
+        "url": "/assets/generated/thumbnails/567e66e1ceb3408f-640.webp",
         "width": 640
       },
       {
-        "url": "/assets/generated/thumbnails/81840fd2d7d11a73-1200.webp",
+        "url": "/assets/generated/thumbnails/567e66e1ceb3408f-1200.webp",
         "width": 1200
       }
     ],
