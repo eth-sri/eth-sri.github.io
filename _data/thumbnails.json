@@ -6379,6 +6379,46 @@
     ],
     "width": 887
   },
+  "/assets/media/neurips2026.png": {
+    "digest": "8ec11f1ff5c613ea",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/8ec11f1ff5c613ea-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/8ec11f1ff5c613ea-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/8ec11f1ff5c613ea-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/8ec11f1ff5c613ea-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
+  "/assets/media/openai_watermarks.png": {
+    "digest": "31a515704aecc3ab",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/31a515704aecc3ab-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/31a515704aecc3ab-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/31a515704aecc3ab-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/31a515704aecc3ab-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
   "/assets/media/popl20talk.jpg": {
     "digest": "b4ff52c9b9302198",
     "height": 197,
@@ -6602,6 +6642,46 @@
       }
     ],
     "width": 600
+  },
+  "/assets/media/wired_honeyval.png": {
+    "digest": "aaff02916ff9e23e",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/aaff02916ff9e23e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/aaff02916ff9e23e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/aaff02916ff9e23e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/aaff02916ff9e23e-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
+  "/assets/media/wired_logo.png": {
+    "digest": "81840fd2d7d11a73",
+    "height": 900,
+    "src": "/assets/generated/thumbnails/81840fd2d7d11a73-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/81840fd2d7d11a73-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/81840fd2d7d11a73-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/81840fd2d7d11a73-1200.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
   },
   "/assets/media/wired_privacy_llm.png": {
     "digest": "4cbd36cce5ae9d6b",
