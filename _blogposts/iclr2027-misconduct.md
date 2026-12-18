@@ -148,123 +148,6 @@ excerpt: "This article lists submissions to ICLR 2027 that we suspect were the p
   }
 </style>
 
-<script>
-  (function () {
-    var KEY = "post-scroll:" + location.pathname;
-    var lists = function () { return document.querySelectorAll("details.cases-spoiler"); };
-    // Elements used as scroll landmarks (same set on every load).
-    var marks = function () { return document.querySelectorAll("article.blogpost :is(h2, h3, h4, p, figure, li, summary)"); };
-
-    // Content of a closed <details> still reports a size in some browsers, so check explicitly.
-    function visible(el) {
-      var d = el.closest("details");
-      if (d && !d.open && el.tagName !== "SUMMARY") return false;
-      return !el.checkVisibility || el.checkVisibility();
-    }
-
-    // Open the collapsed list that contains the URL target (a case, or a list itself).
-    function openTarget() {
-      var id = decodeURIComponent(location.hash.slice(1));
-      var el = id && document.getElementById(id);
-      if (!el) return;
-      var d = el.closest("details");
-      if (d && !d.open) {
-        d.open = true;
-      }
-      el.scrollIntoView();
-    }
-
-    // Remember the element at the top of the viewport, the offset into it, and the open lists.
-    function save() {
-      if (restoring) return;
-      var els = marks(), state = { open: [], i: -1, off: 0 };
-      lists().forEach(function (d) { if (d.open) state.open.push(d.id); });
-      for (var i = 0; i < els.length; i++) {
-        if (!visible(els[i])) continue;
-        var r = els[i].getBoundingClientRect();
-        if (r.height > 0 && r.bottom > 0) {
-          state.i = i;
-          state.off = -r.top;
-          break;
-        }
-      }
-      sessionStorage.setItem(KEY, JSON.stringify(state));
-    }
-
-    function restore() {
-      var state = JSON.parse(sessionStorage.getItem(KEY) || "null");
-      if (!state || state.i < 0) return false;
-      state.open.forEach(function (id) {
-        var d = document.getElementById(id);
-        if (d) d.open = true;
-      });
-      var el = marks()[state.i];
-      if (!el) return false;
-      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + state.off);
-      return true;
-    }
-
-    // Keep the URL in sync: opening a list sets #more-cat-N, closing it clears that again.
-    function trackToggles() {
-      lists().forEach(function (d) {
-        d.addEventListener("toggle", function () {
-          var cur = decodeURIComponent(location.hash.slice(1));
-          var curEl = cur && document.getElementById(cur);
-          var inside = curEl && d.contains(curEl);
-          if (d.open && !inside) {
-            history.replaceState(null, "", "#" + d.id);
-          } else if (!d.open && inside) {
-            history.replaceState(null, "", location.pathname + location.search);
-          }
-          save();
-        });
-      });
-    }
-
-    var nav = performance.getEntriesByType("navigation")[0];
-    var returning = nav && (nav.type === "reload" || nav.type === "back_forward");
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-
-    // While restoring, images keep loading and shift the page: re-apply the position on every
-    // size change until the user interacts or 10 s after load. Don't save positions meanwhile.
-    var restoring = false;
-    function startRestoring() {
-      restoring = true;
-      var ro = new ResizeObserver(function () { if (restoring) restore(); });
-      ro.observe(document.body);
-      var stop = function () { restoring = false; ro.disconnect(); };
-      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
-        window.addEventListener(ev, stop, { passive: true, once: true });
-      });
-      window.addEventListener("load", function () {
-        restore();
-        setTimeout(stop, 10000);
-      });
-    }
-
-    window.addEventListener("hashchange", openTarget);
-    document.addEventListener("DOMContentLoaded", function () {
-      trackToggles();
-      if (returning && restore()) {
-        startRestoring();
-      } else {
-        openTarget();
-      }
-      // Save on scroll, and when loading images move content without a scroll event.
-      var pending = false;
-      var scheduleSave = function () {
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(function () { pending = false; save(); });
-      };
-      window.addEventListener("scroll", scheduleSave, { passive: true });
-      new ResizeObserver(scheduleSave).observe(document.body);
-      window.addEventListener("pagehide", save);
-    });
-  })();
-</script>
-
-
 This article lists submissions to ICLR 2027 that we suspect were the product of deliberate academic misconduct. To obtain these results, we used AI assistance to generate heuristics for overlaps in figures, numbers or text that were systematically applied to all submissions. All presented results are flagged by this process and then reviewed by two authors for significance. More details about the process can be found in the [FAQ](#faq).
 
 <p>Below, we highlight one representative case for each of the 6 heuristics, covering <strong>48 submissions</strong> in total, including <strong>4 accepted at ICLR 2027</strong>. All remaining cases are expandable within each category:</p>
@@ -624,7 +507,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <div class="case-block case-spoiler-item" id="case-VzgEv5RS75">
 <span class="case-alias" id="case-Ov5aermY35"></span><h4>ReL-WM: Grounding World Model in Progress-Aware Scene Graphs<a class="case-anchor" href="#case-VzgEv5RS75" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=VzgEv5RS75" target="_blank" rel="noopener">OpenReview #59895</a> <a href="https://openreview.net/forum?id=Ov5aermY35" target="_blank" rel="noopener">OpenReview #60226</a><div class="case-siblings">Related submission(s): #60226 Hawkes-Augmented World Model for Event-Driven Reinforcement Learning</div></div>
-<p>#59895 (ReL-WM) proposes a scene-graph latent world model for robot manipulation. #60226 (Hawkes-WM) is a sibling world-model submission on the same 4 ManiSkill <a href="#ref-maniskill2">[17]</a> tasks.</p>
+<p>#59895 (ReL-WM) proposes a scene-graph latent world model for robot manipulation. #60226 (Hawkes-WM) is a sibling world-model submission on the same 4 ManiSkill <a id="ref-source-maniskill3" href="#ref-maniskill3">[25]</a> tasks.</p>
 <p>ReL-WM Figure 5 and Hawkes-WM Figure 4 show their main success-rate learning curves.</p>
 <p>ReL-WM&#x27;s Pick Cube &quot;Ours&quot; curve (Fig. 5) is Hawkes-WM&#x27;s Place Sphere &quot;Ours&quot; curve (Fig. 4) multiplied by 13/11.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/VzgEv5RS75/t1_figures.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/VzgEv5RS75/t1_figures.webp" alt="ReL-WM Fig. 5 (p. 7) and Hawkes-WM Fig. 4 (p. 8) with Pick Cube and Place Sphere boxed" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -644,8 +527,8 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <div class="case-block case-spoiler-item" id="case-VkZkJ9Pw3Z">
 <span class="case-alias" id="case-ubuVHANoTB"></span><h4>Taming Preconditioner Drift: Unlocking the Potential of Second-Order Optimizers for Federated Learning on Non-IID Data<a class="case-anchor" href="#case-VkZkJ9Pw3Z" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=VkZkJ9Pw3Z" target="_blank" rel="noopener">OpenReview #7981</a> <a href="https://openreview.net/forum?id=ubuVHANoTB" target="_blank" rel="noopener">OpenReview #7985</a><div class="case-siblings">Related submission(s): #7985 FedLore: Communication and Memory Efficient  Federated Learning  via Shared Gradient Low-Rank  Projection</div></div>
-<p>#7981 (FedPAC) studies preconditioner drift in federated second-order optimization (Local SOAP <a id="ref-source-soap" href="#ref-soap">[25]</a>). #7985 (FedLore), submitted 3 min later, studies low-rank federated updates (Local GaLore <a id="ref-source-galore" href="#ref-galore">[26]</a>).</p>
-<p>#7981 Figure 3(a,c) (Local SOAP) and #7985 Figure 1(c,d) (Local GaLore) show their main empirical motivation curves on ViT <a id="ref-source-vit" href="#ref-vit">[27]</a>-Tiny/CIFAR-100: the same 4 drift &amp; accuracy curves.</p>
+<p>#7981 (FedPAC) studies preconditioner drift in federated second-order optimization (Local SOAP <a id="ref-source-soap" href="#ref-soap">[26]</a>). #7985 (FedLore), submitted 3 min later, studies low-rank federated updates (Local GaLore <a id="ref-source-galore" href="#ref-galore">[27]</a>).</p>
+<p>#7981 Figure 3(a,c) (Local SOAP) and #7985 Figure 1(c,d) (Local GaLore) show their main empirical motivation curves on ViT <a id="ref-source-vit" href="#ref-vit">[28]</a>-Tiny/CIFAR-100: the same 4 drift &amp; accuracy curves.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t1_side_by_side.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t1_side_by_side.webp" alt="Intact Fig. 3 of #7981 vs intact Fig. 1 of #7985 FedLore" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>#7985 Fig. 1(c) divides all 4 drift curves from #7981 Fig. 3(a) (y: 0–45) by 44.9 to fit y: 0–1 (non-IID r = 0.994–0.998, wiggle r = 0.88–0.95 vs control 0.29).</p>
 <p>#7985 Fig. 1(d) squeezes the 200-round accuracy curves onto 150 rounds (r ≥ 0.9996, 43.9% peak r119 → r89).</p>
@@ -654,7 +537,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Both state &quot;All results are averaged over 5 runs with seeds 42, 43, 44, 45, 46&quot;.</p>
 <p>The same 4 curves can&#x27;t be both.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t3_captions_claims.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t3_captions_claims.webp" alt="Intact captions and contribution claim from #7981 and #7985" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>The same Dir_0.05 curve also reappears as &quot;Local GaLore&quot; in #7985 Fig. 1(a) (r = 0.997). Separately, #7981 Fig. 1(d–f) is captioned ViT-Tiny but plots ResNet-18 <a id="ref-source-resnet" href="#ref-resnet">[28]</a> runs (likely a mix-up).</p>
+<p>The same Dir_0.05 curve also reappears as &quot;Local GaLore&quot; in #7985 Fig. 1(a) (r = 0.997). Separately, #7981 Fig. 1(d–f) is captioned ViT-Tiny but plots ResNet-18 <a id="ref-source-resnet" href="#ref-resnet">[29]</a> runs (likely a mix-up).</p>
 <p>Neither posted a rebuttal or revision. Both were withdrawn 16s apart on Nov 12.</p>
 <p>Fig. 3 is #7981&#x27;s sole drift-vs-heterogeneity plot, and doubles as another optimizer next door.</p>
 </div>
@@ -669,10 +552,10 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <h3>Towards Hierarchical Invariant Semantics for Inductive Knowledge Graph Reasoning<a class="case-anchor" href="#case-6vvzb6nMSe" aria-label="Link to this case">#</a></h3>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=6vvzb6nMSe" target="_blank" rel="noopener">OpenReview #31498</a></div>
 <p>#31498 (HiKGR) proposes an inductive knowledge-graph reasoning GNN designed to filter out spurious training correlations.</p>
-<p>Table 1 (p. 8) shows its main results, comparing HiKGR against 9 published GNN baselines on 12 inductive KG splits <a id="ref-source-grail" href="#ref-grail">[29]</a> (MRR, Hits@1, Hits@10).</p>
-<p>The table contains results from RED-GNN <a id="ref-source-redgnn" href="#ref-redgnn">[30]</a>, AdaProp <a id="ref-source-adaprop" href="#ref-adaprop">[31]</a>, and KnowFormer <a id="ref-source-knowformer" href="#ref-knowformer">[32]</a> as baselines. Since 83 of 108 cells match published papers, these are likely copied from the respective publication. However, 25 values differ from the published value. Of these, 13 lower a baseline such that its result is worse than HiKGR. No value is changed to be better than HiKGR. This indicates deliberate manipulation of the results to make HiKGR look best.</p>
+<p>Table 1 (p. 8) shows its main results, comparing HiKGR against 9 published GNN baselines on 12 inductive KG splits <a id="ref-source-grail" href="#ref-grail">[30]</a> (MRR, Hits@1, Hits@10).</p>
+<p>The table contains results from RED-GNN <a id="ref-source-redgnn" href="#ref-redgnn">[31]</a>, AdaProp <a id="ref-source-adaprop" href="#ref-adaprop">[32]</a>, and KnowFormer <a id="ref-source-knowformer" href="#ref-knowformer">[33]</a> as baselines. Since 83 of 108 cells match published papers, these are likely copied from the respective publication. However, 25 values differ from the published value. Of these, 13 lower a baseline such that its result is worse than HiKGR. No value is changed to be better than HiKGR. This indicates deliberate manipulation of the results to make HiKGR look best.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t1_table1_vs_knowformer.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t1_table1_vs_knowformer.webp" alt="HiKGR Table 1 (p. 8) vs KnowFormer Table 2 (arXiv 2409.12865, p. 8)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>Look at KnowFormer on FB15k-237 <a id="ref-source-fb15k237" href="#ref-fb15k237">[33]</a> v2. All 3 metrics drop by exact 0.100, just the first digit minus one:</p>
+<p>Look at KnowFormer on FB15k-237 <a id="ref-source-fb15k237" href="#ref-fb15k237">[34]</a> v2. All 3 metrics drop by exact 0.100, just the first digit minus one:</p>
 <ul>
 <li>MRR: 0.532 → 0.432 (HiKGR 0.463)</li>
 <li>Hits@1: 43.3% → 0.333 (HiKGR 0.359)</li>
@@ -691,13 +574,13 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <div class="case-block case-spoiler-item" id="case-D7Pc87gHKB">
 <h4>HaLA: Householder-adapted Linear Attention for Vision Transformers<a class="case-anchor" href="#case-D7Pc87gHKB" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=D7Pc87gHKB" target="_blank" rel="noopener">OpenReview #5626</a></div>
-<p>#5626 (HaLA) proposes a coordinate-free linear attention mechanism built on RAVLT&#x27;s <a id="ref-source-ravlt" href="#ref-ravlt">[34]</a> exact vision backbone, swapping only the feature map (A.9.1).</p>
-<p>HaLA&#x27;s ImageNet <a id="ref-source-imagenet" href="#ref-imagenet">[35]</a>, COCO <a id="ref-source-coco" href="#ref-coco">[36]</a>, and ADE20K <a id="ref-source-ade20k" href="#ref-ade20k">[37]</a> tables show RAVLT baseline numbers, which we compare to RAVLT&#x27;s published paper.</p>
+<p>#5626 (HaLA) proposes a coordinate-free linear attention mechanism built on RAVLT&#x27;s <a id="ref-source-ravlt" href="#ref-ravlt">[35]</a> exact vision backbone, swapping only the feature map (A.9.1).</p>
+<p>HaLA&#x27;s ImageNet <a id="ref-source-imagenet" href="#ref-imagenet">[36]</a>, COCO <a id="ref-source-coco" href="#ref-coco">[37]</a>, and ADE20K <a id="ref-source-ade20k" href="#ref-ade20k">[38]</a> tables show RAVLT baseline numbers, which we compare to RAVLT&#x27;s published paper.</p>
 <p>Across 40 RAVLT cells in HaLA&#x27;s tables: 15 match published, 25 are lower, 0 higher: 12 flipping ties/losses to HaLA wins.</p>
 <p>On ImageNet (Tab. 1), RAVLT-T/B/L drop below HaLA, and RAVLT-S is omitted.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t1_imagenet.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t1_imagenet.webp" alt="HaLA Table 1 vs RAVLT Table 3 on ImageNet-1K" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>On COCO (Tab. 2), RetinaNet RAVLT-T/S drop 1.3–3.1 pts, turning &quot;up to 1.8 APᵇ gains&quot; into +0.2 vs published RAVLT-S (48.5 vs 48.3). App. &quot;RAVLT-L&quot; copies RAVLT-B.</p>
-<p>RAVLT-S is omitted 3× (ImageNet, Mask <a id="ref-source-maskrcnn" href="#ref-maskrcnn">[38]</a> 1×/3×) where it beats/ties HaLA-S. RAVLT-T&#x27;s 1× row is labeled &quot;MPViT-XS&quot; <a id="ref-source-mpvit" href="#ref-mpvit">[39]</a>.</p>
+<p>RAVLT-S is omitted 3× (ImageNet, Mask <a id="ref-source-maskrcnn" href="#ref-maskrcnn">[39]</a> 1×/3×) where it beats/ties HaLA-S. RAVLT-T&#x27;s 1× row is labeled &quot;MPViT-XS&quot; <a id="ref-source-mpvit" href="#ref-mpvit">[40]</a>.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t2_coco.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t2_coco.webp" alt="HaLA Table 2 vs RAVLT Table 6 on COCO" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>ADE20K Tab. 13 copies 4 baselines verbatim from RAVLT Tab. 7: only RAVLT-T drops (47.9→47.5 vs HaLA-T 47.7).</p>
 <p>Across all 40 cells, the 15 exact matches sit where HaLA already wins/ties (e.g., RAVLT-B). Against published ImageNet numbers, HaLA ties at T and loses at S/B/L.</p>
@@ -710,13 +593,13 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <h4>SAPO: Skill-Augmented Policy Optimization<a class="case-anchor" href="#case-JCbLToErpJ" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=JCbLToErpJ" target="_blank" rel="noopener">OpenReview #34726</a></div>
 <p>SAPO trains RL agents to validate skills before storing them. Table 2 (p. 8) evaluates 7 search-QA tasks on Qwen2.5-7B-Instruct <a href="#ref-qwen25">[15]</a>.</p>
-<p>SAPO prints Avg 47.8, while the mean of its 7 cells is 44.7 (+3.1). SkillRL <a id="ref-source-skillrl" href="#ref-skillrl">[40]</a> prints 45.5 vs. mean 42.8 (+2.7). The same average computation is correct for all 8 other rows (±0.15).</p>
+<p>SAPO prints Avg 47.8, while the mean of its 7 cells is 44.7 (+3.1). SkillRL <a id="ref-source-skillrl" href="#ref-skillrl">[41]</a> prints 45.5 vs. mean 42.8 (+2.7). The same average computation is correct for all 8 other rows (±0.15).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t1_table2_avg_check.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t1_table2_avg_check.webp" alt="SAPO Table 2 (p. 8) and Printed Avg vs. 7-cell mean check across all 10 rows" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>In SkillRL (Tab. 2), SkillRL&#x27;s published Avg is 47.1 (mean 47.5), above SAPO&#x27;s true mean 44.7.</p>
 <p>Sec. 5.2 (p. 9): &quot;As shown in Table 2, SAPO achieves the best average performance among the compared methods.&quot;</p>
 <p>(For context, 5/7 SkillRL task cells also differ.)</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t2_skillrl_published_and_claim.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t2_skillrl_published_and_claim.webp" alt="SkillRL Table 2 (arXiv 2602.08234, p. 6), SAPO Sec. 5.2 claim (p. 9), and Search-QA average comparison" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>Table 1 (p. 7) tests ALFWorld <a id="ref-source-alfworld" href="#ref-alfworld">[41]</a> &amp; WebShop <a href="#ref-webshop">[7]</a>. D2Skill&#x27;s <a id="ref-source-d2skill" href="#ref-d2skill">[42]</a> 7 ALFWorld cells copy D2Skill(O3) verbatim, even in D2Skill&#x27;s column order.</p>
+<p>Table 1 (p. 7) tests ALFWorld <a id="ref-source-alfworld" href="#ref-alfworld">[42]</a> &amp; WebShop <a href="#ref-webshop">[7]</a>. D2Skill&#x27;s <a id="ref-source-d2skill" href="#ref-d2skill">[43]</a> 7 ALFWorld cells copy D2Skill(O3) verbatim, even in D2Skill&#x27;s column order.</p>
 <p>Yet WebShop reads 83.4 / 73.4 vs. published 90.1 / 84.4 (v1/v2). 73.4 is D2Skill&#x27;s &quot;w/o skill&quot; bar (Fig. 5). 84.4 beats SAPO&#x27;s 78.1.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t3_table1_vs_d2skill.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t3_table1_vs_d2skill.webp" alt="SAPO Table 1 (p. 7) vs. D2Skill Table 1 (arXiv 2603.28716v2, p. 6) and Fig. 5 (p. 8)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Withdrawn Nov 16 after reviews.</p>
@@ -733,14 +616,14 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=NUkP7guv48" target="_blank" rel="noopener">OpenReview #39341</a></div>
 <p>#39341 (DP-Merging) studies differentially private model merging, combining independently trained DP task models into one multi-task model.</p>
 <p>Tables 1, 2, 4 and Appendix Table 12 show its DP-merging baseline rows, which we compare to published non-private merging tables.</p>
-<p>Appendix Table 12 (Table 11 in the initial PDF) claims CLIP <a href="#ref-clip">[10]</a> ViT <a href="#ref-vit">[27]</a>-B/16 DP runs (ε=4) with <code>±std</code>.</p>
-<p>Its &quot;DP + Weight Averaging&quot; row is AdaMerging&#x27;s <a id="ref-source-adamerging" href="#ref-adamerging">[43]</a> published non-private ViT-B/32 row minus exactly 20.0 in all 8/8 tasks + Avg. Task Arithmetic &amp; TIES <a id="ref-source-ties" href="#ref-ties">[44]</a> are minus 10/20/30.</p>
+<p>Appendix Table 12 (Table 11 in the initial PDF) claims CLIP <a href="#ref-clip">[10]</a> ViT <a href="#ref-vit">[28]</a>-B/16 DP runs (ε=4) with <code>±std</code>.</p>
+<p>Its &quot;DP + Weight Averaging&quot; row is AdaMerging&#x27;s <a id="ref-source-adamerging" href="#ref-adamerging">[44]</a> published non-private ViT-B/32 row minus exactly 20.0 in all 8/8 tasks + Avg. Task Arithmetic &amp; TIES <a id="ref-source-ties" href="#ref-ties">[45]</a> are minus 10/20/30.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/NUkP7guv48/t1_table12_vs_adamerging.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/NUkP7guv48/t1_table12_vs_adamerging.webp" alt="AdaMerging Table 1 (ViT-B/32) vs DP-Merging Table 12 (ViT-B/16)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Same in main Tables 1–2 (p. 7). Table 1&#x27;s &quot;DP + Task Arithmetic&quot; is AdaMerging&#x27;s ViT-B/32 row minus exact 10/20 on all 8/8 tasks. TIES leaves GTSRB unchanged at 72.1.</p>
 <p>Worse: ViT-L/14 Table 2 isn&#x27;t from ViT-L/14: it&#x27;s Table 12 (ViT-B/16) plus exact +5/+6/+7.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/NUkP7guv48/t2_tables1_2_diffs.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/NUkP7guv48/t2_tables1_2_diffs.webp" alt="DP-Merging Tables 1–2 and per-task offset summary vs control" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>Stranger still: main Table 4 (p. 8) reports RoBERTa-Base <a id="ref-source-roberta" href="#ref-roberta">[45]</a> on 8 GLUE <a id="ref-source-glue" href="#ref-glue">[46]</a> NLP tasks.</p>
-<p>Across WA <a id="ref-source-modelsoups" href="#ref-modelsoups">[47]</a>, RegMean <a id="ref-source-regmean" href="#ref-regmean">[48]</a>, TA <a id="ref-source-taskarith" href="#ref-taskarith">[49]</a>, and TIES, 31/32 cells share the exact tenths digit of AdaMerging&#x27;s 8-task vision ViT-B/32 table (10 cells verbatim: 55.2, 66.7, 78.6, 79.7…, p = 3e-30).</p>
+<p>Stranger still: main Table 4 (p. 8) reports RoBERTa-Base <a id="ref-source-roberta" href="#ref-roberta">[46]</a> on 8 GLUE <a id="ref-source-glue" href="#ref-glue">[47]</a> NLP tasks.</p>
+<p>Across WA <a id="ref-source-modelsoups" href="#ref-modelsoups">[48]</a>, RegMean <a id="ref-source-regmean" href="#ref-regmean">[49]</a>, TA <a id="ref-source-taskarith" href="#ref-taskarith">[50]</a>, and TIES, 31/32 cells share the exact tenths digit of AdaMerging&#x27;s 8-task vision ViT-B/32 table (10 cells verbatim: 55.2, 66.7, 78.6, 79.7…, p = 3e-30).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/NUkP7guv48/t3_glue_table4_vs_vision.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/NUkP7guv48/t3_glue_table4_vs_vision.webp" alt="AdaMerging Table 1 (8 vision tasks) vs DP-Merging Table 4 (8 GLUE NLP tasks)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>No source is cited for these numbers. Sec. 6.1: &quot;All baselines independently train task-specific models with the same DP optimizer and privacy budget&quot;, on &quot;NVIDIA RTX 5090 GPUs&quot; (p. 17).</p>
 <p>In the rebuttal they cited &quot;unrounded mean scores&quot; and kept every row unchanged.</p>
@@ -759,12 +642,12 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Yet in Table 1, 6 of 8 own-method cells (mean ± std over 3 seeds) are identical to the second decimal.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t1_table1.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t1_table1.webp" alt="Table 1 own-method comparison between MuLoRA (#7972) and SCULPT-LoRA (#8053)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Same pattern in Table 2: another 6 of 8 own-method cells match identically, incl. ± std: 12 of 16 across Tables 1–2.</p>
-<p>The 4 differing cells split 2–2: SCULPT-LoRA is higher on CIFAR-100 <a id="ref-source-cifar" href="#ref-cifar">[50]</a> (+0.37, passing SplitLoRA) and CUB (+1.20), lower on 5S-IN-R and 20S-IN-A.</p>
+<p>The 4 differing cells split 2–2: SCULPT-LoRA is higher on CIFAR-100 <a id="ref-source-cifar" href="#ref-cifar">[51]</a> (+0.37, passing SplitLoRA) and CUB (+1.20), lower on 5S-IN-R and 20S-IN-A.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t2_table2.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t2_table2.webp" alt="Table 2 own-method comparison between MuLoRA (#7972) and SCULPT-LoRA (#8053)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>Both papers report &quot;averaged results over 3 random seeds&quot; on ViT <a href="#ref-vit">[27]</a>-B/16, but claim completely different methods and optimizers.</p>
+<p>Both papers report &quot;averaged results over 3 random seeds&quot; on ViT <a href="#ref-vit">[28]</a>-B/16, but claim completely different methods and optimizers.</p>
 <p>MuLoRA is &quot;optimized with the Muon&quot; at lr 0.0001 / 0.0002. SCULPT-LoRA trains &quot;using SGD&quot; at lr 0.02 / 0.005 / 0.01 with a Gram polynomial.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t3_impl_setup.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t3_impl_setup.webp" alt="Implementation Details comparison: Muon (MuLoRA) vs SGD (SCULPT-LoRA)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>Table 3 seals it. MuLoRA&#x27;s SSB-only row (Muon <a id="ref-source-muon" href="#ref-muon">[51]</a>) equals SCULPT-LoRA&#x27;s PSB-only row (SGD) in 8/8 cells, two of which MuLoRA App. Table 4 labels &quot;Fixed random orthonormal A + Muon&quot;.</p>
+<p>Table 3 seals it. MuLoRA&#x27;s SSB-only row (Muon <a id="ref-source-muon" href="#ref-muon">[52]</a>) equals SCULPT-LoRA&#x27;s PSB-only row (SGD) in 8/8 cells, two of which MuLoRA App. Table 4 labels &quot;Fixed random orthonormal A + Muon&quot;.</p>
 <p>In Idx 2 (RRS vs EPSP), 7/8 means differ while all 8/8 ± stds stay identical.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t4_ablation_table3.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t4_ablation_table3.webp" alt="Table 3 ablation comparison and MuLoRA Appendix Table 4" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Both were desk rejected Nov 8.</p>
@@ -785,14 +668,14 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t2_stale_779.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t2_stale_779.webp" alt="MCL Section 4.1 &#x27;7.79 on RTI&#x27; vs LwU and MCL Table 1" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>The same &quot;mean changed, std kept&quot; fingerprint appears in baseline cells too:</p>
 <ul>
-<li>PEC <a id="ref-source-pec" href="#ref-pec">[52]</a> (Tiny-ImageNet <a id="ref-source-tinyimagenet" href="#ref-tinyimagenet">[53]</a>): 2.88±0.36 → 16.18±0.36</li>
+<li>PEC <a id="ref-source-pec" href="#ref-pec">[53]</a> (Tiny-ImageNet <a id="ref-source-tinyimagenet" href="#ref-tinyimagenet">[54]</a>): 2.88±0.36 → 16.18±0.36</li>
 <li>SNV (RTI): BWT −72.10±1.34 → −24.20±1.34, PS 62.10±2.41 → 46.30±2.41</li>
 <li>SNV (Table 3): train min drops (33.84→19.56±8.28), breaking its GPU-hour ratio.</li>
 </ul>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t3_mean_kept_std.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t3_mean_kept_std.webp" alt="Mean-changed std-kept baseline cells and SNV GPU-hour consistency control" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>MCL says &quot;all results are averaged over 3 runs&quot;. LwU says &quot;averaged over 3 task orderings.&quot; Both say &quot;we collected&quot; the same RTI dataset and share 216/246 Table 1 entries. Neither cites the other.</p>
 <p>LwU was withdrawn Nov 18. MCL had no rebuttal and was rejected Dec 17.</p>
-<p>To be fair: the edits lower MCL&#x27;s RTI accuracy (not inflation), and its CIFAR-100 <a href="#ref-cifar">[50]</a> and Tiny-ImageNet rows differ from LwU&#x27;s.</p>
+<p>To be fair: the edits lower MCL&#x27;s RTI accuracy (not inflation), and its CIFAR-100 <a href="#ref-cifar">[51]</a> and Tiny-ImageNet rows differ from LwU&#x27;s.</p>
 <p>Still, RTI is MCL&#x27;s only real-world benchmark, and its row is LwU&#x27;s with −3.00 and −4.00 typed in.</p>
 </div>
 <hr class="case-sep">
@@ -801,7 +684,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=u5PBzl1YZJ" target="_blank" rel="noopener">OpenReview #47693</a> <a href="https://openreview.net/forum?id=iPvVOfpJOk" target="_blank" rel="noopener">OpenReview #348</a><div class="case-siblings">Related submission(s): #348 RAMP: Reliability Adaptive Masking for Pretraining Noisy Multimodal Physiological Signals</div></div>
 <p>#47693 (QRAFT) proposes reliability-aware masked self-supervised pretraining for noisy wearable ECG/PPG signals and blood-pressure transfer.</p>
 <p>We compare its main tables, figures, and ablations to an undisclosed parallel submission, #348 (RAMP), which also does reliability-aware masked pretraining on noisy ECG/PPG for reconstruction and blood pressure.</p>
-<p>Below: QRAFT&#x27;s main Tables 1–2 (PPG &amp; MIMIC-III <a id="ref-source-mimic3" href="#ref-mimic3">[54]</a> BP) reappear verbatim across 8 RAMP tables as &quot;Fixed Precision,&quot; without disclosure.</p>
+<p>Below: QRAFT&#x27;s main Tables 1–2 (PPG &amp; MIMIC-III <a id="ref-source-mimic3" href="#ref-mimic3">[55]</a> BP) reappear verbatim across 8 RAMP tables as &quot;Fixed Precision,&quot; without disclosure.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/u5PBzl1YZJ/t1_headline_tables.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/u5PBzl1YZJ/t1_headline_tables.webp" alt="RAMP Table 1 vs QRAFT Tables 1 and 2" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Could the same lab just have used QRAFT as a baseline without saying so? No. Look at the ablations.</p>
 <p>QRAFT Tables S14/S22 (rev. S15/S26) reappear verbatim in RAMP Table A18, with &quot;Reconstruction&quot; renamed to &quot;RWR&quot; and only the &quot;Full&quot;/&quot;Hard&quot; rows changed (0.63/4.09 → 0.51/3.58).</p>
@@ -850,7 +733,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Across 9 table pairs on the same 9 MLLMs, 185/187 entries are identical, with H/R/O reordered and renamed Refusal/Off-topic/Following.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t1_shared_tables.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t1_shared_tables.webp" alt="#9308 Tables 2–3 (p. 13) vs #9594 Tables 3–4 (p. 14) showing 34/34 identical Cantonese and Tibetan entries" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Their instruction-recovery heatmaps (#9308 Fig. 7 vs #9594 Fig. 4 top) match in 103/104 cells.</p>
-<p>Stranger: #9594 Fig. 4&#x27;s mislabeled lower-left panel prints GLM-5V-Turbo <a id="ref-source-glm5v" href="#ref-glm5v">[55]</a> Tib→Zh as 0.38, matching #9308 Table 4, while contradicting #9594&#x27;s own Table 6 (7.12).</p>
+<p>Stranger: #9594 Fig. 4&#x27;s mislabeled lower-left panel prints GLM-5V-Turbo <a id="ref-source-glm5v" href="#ref-glm5v">[56]</a> Tib→Zh as 0.38, matching #9308 Table 4, while contradicting #9594&#x27;s own Table 6 (7.12).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t2_heatmaps_glm.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t2_heatmaps_glm.webp" alt="#9308 Fig. 7 and Table 4 vs #9594 Fig. 4 and Table 6 showing 103/104 matching heatmap cells and GLM-5V-Turbo 0.38 vs 7.12 contradiction" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Asked for text vs. image comparisons, #9594&#x27;s Nov 18 rebuttal cited &quot;existing text-only and image-embedded experiments&quot; for Tibetan: GLM-5V-Turbo 30.77%, GPT-5.6 27.12%, Gemini-3.1-Pro 23.46%.</p>
 <p>Those text numbers don&#x27;t exist in #9594: they come from #9308 Table 5, unnamed.</p>
@@ -905,7 +788,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Compiled 46h apart (Sep 20 &amp; 21), #10931 and #46721 have different titles, rewritten abstracts, and rewritten captions, with only 12% verbatim text overlap (575 words). Neither cites the other.</p>
 <p>Yet their headline numbers match (% vs decimal) and 89/99 body decimals appear in both.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t1_title_abstract.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t1_title_abstract.webp" alt="Page 1 title and abstract comparison between #10931 (initial Sep 20) and #46721 (Sep 21)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>Table 1 (#10931 p. 4 vs #46721 p. 5) evaluates six Qwen2.5-Coder <a id="ref-source-qwen25coder" href="#ref-qwen25coder">[56]</a> scales (0.5B–32B) on 4 targets plus 3 controls.</p>
+<p>Table 1 (#10931 p. 4 vs #46721 p. 5) evaluates six Qwen2.5-Coder <a id="ref-source-qwen25coder" href="#ref-qwen25coder">[57]</a> scales (0.5B–32B) on 4 targets plus 3 controls.</p>
 <p>All 36/36 data cells are identical: every probe accuracy, every validation-selected layer (L2–L40), and every control row. Only the caption is rewritten.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t2_table1.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t2_table1.webp" alt="Table 1 comparison between #10931 (p. 4) and #46721 (p. 5) with all 36/36 data cells identical" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Figure 2 (#10931 p. 4 vs #46721 p. 5) is the exact same 4-panel vector plot: all 7,266 vertices match on an identical 364.32×209.33 pt box (max diff 0.0001 pt), paired with a rewritten caption.</p>
@@ -919,7 +802,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <div class="case-block case-spoiler-item" id="case-aqsOlxs5FH">
 <span class="case-alias" id="case-MA5s0xrkQr"></span><h4>Bounded Domains for Symplectic Groups and Applications to Representation Learning<a class="case-anchor" href="#case-aqsOlxs5FH" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=aqsOlxs5FH" target="_blank" rel="noopener">OpenReview #44934</a> <a href="https://openreview.net/forum?id=MA5s0xrkQr" target="_blank" rel="noopener">OpenReview #48191</a><div class="case-siblings">Related submission(s): #48191 Symmetric Spaces of Groups over Involutive Algebras for Graph Embeddings</div></div>
-<p>#44934 and #48191 both generalize Siegel spaces <a id="ref-source-siegel" href="#ref-siegel">[57]</a> via symplectic groups over involutive algebras to build bounded-domain neural nets and graph embeddings (complex HB_n vs quaternionic QB_n).</p>
+<p>#44934 and #48191 both generalize Siegel spaces <a id="ref-source-siegel" href="#ref-siegel">[58]</a> via symplectic groups over involutive algebras to build bounded-domain neural nets and graph embeddings (complex HB_n vs quaternionic QB_n).</p>
 <p>We compare their Sec. 2–3 math &amp; proofs, Sec. 5.2 GCN, and graph benchmark tables.</p>
 <p>Two undisclosed ICLR 2027 papers (created the same day, PDFs compiled 47 min apart) share 22% / 29% of their body text (64 passages ≥10 words in revised PDFs, ~90% new to this pair), incl. Sec. 2 math and the same Sec. 5.2 GCN claimed as a contribution in both (p. 2, p. 6).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t1_sec52_gcn.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t1_sec52_gcn.webp" alt="#44934 vs #48191 Contributions (p. 2) and verbatim Sec. 5.2 GCN (p. 6)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -1047,69 +930,71 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 
 <span id="ref-sac"><a href="#ref-source-sac">[24]</a> Haarnoja et al., <a href="https://arxiv.org/abs/1801.01290"><i>Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor</i></a>, ICML 2018</span>
 
-<span id="ref-soap"><a href="#ref-source-soap">[25]</a> Vyas et al., <a href="https://arxiv.org/abs/2409.11321"><i>SOAP: Improving and Stabilizing Shampoo using Adam</i></a>, ICLR 2025</span>
+<span id="ref-maniskill3"><a href="#ref-source-maniskill3">[25]</a> Tao et al., <a href="https://arxiv.org/abs/2410.00425"><i>ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI</i></a>, RSS 2025</span>
 
-<span id="ref-galore"><a href="#ref-source-galore">[26]</a> Zhao et al., <a href="https://arxiv.org/abs/2403.03507"><i>GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection</i></a>, ICML 2024</span>
+<span id="ref-soap"><a href="#ref-source-soap">[26]</a> Vyas et al., <a href="https://arxiv.org/abs/2409.11321"><i>SOAP: Improving and Stabilizing Shampoo using Adam</i></a>, ICLR 2025</span>
 
-<span id="ref-vit"><a href="#ref-source-vit">[27]</a> Dosovitskiy et al., <a href="https://arxiv.org/abs/2010.11929"><i>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</i></a>, ICLR 2021</span>
+<span id="ref-galore"><a href="#ref-source-galore">[27]</a> Zhao et al., <a href="https://arxiv.org/abs/2403.03507"><i>GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection</i></a>, ICML 2024</span>
 
-<span id="ref-resnet"><a href="#ref-source-resnet">[28]</a> He et al., <a href="https://arxiv.org/abs/1512.03385"><i>Deep Residual Learning for Image Recognition</i></a>, CVPR 2016</span>
+<span id="ref-vit"><a href="#ref-source-vit">[28]</a> Dosovitskiy et al., <a href="https://arxiv.org/abs/2010.11929"><i>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</i></a>, ICLR 2021</span>
 
-<span id="ref-grail"><a href="#ref-source-grail">[29]</a> Teru et al., <a href="https://arxiv.org/abs/1911.06962"><i>Inductive Relation Prediction by Subgraph Reasoning</i></a>, ICML 2020</span>
+<span id="ref-resnet"><a href="#ref-source-resnet">[29]</a> He et al., <a href="https://arxiv.org/abs/1512.03385"><i>Deep Residual Learning for Image Recognition</i></a>, CVPR 2016</span>
 
-<span id="ref-redgnn"><a href="#ref-source-redgnn">[30]</a> Zhang &amp; Yao, <a href="https://arxiv.org/abs/2108.06040"><i>Knowledge Graph Reasoning with Relational Digraph</i></a>, WWW 2022</span>
+<span id="ref-grail"><a href="#ref-source-grail">[30]</a> Teru et al., <a href="https://arxiv.org/abs/1911.06962"><i>Inductive Relation Prediction by Subgraph Reasoning</i></a>, ICML 2020</span>
 
-<span id="ref-adaprop"><a href="#ref-source-adaprop">[31]</a> Zhang et al., <a href="https://arxiv.org/abs/2205.15319"><i>AdaProp: Learning Adaptive Propagation for Graph Neural Network based Knowledge Graph Reasoning</i></a>, KDD 2023</span>
+<span id="ref-redgnn"><a href="#ref-source-redgnn">[31]</a> Zhang &amp; Yao, <a href="https://arxiv.org/abs/2108.06040"><i>Knowledge Graph Reasoning with Relational Digraph</i></a>, WWW 2022</span>
 
-<span id="ref-knowformer"><a href="#ref-source-knowformer">[32]</a> Liu et al., <a href="https://arxiv.org/abs/2409.12865"><i>KnowFormer: Revisiting Transformers for Knowledge Graph Reasoning</i></a>, ICML 2024</span>
+<span id="ref-adaprop"><a href="#ref-source-adaprop">[32]</a> Zhang et al., <a href="https://arxiv.org/abs/2205.15319"><i>AdaProp: Learning Adaptive Propagation for Graph Neural Network based Knowledge Graph Reasoning</i></a>, KDD 2023</span>
 
-<span id="ref-fb15k237"><a href="#ref-source-fb15k237">[33]</a> Toutanova &amp; Chen, <a href="https://aclanthology.org/W15-4007/"><i>Observed versus latent features for knowledge base and text inference</i></a>, CVSC Workshop 2015</span>
+<span id="ref-knowformer"><a href="#ref-source-knowformer">[33]</a> Liu et al., <a href="https://arxiv.org/abs/2409.12865"><i>KnowFormer: Revisiting Transformers for Knowledge Graph Reasoning</i></a>, ICML 2024</span>
 
-<span id="ref-ravlt"><a href="#ref-source-ravlt">[34]</a> Fan et al., <a href="https://arxiv.org/abs/2411.07635"><i>Breaking the Low-Rank Dilemma of Linear Attention</i></a>, CVPR 2025</span>
+<span id="ref-fb15k237"><a href="#ref-source-fb15k237">[34]</a> Toutanova &amp; Chen, <a href="https://aclanthology.org/W15-4007/"><i>Observed versus latent features for knowledge base and text inference</i></a>, CVSC Workshop 2015</span>
 
-<span id="ref-imagenet"><a href="#ref-source-imagenet">[35]</a> Deng et al., <a href="https://doi.org/10.1109/CVPR.2009.5206848"><i>ImageNet: A large-scale hierarchical image database</i></a>, CVPR 2009</span>
+<span id="ref-ravlt"><a href="#ref-source-ravlt">[35]</a> Fan et al., <a href="https://arxiv.org/abs/2411.07635"><i>Breaking the Low-Rank Dilemma of Linear Attention</i></a>, CVPR 2025</span>
 
-<span id="ref-coco"><a href="#ref-source-coco">[36]</a> Lin et al., <a href="https://arxiv.org/abs/1405.0312"><i>Microsoft COCO: Common Objects in Context</i></a>, ECCV 2014</span>
+<span id="ref-imagenet"><a href="#ref-source-imagenet">[36]</a> Deng et al., <a href="https://doi.org/10.1109/CVPR.2009.5206848"><i>ImageNet: A large-scale hierarchical image database</i></a>, CVPR 2009</span>
 
-<span id="ref-ade20k"><a href="#ref-source-ade20k">[37]</a> Zhou et al., <a href="https://openaccess.thecvf.com/content_cvpr_2017/html/Zhou_Scene_Parsing_Through_CVPR_2017_paper.html"><i>Scene Parsing through ADE20K Dataset</i></a>, CVPR 2017</span>
+<span id="ref-coco"><a href="#ref-source-coco">[37]</a> Lin et al., <a href="https://arxiv.org/abs/1405.0312"><i>Microsoft COCO: Common Objects in Context</i></a>, ECCV 2014</span>
 
-<span id="ref-maskrcnn"><a href="#ref-source-maskrcnn">[38]</a> He et al., <a href="https://arxiv.org/abs/1703.06870"><i>Mask R-CNN</i></a>, ICCV 2017</span>
+<span id="ref-ade20k"><a href="#ref-source-ade20k">[38]</a> Zhou et al., <a href="https://openaccess.thecvf.com/content_cvpr_2017/html/Zhou_Scene_Parsing_Through_CVPR_2017_paper.html"><i>Scene Parsing through ADE20K Dataset</i></a>, CVPR 2017</span>
 
-<span id="ref-mpvit"><a href="#ref-source-mpvit">[39]</a> Lee et al., <a href="https://arxiv.org/abs/2112.11010"><i>MPViT: Multi-Path Vision Transformer for Dense Prediction</i></a>, CVPR 2022</span>
+<span id="ref-maskrcnn"><a href="#ref-source-maskrcnn">[39]</a> He et al., <a href="https://arxiv.org/abs/1703.06870"><i>Mask R-CNN</i></a>, ICCV 2017</span>
 
-<span id="ref-skillrl"><a href="#ref-source-skillrl">[40]</a> Xia et al., <a href="https://arxiv.org/abs/2602.08234"><i>SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning</i></a>, NeurIPS 2026</span>
+<span id="ref-mpvit"><a href="#ref-source-mpvit">[40]</a> Lee et al., <a href="https://arxiv.org/abs/2112.11010"><i>MPViT: Multi-Path Vision Transformer for Dense Prediction</i></a>, CVPR 2022</span>
 
-<span id="ref-alfworld"><a href="#ref-source-alfworld">[41]</a> Shridhar et al., <a href="https://arxiv.org/abs/2010.03768"><i>ALFWorld: Aligning Text and Embodied Environments for Interactive Learning</i></a>, ICLR 2021</span>
+<span id="ref-skillrl"><a href="#ref-source-skillrl">[41]</a> Xia et al., <a href="https://arxiv.org/abs/2602.08234"><i>SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning</i></a>, NeurIPS 2026</span>
 
-<span id="ref-d2skill"><a href="#ref-source-d2skill">[42]</a> Tu et al., <a href="https://arxiv.org/abs/2603.28716"><i>Dynamic Dual-Granularity Skill Bank for Agentic RL</i></a>, arXiv 2026</span>
+<span id="ref-alfworld"><a href="#ref-source-alfworld">[42]</a> Shridhar et al., <a href="https://arxiv.org/abs/2010.03768"><i>ALFWorld: Aligning Text and Embodied Environments for Interactive Learning</i></a>, ICLR 2021</span>
 
-<span id="ref-adamerging"><a href="#ref-source-adamerging">[43]</a> Yang et al., <a href="https://arxiv.org/abs/2310.02575"><i>AdaMerging: Adaptive Model Merging for Multi-Task Learning</i></a>, ICLR 2024</span>
+<span id="ref-d2skill"><a href="#ref-source-d2skill">[43]</a> Tu et al., <a href="https://arxiv.org/abs/2603.28716"><i>Dynamic Dual-Granularity Skill Bank for Agentic RL</i></a>, arXiv 2026</span>
 
-<span id="ref-ties"><a href="#ref-source-ties">[44]</a> Yadav et al., <a href="https://arxiv.org/abs/2306.01708"><i>TIES-Merging: Resolving Interference When Merging Models</i></a>, NeurIPS 2023</span>
+<span id="ref-adamerging"><a href="#ref-source-adamerging">[44]</a> Yang et al., <a href="https://arxiv.org/abs/2310.02575"><i>AdaMerging: Adaptive Model Merging for Multi-Task Learning</i></a>, ICLR 2024</span>
 
-<span id="ref-roberta"><a href="#ref-source-roberta">[45]</a> Liu et al., <a href="https://arxiv.org/abs/1907.11692"><i>RoBERTa: A Robustly Optimized BERT Pretraining Approach</i></a>, arXiv 2019</span>
+<span id="ref-ties"><a href="#ref-source-ties">[45]</a> Yadav et al., <a href="https://arxiv.org/abs/2306.01708"><i>TIES-Merging: Resolving Interference When Merging Models</i></a>, NeurIPS 2023</span>
 
-<span id="ref-glue"><a href="#ref-source-glue">[46]</a> Wang et al., <a href="https://arxiv.org/abs/1804.07461"><i>GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding</i></a>, ICLR 2019</span>
+<span id="ref-roberta"><a href="#ref-source-roberta">[46]</a> Liu et al., <a href="https://arxiv.org/abs/1907.11692"><i>RoBERTa: A Robustly Optimized BERT Pretraining Approach</i></a>, arXiv 2019</span>
 
-<span id="ref-modelsoups"><a href="#ref-source-modelsoups">[47]</a> Wortsman et al., <a href="https://arxiv.org/abs/2203.05482"><i>Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</i></a>, ICML 2022</span>
+<span id="ref-glue"><a href="#ref-source-glue">[47]</a> Wang et al., <a href="https://arxiv.org/abs/1804.07461"><i>GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding</i></a>, ICLR 2019</span>
 
-<span id="ref-regmean"><a href="#ref-source-regmean">[48]</a> Jin et al., <a href="https://arxiv.org/abs/2212.09849"><i>Dataless Knowledge Fusion by Merging Weights of Language Models</i></a>, ICLR 2023</span>
+<span id="ref-modelsoups"><a href="#ref-source-modelsoups">[48]</a> Wortsman et al., <a href="https://arxiv.org/abs/2203.05482"><i>Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time</i></a>, ICML 2022</span>
 
-<span id="ref-taskarith"><a href="#ref-source-taskarith">[49]</a> Ilharco et al., <a href="https://arxiv.org/abs/2212.04089"><i>Editing Models with Task Arithmetic</i></a>, ICLR 2023</span>
+<span id="ref-regmean"><a href="#ref-source-regmean">[49]</a> Jin et al., <a href="https://arxiv.org/abs/2212.09849"><i>Dataless Knowledge Fusion by Merging Weights of Language Models</i></a>, ICLR 2023</span>
 
-<span id="ref-cifar"><a href="#ref-source-cifar">[50]</a> Krizhevsky, <a href="https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf"><i>Learning Multiple Layers of Features from Tiny Images</i></a>, Tech report 2009</span>
+<span id="ref-taskarith"><a href="#ref-source-taskarith">[50]</a> Ilharco et al., <a href="https://arxiv.org/abs/2212.04089"><i>Editing Models with Task Arithmetic</i></a>, ICLR 2023</span>
 
-<span id="ref-muon"><a href="#ref-source-muon">[51]</a> Jordan, <a href="https://kellerjordan.github.io/posts/muon/"><i>Muon: An optimizer for hidden layers in neural networks</i></a>, Blog post 2024</span>
+<span id="ref-cifar"><a href="#ref-source-cifar">[51]</a> Krizhevsky, <a href="https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf"><i>Learning Multiple Layers of Features from Tiny Images</i></a>, Tech report 2009</span>
 
-<span id="ref-pec"><a href="#ref-source-pec">[52]</a> Zając et al., <a href="https://arxiv.org/abs/2305.18806"><i>Prediction Error-based Classification for Class-Incremental Learning</i></a>, ICLR 2024</span>
+<span id="ref-muon"><a href="#ref-source-muon">[52]</a> Jordan, <a href="https://kellerjordan.github.io/posts/muon/"><i>Muon: An optimizer for hidden layers in neural networks</i></a>, Blog post 2024</span>
 
-<span id="ref-tinyimagenet"><a href="#ref-source-tinyimagenet">[53]</a> Le &amp; Yang, <a href="http://cs231n.stanford.edu/reports/2015/pdfs/yle_project.pdf"><i>Tiny ImageNet Visual Recognition Challenge</i></a>, CS231N report 2015</span>
+<span id="ref-pec"><a href="#ref-source-pec">[53]</a> Zając et al., <a href="https://arxiv.org/abs/2305.18806"><i>Prediction Error-based Classification for Class-Incremental Learning</i></a>, ICLR 2024</span>
 
-<span id="ref-mimic3"><a href="#ref-source-mimic3">[54]</a> Johnson et al., <a href="https://www.nature.com/articles/sdata201635"><i>MIMIC-III, a freely accessible critical care database</i></a>, Scientific Data 2016</span>
+<span id="ref-tinyimagenet"><a href="#ref-source-tinyimagenet">[54]</a> Le &amp; Yang, <a href="http://cs231n.stanford.edu/reports/2015/pdfs/yle_project.pdf"><i>Tiny ImageNet Visual Recognition Challenge</i></a>, CS231N report 2015</span>
 
-<span id="ref-glm5v"><a href="#ref-source-glm5v">[55]</a> GLM-V Team, <a href="https://arxiv.org/abs/2604.26752"><i>GLM-5V-Turbo: Toward a Native Foundation Model for Multimodal Agents</i></a>, arXiv 2026</span>
+<span id="ref-mimic3"><a href="#ref-source-mimic3">[55]</a> Johnson et al., <a href="https://www.nature.com/articles/sdata201635"><i>MIMIC-III, a freely accessible critical care database</i></a>, Scientific Data 2016</span>
 
-<span id="ref-qwen25coder"><a href="#ref-source-qwen25coder">[56]</a> Hui et al., <a href="https://arxiv.org/abs/2409.12186"><i>Qwen2.5-Coder Technical Report</i></a>, arXiv 2024</span>
+<span id="ref-glm5v"><a href="#ref-source-glm5v">[56]</a> GLM-V Team, <a href="https://arxiv.org/abs/2604.26752"><i>GLM-5V-Turbo: Toward a Native Foundation Model for Multimodal Agents</i></a>, arXiv 2026</span>
 
-<span id="ref-siegel"><a href="#ref-source-siegel">[57]</a> López et al., <a href="https://arxiv.org/abs/2106.04941"><i>Symmetric Spaces for Graph Embeddings: A Finsler-Riemannian Approach</i></a>, ICML 2021</span>
+<span id="ref-qwen25coder"><a href="#ref-source-qwen25coder">[57]</a> Hui et al., <a href="https://arxiv.org/abs/2409.12186"><i>Qwen2.5-Coder Technical Report</i></a>, arXiv 2024</span>
+
+<span id="ref-siegel"><a href="#ref-source-siegel">[58]</a> López et al., <a href="https://arxiv.org/abs/2106.04941"><i>Symmetric Spaces for Graph Embeddings: A Finsler-Riemannian Approach</i></a>, ICML 2021</span>
 </div>
