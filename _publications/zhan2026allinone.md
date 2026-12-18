@@ -2,18 +2,15 @@
 ref: zhan2026allinone
 title: "All-in-One: A Composable Attack on LLM Transformations"
 authors: Xiaohua Zhan, Kazuki Egashira, Robin Staab, Mark Vero, Martin Vechev
-year: 2026
-month: 10
-venue: arXiv
+year: 2027
+month: 4
+venue: ICLR
 projects: llmsecpriv
-bibtex: "@misc{zhan2026allinone,
+bibtex: "@inproceedings{zhan2026allinone,
   title={{All-in-One}: A Composable Attack on {LLM} Transformations},
   author={Zhan, Xiaohua and Egashira, Kazuki and Staab, Robin and Vero, Mark and Vechev, Martin},
-  year={2026},
-  eprint={2610.33298},
-  archivePrefix={arXiv},
-  primaryClass={cs.LG},
-  url={https://arxiv.org/abs/2610.33298}
+  booktitle={International Conference on Learning Representations},
+  year={2027}
 }"
 paper: https://arxiv.org/abs/2610.33298
 code: https://github.com/eth-sri/aio-attack
