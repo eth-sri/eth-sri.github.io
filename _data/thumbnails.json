@@ -291,6 +291,2426 @@
     ],
     "width": 895
   },
+  "/assets/blog/iclr2027-misconduct/1N4J7tr6aB/t1_overlay.webp": {
+    "digest": "da850a46f7193adf",
+    "height": 662,
+    "src": "/assets/generated/thumbnails/da850a46f7193adf-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/da850a46f7193adf-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/da850a46f7193adf-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/da850a46f7193adf-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/1N4J7tr6aB/t2_code_control.webp": {
+    "digest": "45177b8d39ac5050",
+    "height": 999,
+    "src": "/assets/generated/thumbnails/45177b8d39ac5050-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/45177b8d39ac5050-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/45177b8d39ac5050-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/45177b8d39ac5050-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/1N4J7tr6aB/t3_text_statements.webp": {
+    "digest": "7e00251be7040906",
+    "height": 1176,
+    "src": "/assets/generated/thumbnails/7e00251be7040906-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/7e00251be7040906-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/7e00251be7040906-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/7e00251be7040906-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/3pQM2t3RJi/t1_abstracts_sroa.webp": {
+    "digest": "6c01a614075ca657",
+    "height": 1215,
+    "src": "/assets/generated/thumbnails/6c01a614075ca657-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/6c01a614075ca657-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/6c01a614075ca657-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/6c01a614075ca657-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/3pQM2t3RJi/t2_table2_avgs.webp": {
+    "digest": "f85cc8e9fc09d090",
+    "height": 1502,
+    "src": "/assets/generated/thumbnails/f85cc8e9fc09d090-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/f85cc8e9fc09d090-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/f85cc8e9fc09d090-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/f85cc8e9fc09d090-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/3pQM2t3RJi/t3_figs_table6.webp": {
+    "digest": "e96073399d6aaf80",
+    "height": 546,
+    "src": "/assets/generated/thumbnails/e96073399d6aaf80-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/e96073399d6aaf80-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/e96073399d6aaf80-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/e96073399d6aaf80-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/3pQM2t3RJi/t4_appendix_overlap.webp": {
+    "digest": "de6bc7154206c879",
+    "height": 976,
+    "src": "/assets/generated/thumbnails/de6bc7154206c879-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/de6bc7154206c879-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/de6bc7154206c879-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/de6bc7154206c879-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t1_shared_tables.webp": {
+    "digest": "96dbb8c5fd6265f5",
+    "height": 680,
+    "src": "/assets/generated/thumbnails/96dbb8c5fd6265f5-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/96dbb8c5fd6265f5-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/96dbb8c5fd6265f5-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/96dbb8c5fd6265f5-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t2_heatmaps_glm.webp": {
+    "digest": "19beb5d223d90928",
+    "height": 954,
+    "src": "/assets/generated/thumbnails/19beb5d223d90928-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/19beb5d223d90928-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/19beb5d223d90928-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/19beb5d223d90928-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t3_rebuttal_uses_9308.webp": {
+    "digest": "70d2a9b28fbd05ea",
+    "height": 755,
+    "src": "/assets/generated/thumbnails/70d2a9b28fbd05ea-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/70d2a9b28fbd05ea-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/70d2a9b28fbd05ea-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/70d2a9b28fbd05ea-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/4fEnZd9kF4/t4_four_paper_cluster.webp": {
+    "digest": "1a40cba450bcb402",
+    "height": 984,
+    "src": "/assets/generated/thumbnails/1a40cba450bcb402-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/1a40cba450bcb402-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/1a40cba450bcb402-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/1a40cba450bcb402-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/4kWaRylmcv/t1_overlay.webp": {
+    "digest": "78d34b20cf93b8f6",
+    "height": 533,
+    "src": "/assets/generated/thumbnails/78d34b20cf93b8f6-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/78d34b20cf93b8f6-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/78d34b20cf93b8f6-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/78d34b20cf93b8f6-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/4kWaRylmcv/t2_code_control.webp": {
+    "digest": "6cd842b1c6adeb1e",
+    "height": 575,
+    "src": "/assets/generated/thumbnails/6cd842b1c6adeb1e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/6cd842b1c6adeb1e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/6cd842b1c6adeb1e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/6cd842b1c6adeb1e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/4kWaRylmcv/t3_text_caveat.webp": {
+    "digest": "b8cfe36d2d0c0286",
+    "height": 1103,
+    "src": "/assets/generated/thumbnails/b8cfe36d2d0c0286-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/b8cfe36d2d0c0286-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/b8cfe36d2d0c0286-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/b8cfe36d2d0c0286-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/50upNlZ0Z2/t1_fig3_overlay.webp": {
+    "digest": "3746e68dd08af0db",
+    "height": 676,
+    "src": "/assets/generated/thumbnails/3746e68dd08af0db-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/3746e68dd08af0db-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/3746e68dd08af0db-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/3746e68dd08af0db-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/50upNlZ0Z2/t2_code_control.webp": {
+    "digest": "f1d42dc28b0240a4",
+    "height": 604,
+    "src": "/assets/generated/thumbnails/f1d42dc28b0240a4-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/f1d42dc28b0240a4-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/f1d42dc28b0240a4-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/f1d42dc28b0240a4-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/50upNlZ0Z2/t3_main_claims.webp": {
+    "digest": "ecd7de730b0c9ed3",
+    "height": 706,
+    "src": "/assets/generated/thumbnails/ecd7de730b0c9ed3-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/ecd7de730b0c9ed3-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/ecd7de730b0c9ed3-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/ecd7de730b0c9ed3-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/6LAmMM4UIV/t1_fig11_exact.webp": {
+    "digest": "1d8de21c86989d82",
+    "height": 669,
+    "src": "/assets/generated/thumbnails/1d8de21c86989d82-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/1d8de21c86989d82-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/1d8de21c86989d82-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/1d8de21c86989d82-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/6LAmMM4UIV/t2_fig3_fig9_exact.webp": {
+    "digest": "2dca66a67d10d79c",
+    "height": 801,
+    "src": "/assets/generated/thumbnails/2dca66a67d10d79c-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/2dca66a67d10d79c-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/2dca66a67d10d79c-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/2dca66a67d10d79c-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/6LAmMM4UIV/t3_fig9_contradiction.webp": {
+    "digest": "886aafb589d81cb2",
+    "height": 424,
+    "src": "/assets/generated/thumbnails/886aafb589d81cb2-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/886aafb589d81cb2-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/886aafb589d81cb2-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/886aafb589d81cb2-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/6LAmMM4UIV/t4_fig11_contradiction.webp": {
+    "digest": "1feca84ac484ec7f",
+    "height": 494,
+    "src": "/assets/generated/thumbnails/1feca84ac484ec7f-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/1feca84ac484ec7f-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/1feca84ac484ec7f-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/1feca84ac484ec7f-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t1_table1_vs_knowformer.webp": {
+    "digest": "37ec3b207ca66f2e",
+    "height": 550,
+    "src": "/assets/generated/thumbnails/37ec3b207ca66f2e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/37ec3b207ca66f2e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/37ec3b207ca66f2e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/37ec3b207ca66f2e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t2_adaprop_and_flips.webp": {
+    "digest": "c0298d172b20f704",
+    "height": 1410,
+    "src": "/assets/generated/thumbnails/c0298d172b20f704-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/c0298d172b20f704-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/c0298d172b20f704-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/c0298d172b20f704-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t3_rerun_vs_verbatim.webp": {
+    "digest": "24305ded3f6cb1c8",
+    "height": 1266,
+    "src": "/assets/generated/thumbnails/24305ded3f6cb1c8-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/24305ded3f6cb1c8-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/24305ded3f6cb1c8-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/24305ded3f6cb1c8-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/7LfPeP4cXE/t1_fig3_overlay.webp": {
+    "digest": "e22ae82999752063",
+    "height": 1134,
+    "src": "/assets/generated/thumbnails/e22ae82999752063-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/e22ae82999752063-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/e22ae82999752063-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/e22ae82999752063-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/7LfPeP4cXE/t2_fig5_code.webp": {
+    "digest": "fd3a1f3170c7f8f5",
+    "height": 610,
+    "src": "/assets/generated/thumbnails/fd3a1f3170c7f8f5-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/fd3a1f3170c7f8f5-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/fd3a1f3170c7f8f5-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/fd3a1f3170c7f8f5-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/7LfPeP4cXE/t3_claims_control.webp": {
+    "digest": "d57a0cc13e827fa3",
+    "height": 798,
+    "src": "/assets/generated/thumbnails/d57a0cc13e827fa3-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/d57a0cc13e827fa3-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/d57a0cc13e827fa3-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/d57a0cc13e827fa3-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/7hFGTe1Y1j/t1_fig5_overlay.webp": {
+    "digest": "baa00ca3507b0709",
+    "height": 1201,
+    "src": "/assets/generated/thumbnails/baa00ca3507b0709-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/baa00ca3507b0709-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/baa00ca3507b0709-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/baa00ca3507b0709-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/7hFGTe1Y1j/t2_code_noise.webp": {
+    "digest": "59f1b0a78ba38362",
+    "height": 608,
+    "src": "/assets/generated/thumbnails/59f1b0a78ba38362-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/59f1b0a78ba38362-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/59f1b0a78ba38362-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/59f1b0a78ba38362-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/7hFGTe1Y1j/t3_claims_decomp.webp": {
+    "digest": "dc891d8259fcac35",
+    "height": 500,
+    "src": "/assets/generated/thumbnails/dc891d8259fcac35-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/dc891d8259fcac35-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/dc891d8259fcac35-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/dc891d8259fcac35-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/9tCqG6qhEe/t1_fig4_entropy.webp": {
+    "digest": "d5fbef06f45fba61",
+    "height": 663,
+    "src": "/assets/generated/thumbnails/d5fbef06f45fba61-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/d5fbef06f45fba61-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/d5fbef06f45fba61-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/d5fbef06f45fba61-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/9tCqG6qhEe/t2_fig4_code_text.webp": {
+    "digest": "cede201e9e6b1f8e",
+    "height": 935,
+    "src": "/assets/generated/thumbnails/cede201e9e6b1f8e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/cede201e9e6b1f8e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/cede201e9e6b1f8e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/cede201e9e6b1f8e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/9tCqG6qhEe/t3_fig3_reward.webp": {
+    "digest": "dc1776f9f96b180e",
+    "height": 1207,
+    "src": "/assets/generated/thumbnails/dc1776f9f96b180e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/dc1776f9f96b180e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/dc1776f9f96b180e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/dc1776f9f96b180e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/AktlF0PRUP/t1_overlay.webp": {
+    "digest": "13dbfe0b15de393f",
+    "height": 546,
+    "src": "/assets/generated/thumbnails/13dbfe0b15de393f-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/13dbfe0b15de393f-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/13dbfe0b15de393f-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/13dbfe0b15de393f-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/AktlF0PRUP/t2_code_knots.webp": {
+    "digest": "f3e4d51128f62ddc",
+    "height": 1203,
+    "src": "/assets/generated/thumbnails/f3e4d51128f62ddc-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/f3e4d51128f62ddc-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/f3e4d51128f62ddc-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/f3e4d51128f62ddc-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/AktlF0PRUP/t3_claims_dpo.webp": {
+    "digest": "8089552c120ed8ba",
+    "height": 673,
+    "src": "/assets/generated/thumbnails/8089552c120ed8ba-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/8089552c120ed8ba-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/8089552c120ed8ba-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/8089552c120ed8ba-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/BcLTOzeLdx/t1_overlay.webp": {
+    "digest": "9b2443cbf3c51b37",
+    "height": 605,
+    "src": "/assets/generated/thumbnails/9b2443cbf3c51b37-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/9b2443cbf3c51b37-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/9b2443cbf3c51b37-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/9b2443cbf3c51b37-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/BcLTOzeLdx/t2_code_fig4.webp": {
+    "digest": "7406aa7447a5219c",
+    "height": 905,
+    "src": "/assets/generated/thumbnails/7406aa7447a5219c-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/7406aa7447a5219c-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/7406aa7447a5219c-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/7406aa7447a5219c-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/BcLTOzeLdx/t3_fig3_table2.webp": {
+    "digest": "353231ba4b99535d",
+    "height": 465,
+    "src": "/assets/generated/thumbnails/353231ba4b99535d-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/353231ba4b99535d-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/353231ba4b99535d-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/353231ba4b99535d-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/BcLTOzeLdx/t4_revision_tables.webp": {
+    "digest": "a690980915c85a0d",
+    "height": 314,
+    "src": "/assets/generated/thumbnails/a690980915c85a0d-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a690980915c85a0d-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a690980915c85a0d-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a690980915c85a0d-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t1_imagenet.webp": {
+    "digest": "167f422584e96e73",
+    "height": 527,
+    "src": "/assets/generated/thumbnails/167f422584e96e73-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/167f422584e96e73-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/167f422584e96e73-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/167f422584e96e73-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t2_coco.webp": {
+    "digest": "1e1aa0024786a674",
+    "height": 1551,
+    "src": "/assets/generated/thumbnails/1e1aa0024786a674-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/1e1aa0024786a674-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/1e1aa0024786a674-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/1e1aa0024786a674-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t3_ade20k_cells.webp": {
+    "digest": "f57b8d8d64cdc88a",
+    "height": 942,
+    "src": "/assets/generated/thumbnails/f57b8d8d64cdc88a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/f57b8d8d64cdc88a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/f57b8d8d64cdc88a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/f57b8d8d64cdc88a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/DYddkBo6u2/t1_overlay.webp": {
+    "digest": "6d948c4215c2f55a",
+    "height": 1301,
+    "src": "/assets/generated/thumbnails/6d948c4215c2f55a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/6d948c4215c2f55a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/6d948c4215c2f55a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/6d948c4215c2f55a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/DYddkBo6u2/t2_code_bands.webp": {
+    "digest": "04cb8e8f5a72d045",
+    "height": 1163,
+    "src": "/assets/generated/thumbnails/04cb8e8f5a72d045-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/04cb8e8f5a72d045-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/04cb8e8f5a72d045-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/04cb8e8f5a72d045-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/DYddkBo6u2/t3_table2_claims.webp": {
+    "digest": "b3dd6ff5279e0069",
+    "height": 905,
+    "src": "/assets/generated/thumbnails/b3dd6ff5279e0069-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/b3dd6ff5279e0069-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/b3dd6ff5279e0069-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/b3dd6ff5279e0069-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/JCbLToErpJ/t1_table2_avg_check.webp": {
+    "digest": "4920b7f51fb705b9",
+    "height": 479,
+    "src": "/assets/generated/thumbnails/4920b7f51fb705b9-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/4920b7f51fb705b9-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/4920b7f51fb705b9-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/4920b7f51fb705b9-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/JCbLToErpJ/t2_skillrl_published_and_claim.webp": {
+    "digest": "e73e91fc74980863",
+    "height": 468,
+    "src": "/assets/generated/thumbnails/e73e91fc74980863-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/e73e91fc74980863-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/e73e91fc74980863-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/e73e91fc74980863-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/JCbLToErpJ/t3_table1_vs_d2skill.webp": {
+    "digest": "6079a56c89c1c29e",
+    "height": 510,
+    "src": "/assets/generated/thumbnails/6079a56c89c1c29e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/6079a56c89c1c29e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/6079a56c89c1c29e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/6079a56c89c1c29e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/KgnHA9e7u3/t2_fig3_overlay.webp": {
+    "digest": "a52ad9b0c431b5e9",
+    "height": 374,
+    "src": "/assets/generated/thumbnails/a52ad9b0c431b5e9-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a52ad9b0c431b5e9-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a52ad9b0c431b5e9-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a52ad9b0c431b5e9-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/KgnHA9e7u3/t3_code_control.webp": {
+    "digest": "6ba852f223c82f61",
+    "height": 614,
+    "src": "/assets/generated/thumbnails/6ba852f223c82f61-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/6ba852f223c82f61-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/6ba852f223c82f61-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/6ba852f223c82f61-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/KgnHA9e7u3/t4_table13_mismatch.webp": {
+    "digest": "eaf0658a38aaf016",
+    "height": 568,
+    "src": "/assets/generated/thumbnails/eaf0658a38aaf016-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/eaf0658a38aaf016-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/eaf0658a38aaf016-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/eaf0658a38aaf016-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/MIGbmge2uJ/t1_overlay.webp": {
+    "digest": "d4d59b6a27b9bcf0",
+    "height": 1273,
+    "src": "/assets/generated/thumbnails/d4d59b6a27b9bcf0-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/d4d59b6a27b9bcf0-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/d4d59b6a27b9bcf0-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/d4d59b6a27b9bcf0-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/MIGbmge2uJ/t2_code_control.webp": {
+    "digest": "99ec7cb62dba35f1",
+    "height": 985,
+    "src": "/assets/generated/thumbnails/99ec7cb62dba35f1-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/99ec7cb62dba35f1-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/99ec7cb62dba35f1-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/99ec7cb62dba35f1-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/MIGbmge2uJ/t3_table11_contradiction.webp": {
+    "digest": "14f29fb417e90f1a",
+    "height": 1264,
+    "src": "/assets/generated/thumbnails/14f29fb417e90f1a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/14f29fb417e90f1a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/14f29fb417e90f1a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/14f29fb417e90f1a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/NUkP7guv48/t1_table12_vs_adamerging.webp": {
+    "digest": "66e334b5f4d6085e",
+    "height": 1125,
+    "src": "/assets/generated/thumbnails/66e334b5f4d6085e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/66e334b5f4d6085e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/66e334b5f4d6085e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/66e334b5f4d6085e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/NUkP7guv48/t2_tables1_2_diffs.webp": {
+    "digest": "084b3df72cd41513",
+    "height": 689,
+    "src": "/assets/generated/thumbnails/084b3df72cd41513-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/084b3df72cd41513-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/084b3df72cd41513-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/084b3df72cd41513-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/NUkP7guv48/t3_glue_table4_vs_vision.webp": {
+    "digest": "5cf7d20c224592fa",
+    "height": 557,
+    "src": "/assets/generated/thumbnails/5cf7d20c224592fa-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/5cf7d20c224592fa-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/5cf7d20c224592fa-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/5cf7d20c224592fa-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/NUkP7guv48/t4_claims_excerpts.webp": {
+    "digest": "72085c0caca0bf5e",
+    "height": 571,
+    "src": "/assets/generated/thumbnails/72085c0caca0bf5e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/72085c0caca0bf5e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/72085c0caca0bf5e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/72085c0caca0bf5e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t1_locomotion.webp": {
+    "digest": "0da5ac4ee2547add",
+    "height": 999,
+    "src": "/assets/generated/thumbnails/0da5ac4ee2547add-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/0da5ac4ee2547add-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/0da5ac4ee2547add-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/0da5ac4ee2547add-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t2_overlay.webp": {
+    "digest": "ab501caef9338436",
+    "height": 1994,
+    "src": "/assets/generated/thumbnails/ab501caef9338436-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/ab501caef9338436-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/ab501caef9338436-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/ab501caef9338436-1114.webp",
+        "width": 1114
+      }
+    ],
+    "width": 1114
+  },
+  "/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t3_maniskill2.webp": {
+    "digest": "203fa5490a9f15bf",
+    "height": 744,
+    "src": "/assets/generated/thumbnails/203fa5490a9f15bf-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/203fa5490a9f15bf-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/203fa5490a9f15bf-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/203fa5490a9f15bf-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t4_videos.webp": {
+    "digest": "a62a32cf8ced8a27",
+    "height": 500,
+    "src": "/assets/generated/thumbnails/a62a32cf8ced8a27-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a62a32cf8ced8a27-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a62a32cf8ced8a27-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a62a32cf8ced8a27-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t1_side_by_side.webp": {
+    "digest": "62284df0d560a130",
+    "height": 816,
+    "src": "/assets/generated/thumbnails/62284df0d560a130-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/62284df0d560a130-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/62284df0d560a130-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/62284df0d560a130-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t2_overlay_analysis.webp": {
+    "digest": "71d38596805749ba",
+    "height": 987,
+    "src": "/assets/generated/thumbnails/71d38596805749ba-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/71d38596805749ba-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/71d38596805749ba-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/71d38596805749ba-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t3_captions_claims.webp": {
+    "digest": "9573656f0106362f",
+    "height": 843,
+    "src": "/assets/generated/thumbnails/9573656f0106362f-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/9573656f0106362f-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/9573656f0106362f-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/9573656f0106362f-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/VzgEv5RS75/t1_figures.webp": {
+    "digest": "151f0c2418431351",
+    "height": 957,
+    "src": "/assets/generated/thumbnails/151f0c2418431351-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/151f0c2418431351-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/151f0c2418431351-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/151f0c2418431351-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/VzgEv5RS75/t2_overlay.webp": {
+    "digest": "da8d05700a5cc323",
+    "height": 419,
+    "src": "/assets/generated/thumbnails/da8d05700a5cc323-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/da8d05700a5cc323-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/da8d05700a5cc323-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/da8d05700a5cc323-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/VzgEv5RS75/t3_flip_claim.webp": {
+    "digest": "445f2b9c5cddfba2",
+    "height": 749,
+    "src": "/assets/generated/thumbnails/445f2b9c5cddfba2-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/445f2b9c5cddfba2-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/445f2b9c5cddfba2-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/445f2b9c5cddfba2-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/VzgEv5RS75/t4_sibling_tables.webp": {
+    "digest": "abd57acf045eabee",
+    "height": 569,
+    "src": "/assets/generated/thumbnails/abd57acf045eabee-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/abd57acf045eabee-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/abd57acf045eabee-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/abd57acf045eabee-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t1_title_abstract.webp": {
+    "digest": "0898eac5bbe843b0",
+    "height": 866,
+    "src": "/assets/generated/thumbnails/0898eac5bbe843b0-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/0898eac5bbe843b0-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/0898eac5bbe843b0-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/0898eac5bbe843b0-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t2_table1.webp": {
+    "digest": "b9c8f12325de7a01",
+    "height": 445,
+    "src": "/assets/generated/thumbnails/b9c8f12325de7a01-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/b9c8f12325de7a01-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/b9c8f12325de7a01-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/b9c8f12325de7a01-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t3_fig2.webp": {
+    "digest": "0639bc6443b3cd7c",
+    "height": 565,
+    "src": "/assets/generated/thumbnails/0639bc6443b3cd7c-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/0639bc6443b3cd7c-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/0639bc6443b3cd7c-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/0639bc6443b3cd7c-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/YkOvTOQ2l8/t4_tables3_7.webp": {
+    "digest": "0b129836ffa5b8cb",
+    "height": 817,
+    "src": "/assets/generated/thumbnails/0b129836ffa5b8cb-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/0b129836ffa5b8cb-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/0b129836ffa5b8cb-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/0b129836ffa5b8cb-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ZJyRsnodEd/t1_table1.webp": {
+    "digest": "a211237598b552d7",
+    "height": 922,
+    "src": "/assets/generated/thumbnails/a211237598b552d7-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a211237598b552d7-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a211237598b552d7-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a211237598b552d7-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ZJyRsnodEd/t2_ablations.webp": {
+    "digest": "ac5c26bc870231b5",
+    "height": 1143,
+    "src": "/assets/generated/thumbnails/ac5c26bc870231b5-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/ac5c26bc870231b5-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/ac5c26bc870231b5-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/ac5c26bc870231b5-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ZJyRsnodEd/t3_interference.webp": {
+    "digest": "353e589b1a13b39b",
+    "height": 1246,
+    "src": "/assets/generated/thumbnails/353e589b1a13b39b-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/353e589b1a13b39b-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/353e589b1a13b39b-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/353e589b1a13b39b-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ZJyRsnodEd/t4_claims_disclosure.webp": {
+    "digest": "dd76390cfc793c28",
+    "height": 1331,
+    "src": "/assets/generated/thumbnails/dd76390cfc793c28-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/dd76390cfc793c28-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/dd76390cfc793c28-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/dd76390cfc793c28-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/aRCnhTjvwp/t1_shared_base.webp": {
+    "digest": "5f9ddfff9f53730a",
+    "height": 648,
+    "src": "/assets/generated/thumbnails/5f9ddfff9f53730a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/5f9ddfff9f53730a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/5f9ddfff9f53730a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/5f9ddfff9f53730a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/aRCnhTjvwp/t2_contributions_ae.webp": {
+    "digest": "25e31fea7dff8d64",
+    "height": 686,
+    "src": "/assets/generated/thumbnails/25e31fea7dff8d64-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/25e31fea7dff8d64-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/25e31fea7dff8d64-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/25e31fea7dff8d64-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/aRCnhTjvwp/t3_relabelled_ablation.webp": {
+    "digest": "7eaaf28853ba821b",
+    "height": 588,
+    "src": "/assets/generated/thumbnails/7eaaf28853ba821b-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/7eaaf28853ba821b-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/7eaaf28853ba821b-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/7eaaf28853ba821b-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t1_sec52_gcn.webp": {
+    "digest": "35c9bdebdae4ac10",
+    "height": 685,
+    "src": "/assets/generated/thumbnails/35c9bdebdae4ac10-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/35c9bdebdae4ac10-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/35c9bdebdae4ac10-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/35c9bdebdae4ac10-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t2_sec3_props.webp": {
+    "digest": "ca8b7232f6a1e441",
+    "height": 577,
+    "src": "/assets/generated/thumbnails/ca8b7232f6a1e441-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/ca8b7232f6a1e441-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/ca8b7232f6a1e441-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/ca8b7232f6a1e441-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t3_proof_ij.webp": {
+    "digest": "895c8f64676263db",
+    "height": 869,
+    "src": "/assets/generated/thumbnails/895c8f64676263db-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/895c8f64676263db-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/895c8f64676263db-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/895c8f64676263db-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t4_results_tables.webp": {
+    "digest": "c121e2780691a141",
+    "height": 775,
+    "src": "/assets/generated/thumbnails/c121e2780691a141-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/c121e2780691a141-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/c121e2780691a141-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/c121e2780691a141-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/fLb0wZaF58/t1_tables_compare.webp": {
+    "digest": "293589c7fe937c56",
+    "height": 948,
+    "src": "/assets/generated/thumbnails/293589c7fe937c56-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/293589c7fe937c56-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/293589c7fe937c56-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/293589c7fe937c56-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/fLb0wZaF58/t2_digits_control.webp": {
+    "digest": "b59365b8d63b1698",
+    "height": 1007,
+    "src": "/assets/generated/thumbnails/b59365b8d63b1698-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/b59365b8d63b1698-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/b59365b8d63b1698-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/b59365b8d63b1698-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/fLb0wZaF58/t3_rebuttal_claims.webp": {
+    "digest": "c648eea9d4ed1d48",
+    "height": 656,
+    "src": "/assets/generated/thumbnails/c648eea9d4ed1d48-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/c648eea9d4ed1d48-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/c648eea9d4ed1d48-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/c648eea9d4ed1d48-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/fpY4neF0kD/t1_rti_own_row.webp": {
+    "digest": "57190b5de08e777f",
+    "height": 901,
+    "src": "/assets/generated/thumbnails/57190b5de08e777f-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/57190b5de08e777f-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/57190b5de08e777f-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/57190b5de08e777f-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/fpY4neF0kD/t2_stale_779.webp": {
+    "digest": "4e091b132315f1dc",
+    "height": 996,
+    "src": "/assets/generated/thumbnails/4e091b132315f1dc-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/4e091b132315f1dc-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/4e091b132315f1dc-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/4e091b132315f1dc-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/fpY4neF0kD/t3_mean_kept_std.webp": {
+    "digest": "7e7a2f780d115146",
+    "height": 823,
+    "src": "/assets/generated/thumbnails/7e7a2f780d115146-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/7e7a2f780d115146-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/7e7a2f780d115146-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/7e7a2f780d115146-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t1_fig3_overlay.webp": {
+    "digest": "a187444ce1846b4f",
+    "height": 1453,
+    "src": "/assets/generated/thumbnails/a187444ce1846b4f-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a187444ce1846b4f-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a187444ce1846b4f-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a187444ce1846b4f-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t2_code_control.webp": {
+    "digest": "cd4d93dbb24eb109",
+    "height": 538,
+    "src": "/assets/generated/thumbnails/cd4d93dbb24eb109-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/cd4d93dbb24eb109-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/cd4d93dbb24eb109-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/cd4d93dbb24eb109-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t3_captions_protocol.webp": {
+    "digest": "b615b05b96acadba",
+    "height": 778,
+    "src": "/assets/generated/thumbnails/b615b05b96acadba-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/b615b05b96acadba-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/b615b05b96acadba-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/b615b05b96acadba-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t4_table7_iqr.webp": {
+    "digest": "be038cb976ef2a05",
+    "height": 839,
+    "src": "/assets/generated/thumbnails/be038cb976ef2a05-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/be038cb976ef2a05-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/be038cb976ef2a05-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/be038cb976ef2a05-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/k3WJE02qjS/t1_fig3_overlay.webp": {
+    "digest": "03a0e7972b978f8a",
+    "height": 1134,
+    "src": "/assets/generated/thumbnails/03a0e7972b978f8a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/03a0e7972b978f8a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/03a0e7972b978f8a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/03a0e7972b978f8a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/k3WJE02qjS/t2_code_params.webp": {
+    "digest": "1515157b089f9c40",
+    "height": 606,
+    "src": "/assets/generated/thumbnails/1515157b089f9c40-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/1515157b089f9c40-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/1515157b089f9c40-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/1515157b089f9c40-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/k3WJE02qjS/t3_sec65_params.webp": {
+    "digest": "adb5454597171ea3",
+    "height": 832,
+    "src": "/assets/generated/thumbnails/adb5454597171ea3-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/adb5454597171ea3-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/adb5454597171ea3-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/adb5454597171ea3-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/lfFCdrDhP6/t1_figs23_overlay.webp": {
+    "digest": "9c0609ff3b0d7e23",
+    "height": 1323,
+    "src": "/assets/generated/thumbnails/9c0609ff3b0d7e23-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/9c0609ff3b0d7e23-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/9c0609ff3b0d7e23-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/9c0609ff3b0d7e23-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/lfFCdrDhP6/t2_code_formulas.webp": {
+    "digest": "85b014bfb714c389",
+    "height": 739,
+    "src": "/assets/generated/thumbnails/85b014bfb714c389-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/85b014bfb714c389-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/85b014bfb714c389-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/85b014bfb714c389-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/lfFCdrDhP6/t3_fig4_and_claims.webp": {
+    "digest": "c3d01aa436df7671",
+    "height": 671,
+    "src": "/assets/generated/thumbnails/c3d01aa436df7671-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/c3d01aa436df7671-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/c3d01aa436df7671-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/c3d01aa436df7671-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/nu3KHzX29K/t1_table1.webp": {
+    "digest": "f2eb8866998dffa5",
+    "height": 1220,
+    "src": "/assets/generated/thumbnails/f2eb8866998dffa5-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/f2eb8866998dffa5-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/f2eb8866998dffa5-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/f2eb8866998dffa5-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/nu3KHzX29K/t2_table2.webp": {
+    "digest": "a70849ca0abaa83c",
+    "height": 1189,
+    "src": "/assets/generated/thumbnails/a70849ca0abaa83c-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a70849ca0abaa83c-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a70849ca0abaa83c-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a70849ca0abaa83c-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/nu3KHzX29K/t3_impl_setup.webp": {
+    "digest": "3706061eb75b1b9a",
+    "height": 698,
+    "src": "/assets/generated/thumbnails/3706061eb75b1b9a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/3706061eb75b1b9a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/3706061eb75b1b9a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/3706061eb75b1b9a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/nu3KHzX29K/t4_ablation_table3.webp": {
+    "digest": "41d31b1ed05b52cb",
+    "height": 1406,
+    "src": "/assets/generated/thumbnails/41d31b1ed05b52cb-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/41d31b1ed05b52cb-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/41d31b1ed05b52cb-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/41d31b1ed05b52cb-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/pIJ0FMoWhq/t1_overlay.webp": {
+    "digest": "c12eebcdf6ffc97a",
+    "height": 525,
+    "src": "/assets/generated/thumbnails/c12eebcdf6ffc97a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/c12eebcdf6ffc97a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/c12eebcdf6ffc97a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/c12eebcdf6ffc97a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/pIJ0FMoWhq/t2_code_orpo.webp": {
+    "digest": "817827015ca83dc6",
+    "height": 472,
+    "src": "/assets/generated/thumbnails/817827015ca83dc6-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/817827015ca83dc6-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/817827015ca83dc6-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/817827015ca83dc6-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/pIJ0FMoWhq/t3_text_mean.webp": {
+    "digest": "847d7d9f2931bbad",
+    "height": 922,
+    "src": "/assets/generated/thumbnails/847d7d9f2931bbad-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/847d7d9f2931bbad-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/847d7d9f2931bbad-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/847d7d9f2931bbad-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/pep79Uc1B8/t1_overlay.webp": {
+    "digest": "a5144c3062ee66fc",
+    "height": 891,
+    "src": "/assets/generated/thumbnails/a5144c3062ee66fc-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/a5144c3062ee66fc-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/a5144c3062ee66fc-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/a5144c3062ee66fc-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/pep79Uc1B8/t2_code_baselines.webp": {
+    "digest": "dab0f7c8a4a06ade",
+    "height": 1151,
+    "src": "/assets/generated/thumbnails/dab0f7c8a4a06ade-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/dab0f7c8a4a06ade-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/dab0f7c8a4a06ade-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/dab0f7c8a4a06ade-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/pep79Uc1B8/t3_caption_sec32.webp": {
+    "digest": "2b78ee08455dbacf",
+    "height": 762,
+    "src": "/assets/generated/thumbnails/2b78ee08455dbacf-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/2b78ee08455dbacf-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/2b78ee08455dbacf-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/2b78ee08455dbacf-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/thumbnail.webp": {
+    "digest": "faa8c0dc76134518",
+    "height": 510,
+    "src": "/assets/generated/thumbnails/faa8c0dc76134518-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/faa8c0dc76134518-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/faa8c0dc76134518-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/faa8c0dc76134518-960.webp",
+        "width": 960
+      }
+    ],
+    "width": 960
+  },
+  "/assets/blog/iclr2027-misconduct/u5PBzl1YZJ/t1_headline_tables.webp": {
+    "digest": "f7c5af7b79b9bc7f",
+    "height": 873,
+    "src": "/assets/generated/thumbnails/f7c5af7b79b9bc7f-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/f7c5af7b79b9bc7f-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/f7c5af7b79b9bc7f-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/f7c5af7b79b9bc7f-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/u5PBzl1YZJ/t2_ablations.webp": {
+    "digest": "c5531340e91fb29e",
+    "height": 526,
+    "src": "/assets/generated/thumbnails/c5531340e91fb29e-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/c5531340e91fb29e-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/c5531340e91fb29e-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/c5531340e91fb29e-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/u5PBzl1YZJ/t3_copied_figures.webp": {
+    "digest": "bcb5f2efb17891b1",
+    "height": 744,
+    "src": "/assets/generated/thumbnails/bcb5f2efb17891b1-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/bcb5f2efb17891b1-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/bcb5f2efb17891b1-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/bcb5f2efb17891b1-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/w5JR2zPMQM/t1_fig6b_overlay.webp": {
+    "digest": "31cf1067fcb5c46a",
+    "height": 818,
+    "src": "/assets/generated/thumbnails/31cf1067fcb5c46a-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/31cf1067fcb5c46a-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/31cf1067fcb5c46a-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/31cf1067fcb5c46a-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/w5JR2zPMQM/t2_fig3c_headline.webp": {
+    "digest": "4b1f6b3662151057",
+    "height": 1248,
+    "src": "/assets/generated/thumbnails/4b1f6b3662151057-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/4b1f6b3662151057-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/4b1f6b3662151057-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/4b1f6b3662151057-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/w5JR2zPMQM/t3_text_25_ai.webp": {
+    "digest": "b7166d14788ae695",
+    "height": 1072,
+    "src": "/assets/generated/thumbnails/b7166d14788ae695-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/b7166d14788ae695-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/b7166d14788ae695-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/b7166d14788ae695-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/znMifjkjwr/t1_fig4_overlay.webp": {
+    "digest": "d437bb6a3569d2f3",
+    "height": 604,
+    "src": "/assets/generated/thumbnails/d437bb6a3569d2f3-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/d437bb6a3569d2f3-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/d437bb6a3569d2f3-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/d437bb6a3569d2f3-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/znMifjkjwr/t2_code_formulas.webp": {
+    "digest": "3f92b316528543a7",
+    "height": 590,
+    "src": "/assets/generated/thumbnails/3f92b316528543a7-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/3f92b316528543a7-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/3f92b316528543a7-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/3f92b316528543a7-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
+  "/assets/blog/iclr2027-misconduct/znMifjkjwr/t3_fig2c_fig6_overlay.webp": {
+    "digest": "72709fd72e9e3fda",
+    "height": 752,
+    "src": "/assets/generated/thumbnails/72709fd72e9e3fda-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/72709fd72e9e3fda-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/72709fd72e9e3fda-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/72709fd72e9e3fda-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1400
+  },
   "/assets/blog/k2think/falling_k2_social.png": {
     "digest": "05c38f4368b9f669",
     "height": 1024,
