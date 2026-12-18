@@ -128,7 +128,60 @@ excerpt: "This article lists submissions to ICLR 2027 that we suspect were the p
     margin-top: 20px;
     margin-bottom: 8px;
   }
+  .case-block, .case-alias {
+    scroll-margin-top: 16px;
+  }
+  .case-anchor {
+    margin-left: 8px;
+    color: #8c959f;
+    text-decoration: none;
+    font-weight: 400;
+    opacity: 0.35;
+  }
+  .case-block h3:hover .case-anchor,
+  .case-block h4:hover .case-anchor,
+  .case-anchor:focus {
+    opacity: 1;
+    color: #1f5faa;
+  }
 </style>
+
+<script>
+  (function () {
+    // Open the collapsed list that contains the URL target (a case, or a list itself).
+    function openTarget() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var el = id && document.getElementById(id);
+      if (!el) return;
+      var d = el.closest("details");
+      if (d && !d.open) {
+        d.open = true;
+      }
+      el.scrollIntoView();
+    }
+    // Keep the URL in sync: opening a list sets #more-cat-N, closing it clears that again.
+    function trackToggles() {
+      document.querySelectorAll("details.cases-spoiler").forEach(function (d) {
+        d.addEventListener("toggle", function () {
+          var cur = decodeURIComponent(location.hash.slice(1));
+          var curEl = cur && document.getElementById(cur);
+          var inside = curEl && d.contains(curEl);
+          if (d.open && !inside) {
+            history.replaceState(null, "", "#" + d.id);
+          } else if (!d.open && inside) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        });
+      });
+    }
+    window.addEventListener("hashchange", openTarget);
+    document.addEventListener("DOMContentLoaded", function () {
+      trackToggles();
+      openTarget();
+    });
+  })();
+</script>
+
 
 This article lists submissions to ICLR 2027 that we suspect were the product of deliberate academic misconduct. To obtain these results, we used AI assistance to generate heuristics for overlaps in figures, numbers or text that were systematically applied to all submissions. All presented results are flagged by this process and then reviewed by two authors for significance. More details about the process can be found in the [FAQ](#faq).
 
@@ -145,7 +198,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h2 class="category-heading" id="cat-1">Synthetic Curves from Random Numbers</h2>
 
 <div class="case-block case-featured" id="case-pIJ0FMoWhq">
-<h3>Agent-Reflex: Teaching Language Agents to Act Reflectively</h3>
+<h3>Agent-Reflex: Teaching Language Agents to Act Reflectively<a class="case-anchor" href="#case-pIJ0FMoWhq" aria-label="Link to this case">#</a></h3>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=pIJ0FMoWhq" target="_blank" rel="noopener">OpenReview #16789</a></div>
 <p>#16789 (Agent-Reflex) proposes a 3-stage training pipeline (RSD, ReSFT, ORPO) to teach LLM agents to recover from noisy tool feedback.</p>
 <p>Figure 4(b) (p. 9) shows RL training reward curves for ORPO and five policy-optimization baselines, each trained for 100 steps on Qwen3-8B: 3 seed runs (faint) plus a bold mean each. 24 curves in total.</p>
@@ -163,11 +216,11 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <p>Fig. 4(b) is the sole evidence for the abstract&#x27;s &quot;stable training dynamics&quot; claim, and all 24 &quot;RL runs&quot; are 10 lines of numpy.</p>
 </div>
 
-<details class="cases-spoiler">
+<details class="cases-spoiler" id="more-cat-1">
 <summary>Show 18 more synthetic curves from random numbers cases (including 1 accepted)</summary>
 <div class="cases-spoiler-body">
 <div class="case-block case-spoiler-item" id="case-ifnqPJaf0e">
-<h4>Diagnosing Recoverability: Suppression-Like vs. Overwrite-Like Capability Loss in LLM Post-Training</h4>
+<h4>Diagnosing Recoverability: Suppression-Like vs. Overwrite-Like Capability Loss in LLM Post-Training<a class="case-anchor" href="#case-ifnqPJaf0e" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=ifnqPJaf0e" target="_blank" rel="noopener">OpenReview #40652</a></div>
 <p>#40652 (TRIAGE) proposes a diagnostic to distinguish &#x27;suppression-like&#x27; vs &#x27;overwrite-like&#x27; forgetting after LLM post-training.</p>
 <p>Figure 3 (p. 6) shows 20 Axis-1 LoRA recovery curves (Panel a) and 104 half-recovery cost points (Panel b) backing its claim that "suppression-like" forgetting recovers rapidly to a higher ceiling, whereas "overwrite-like" forgetting requires 11.5 times more anchor data to recover half the lost capability.</p>
@@ -183,30 +236,29 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <p>The script plugs its medians (18, 312, 0.11, 1.27) into <code>rng.lognormal</code> and rescales to hit them, so Fig. 3(b)&#x27;s synthetic IQRs ([0.07, 0.16], [0.80, 1.54]) miss Table 7&#x27;s [0.06, 0.19] &amp; [0.81, 2.05].</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t4_table7_iqr.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t4_table7_iqr.webp" alt="Table 7 vs Fig. 3(b) forced medians and mismatched IQRs" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Accepted at ICLR 2027 (Dec 17) with Fig. 3 unchanged.</p>
-<p>To be fair: this hits Fig. 3 (Axis 1&#x27;s 11.5× main-text evidence), not Tables 1–4 or the abstract&#x27;s headline metrics. Still, both panels of a core empirical figure are <code>default_rng(7)</code>.</p>
+<p>Note that the abstract&#x27;s headline metrics might be correct. This finding only highlights that missing numbers about the reported dynamics results are padded with fabricated numbers.</p>
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-znMifjkjwr">
-<h4>Momentum for Reasoning: Dense Intrinsic Signals in Policy Optimization</h4>
+<h4>Momentum for Reasoning: Dense Intrinsic Signals in Policy Optimization<a class="case-anchor" href="#case-znMifjkjwr" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=znMifjkjwr" target="_blank" rel="noopener">OpenReview #2647</a></div>
 <p>#2647 (Momentum for Reasoning) proposes ISPO for RLVR math reasoning, aiming to prevent zero-advantage collapse and hallucinated certainty in GRPO.</p>
 <p>Figures 2c and 4 and Appendix Figure 6 show its training dynamics. Fig. 4 (p. 9), &quot;Training dynamics (Qwen2.5-Math-7B)&quot;, plots Vanilla GRPO, Dr. GRPO, and ISPO across two panels (6 curves).</p>
-<p>Every single curve is a typed formula plus AR(1) noise from <code>np.random.default_rng</code> seeds 11–13 and 21–23, matched to 3e-7 pt (the PDF rounding floor).</p>
+<p>Every single curve is a typed formula plus AR(1) noise from <code>np.random.default_rng</code> seeds 11–13 and 21–23.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/znMifjkjwr/t1_fig4_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/znMifjkjwr/t1_fig4_overlay.webp" alt="Momentum for Reasoning Fig. 4 vs default_rng(11–13, 21–23) overlay and residuals" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact script behind Fig. 4 (wrong seed is 3M–18Mx worse).</p>
 <p>On the right, all 3 curves start at 1.62, but ISPO gets an 8x flatter hardcoded slope (<code>-0.00005</code> vs <code>-0.00042</code>). On the left, GRPO and Dr. GRPO share the same 3 fake Gaussian spikes (scaled by 0.85).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/znMifjkjwr/t2_code_formulas.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/znMifjkjwr/t2_code_formulas.webp" alt="Exact numpy script behind Fig. 4 and ISPO seed 23 vs wrong seed control" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>The same AR(1) script (with sequential seeds 1–2, 11–13, 21–23, 31–32) generated all 10 training-dynamics curves (2,163 vertices):</p>
-<p>• Fig. 2(c) (p. 4, &quot;Qwen2.5-Math-7B, vanilla-GRPO checkpoint&quot;): seeds 1, 2
-• Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</p>
+<ul><li> Fig. 2(c) (p. 4, &quot;Qwen2.5-Math-7B, vanilla-GRPO checkpoint&quot;): seeds 1, 2</li><li>
+Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/znMifjkjwr/t3_fig2c_fig6_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/znMifjkjwr/t3_fig2c_fig6_overlay.webp" alt="Fig. 2(c) and Fig. 6 intact panels vs default_rng(1, 2) and default_rng(31, 32) overlays" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>When a reviewer asked why Figs. 2(c) and 4 start at positive entropy, the authors replied they plot &quot;entropy on the high-entropy candidate set A, before applying the drift filter&quot; and relabeled the axes in blue on Nov 17, leaving the exact same <code>default_rng</code> curves untouched.</p>
-<p>To be fair: the paper was rejected on Dec 17, and this hits the training-dynamics plots (Figs. 2c, 4, 6), not Tables 1–3 or Figs. 1, 2a–b, 5.</p>
-<p>Still, those 10 numpy curves are the sole direct evidence that &quot;both failure modes are decreased.&quot;</p>
+<p>These 10 numpy curves are the sole direct evidence that &quot;both failure modes are decreased.&quot;</p>
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-9tCqG6qhEe">
-<h4>DSE-GRPO: Differential Semantic Entropy for Debiased Noisy-Rollout Policy Optimization</h4>
+<h4>DSE-GRPO: Differential Semantic Entropy for Debiased Noisy-Rollout Policy Optimization<a class="case-anchor" href="#case-9tCqG6qhEe" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=9tCqG6qhEe" target="_blank" rel="noopener">OpenReview #39796</a></div>
 <p>DSE-GRPO reweights noisy-image rollouts in VLM RL post-training to slow policy-entropy collapse. Fig. 4 (p. 8) compares its training entropy against NoisyRollout over 80 steps.</p>
 <p>Both curves come from <code>np.random.default_rng(42)</code>, exact to 1.8e-10, the PDF rounding floor.</p>
@@ -222,7 +274,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-k3WJE02qjS">
-<h4>IBEC-MVC:INFORMATION BOTTLENECK EHANCED CONTRASTIVE MULTI-VIEW CLUSTERING VIA PROGRESSIVE MATRIX FACTORIZATION</h4>
+<h4>IBEC-MVC:INFORMATION BOTTLENECK EHANCED CONTRASTIVE MULTI-VIEW CLUSTERING VIA PROGRESSIVE MATRIX FACTORIZATION<a class="case-anchor" href="#case-k3WJE02qjS" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=k3WJE02qjS" target="_blank" rel="noopener">OpenReview #20724</a></div>
 <p>IBEC-MVC does multi-view clustering via matrix factorization and contrastive learning. Main Fig. 3 (p. 9) plots 150-iteration convergence vs 4 baselines on 2 datasets.</p>
 <p>All 10 curves come from <code>np.random.seed(42)</code> / <code>seed(24)</code>, matched to 2.8e-7 pt, the PDF rounding floor.</p>
@@ -238,7 +290,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-DYddkBo6u2">
-<h4>GENO: Diversity-Preserving Green Optimization for Multi-Objective AI Service Orchestration</h4>
+<h4>GENO: Diversity-Preserving Green Optimization for Multi-Objective AI Service Orchestration<a class="case-anchor" href="#case-DYddkBo6u2" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=DYddkBo6u2" target="_blank" rel="noopener">OpenReview #45151</a></div>
 <p>GENO optimizes energy and carbon in AI service orchestration. Fig. 3 (p. 14) plots HV and energy/request over 50K evaluations for 5 methods (&quot;±1 std, 30 runs&quot;).</p>
 <p>All 10 curves come from <code>np.random.seed(42)</code>, matched to 2.9e-7 pt, the PDF rounding floor (seed 1: 7.3M× worse).</p>
@@ -255,7 +307,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-MIGbmge2uJ">
-<h4>Semantic Replay Has a Coordinate System: Claim-Level Evaluation for Delayed-Feedback RL</h4>
+<h4>Semantic Replay Has a Coordinate System: Claim-Level Evaluation for Delayed-Feedback RL<a class="case-anchor" href="#case-MIGbmge2uJ" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=MIGbmge2uJ" target="_blank" rel="noopener">OpenReview #18543</a></div>
 <p>#18543 (TRACE) proposes claim-level evaluation and version-aware semantic replay for delayed-feedback RL. Appendix Fig. 4 (p. 17) shows 15 learning curves (TRACE + 4 baselines across 3 benchmarks, 500K steps).</p>
 <p>All 15/15 come from <code>RandomState(123)</code>, exact to 1.8e-7 pt.</p>
@@ -271,15 +323,17 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-AktlF0PRUP">
-<h4>MMSec-R1: Test-Time Scaling for Fake Image Reasoning</h4>
+<h4>MMSec-R1: Test-Time Scaling for Fake Image Reasoning<a class="case-anchor" href="#case-AktlF0PRUP" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=AktlF0PRUP" target="_blank" rel="noopener">OpenReview #43948</a></div>
 <p>MMSec-R1 trains 4B and 8B VLMs (SFT → RL-DAPO → DPO) for fake-image detection and localization. Fig. 3 (p. 7) plots response length over 450 training steps.</p>
 <p>All 6 curves (2,622 vertices) come from one <code>np.random.seed(2026)</code> script, matched to 5.5e-8 pt, the exact PDF floor.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/AktlF0PRUP/t1_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/AktlF0PRUP/t1_overlay.webp" alt="MMSec-R1 Fig. 3 (p. 7) vs np.random.seed(2026) overlay on all 6 curves" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact code behind all 6 curves: 6 consecutive <code>randn(451)</code> blocks (2,706 draws). Wrong seed 1 is 36,000,000x worse.</p>
-<p>• SFT: logistic 200→550 / 570 + noise
-• RL-DAPO: 6-knot CubicSpline + triangle noise
-• DPO: hardcoded −80 / −50 drop + damped sine, rolling(7)</p>
+<ul>
+<li>SFT: logistic 200→550 / 570 + noise</li>
+<li>RL-DAPO: 6-knot CubicSpline + triangle noise</li>
+<li>DPO: hardcoded −80 / −50 drop + damped sine, rolling(7)</li>
+</ul>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/AktlF0PRUP/t2_code_knots.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/AktlF0PRUP/t2_code_knots.webp" alt="Exact script behind Fig. 3, 6-knot CubicSpline, and wrong-seed control" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Caption: &quot;demonstrate the transition from SFT cold-start to RFT, followed by conciseness optimization in the final stage.&quot; Page 7 calls it &quot;a comprehensive analysis of the training dynamics&quot;.</p>
 <p>That &quot;Length Reduction&quot; is <code>y_dapo[-20:].mean()</code>, flat to step 80, then −80/−50.</p>
@@ -289,7 +343,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-7LfPeP4cXE">
-<h4>ASCT: Agentic Search Critical Training</h4>
+<h4>ASCT: Agentic Search Critical Training<a class="case-anchor" href="#case-7LfPeP4cXE" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=7LfPeP4cXE" target="_blank" rel="noopener">OpenReview #20697</a></div>
 <p>ASCT (#20697, withdrawn) proposes two-stage GRPO for LLM search agents: Stage 1 trains 3-level action judgment (L1–L3), Stage 2 runs autonomous RL.</p>
 <p>Fig. 3 plots Stage 1&#x27;s ~240-step reward curves. All 4 curves, raw noise, and bands come from <code>default_rng(1..4)</code> to 2.9e-7 pt.</p>
@@ -305,7 +359,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-lfFCdrDhP6">
-<h4>Multi-turn RL with Structural and Performance Aware Rewards for CUDA Kernel Generation</h4>
+<h4>Multi-turn RL with Structural and Performance Aware Rewards for CUDA Kernel Generation<a class="case-anchor" href="#case-lfFCdrDhP6" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=lfFCdrDhP6" target="_blank" rel="noopener">OpenReview #52314</a></div>
 <p>CUDAPerf (#52314) trains Qwen-3-32B with multi-turn GRPO to translate C and PyTorch code into CUDA kernels using execution rewards and a learned MLP structural ranker.</p>
 <p>Figs. 2–3 (pp. 6–7) show its 60-epoch RL reward curves. Fig. 4 (p. 14) shows the ranker&#x27;s loss.</p>
@@ -323,7 +377,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-1N4J7tr6aB">
-<h4>Overcoming Skill Credit Blindness: Skill-Conditioned Policy Optimization for LLM Reasoning</h4>
+<h4>Overcoming Skill Credit Blindness: Skill-Conditioned Policy Optimization for LLM Reasoning<a class="case-anchor" href="#case-1N4J7tr6aB" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=1N4J7tr6aB" target="_blank" rel="noopener">OpenReview #42334</a></div>
 <p>ICLR 2027 submission #42334 proposes Skill-Conditioned Policy Optimization (SCPO), an RL method for LLM math reasoning that tracks skill utility to evolve an external skill library. Fig. 3 (p. 9) plots 8 skill-library evolution curves across 4 panels over 60 training steps.</p>
 <p>All 8 curves in Fig. 3 (488/488 plotted vertices across all 4 panels) come from one <code>np.random.default_rng(908)</code> stream in 8 consecutive 61-draw blocks.</p>
@@ -340,7 +394,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-6LAmMM4UIV">
-<h4>IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning</h4>
+<h4>IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning<a class="case-anchor" href="#case-6LAmMM4UIV" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=6LAmMM4UIV" target="_blank" rel="noopener">OpenReview #42861</a></div>
 <p>#42861 (IG-Search) proposes step-level Information Gain (IG) rewards in GRPO for search-augmented QA reasoning.</p>
 <p>Figure 3 (p. 8) and Appendix Figures 9 (p. 26, λ search avoidance) and 11 (p. 28, per-position IG) show its training dynamics.</p>
@@ -362,7 +416,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-pep79Uc1B8">
-<h4>Recovering Silenced Gradients: Noise-Robust Prompt Tuning for Vision-Language Models</h4>
+<h4>Recovering Silenced Gradients: Noise-Robust Prompt Tuning for Vision-Language Models<a class="case-anchor" href="#case-pep79Uc1B8" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=pep79Uc1B8" target="_blank" rel="noopener">OpenReview #13160</a></div>
 <p>#13160 (GGRP) proposes noise-robust prompt tuning for vision-language models (CLIP) to recover &quot;silenced gradients&quot; on hard clean samples.</p>
 <p>Figure 1 (p. 2) shows hard-sample rejection (R_hard) and gradient ratio (η_t) on Caltech101 at 25% and 75% noise.</p>
@@ -382,7 +436,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-w5JR2zPMQM">
-<h4>OP-GRPO: Efficient Off-Policy GRPO for Flow-Matching Models</h4>
+<h4>OP-GRPO: Efficient Off-Policy GRPO for Flow-Matching Models<a class="case-anchor" href="#case-w5JR2zPMQM" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=w5JR2zPMQM" target="_blank" rel="noopener">OpenReview #1652</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> Obviously problematic, but unclear what the influence on results is (also wonder if the curve before the step can be fitted similarly but with a different function or so? Feels very strange that this only occurs from step N)</div>
 <p>#1652 (OP-GRPO) adds a replay buffer, sequence-level importance correction, and trajectory truncation to Flow-GRPO for flow-matching image and video models.</p>
@@ -401,7 +455,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-BcLTOzeLdx">
-<h4>Economics-Informed and Coordination-Aware Multi-Agent RL for Multi-Government Economic Policy Design</h4>
+<h4>Economics-Informed and Coordination-Aware Multi-Agent RL for Multi-Government Economic Policy Design<a class="case-anchor" href="#case-BcLTOzeLdx" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=BcLTOzeLdx" target="_blank" rel="noopener">OpenReview #24228</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> Clearly problematic, but I guess they removed the plots later</div>
 <p>#24228 proposes EI-MARL and MG-Coord for multi-government economic policy RL, aiming for higher sample efficiency and policy stability.</p>
@@ -423,7 +477,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-50upNlZ0Z2">
-<h4>Task-Aligned Context Distillation: Set-Wise Selection with Structural and Geometric Priors</h4>
+<h4>Task-Aligned Context Distillation: Set-Wise Selection with Structural and Geometric Priors<a class="case-anchor" href="#case-50upNlZ0Z2" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=50upNlZ0Z2" target="_blank" rel="noopener">OpenReview #4748</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> Appendix result, so not &quot;serious&quot;, but really fuck these guys. Only reason to not call this serious is because the serious cases are off the charts</div>
 <p>TaCo (ICLR 2027 #4748) uses RL with structural and geometric priors to compress long contexts. Appendix Fig. 3 (p. 17) shows &quot;RL Training Stability over 5 Random Seeds&quot; and a &quot;± 1 Std Dev&quot; band.</p>
@@ -440,7 +494,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-7hFGTe1Y1j">
-<h4>TempoRoute: Control-Relevance Routing over Temporal Skips and Recurrent Depth in World-Model Planning</h4>
+<h4>TempoRoute: Control-Relevance Routing over Temporal Skips and Recurrent Depth in World-Model Planning<a class="case-anchor" href="#case-7hFGTe1Y1j" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=7hFGTe1Y1j" target="_blank" rel="noopener">OpenReview #18519</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> Clearly problematic, but desk rejection and only in appendix</div>
 <p>#18519 TempoRoute proposes a world-model planner for continuous control that routes each imagined node to a multi-step skip, one-step standard, or recurrent-depth burst operator.</p>
@@ -458,7 +512,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-4kWaRylmcv">
-<h4>Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration Reinforcement Learning</h4>
+<h4>Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration Reinforcement Learning<a class="case-anchor" href="#case-4kWaRylmcv" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=4kWaRylmcv" target="_blank" rel="noopener">OpenReview #16787</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> Clearly problematic, but likely does not affect results and likely was actually first written by their agent as &quot;illustrative&quot; and then they accidentally made another LLM see this as actual data or so.</div>
 <p>#16787 (MORL) trains LLM agents with GRPO over a fixed pool of 5 reasoning orchestrations, using Discounted-UCB routing instead of mutating orchestrations mid-training.</p>
@@ -475,7 +529,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-KgnHA9e7u3">
-<h4>Long-Term Visual Understanding with Latent Token Memory</h4>
+<h4>Long-Term Visual Understanding with Latent Token Memory<a class="case-anchor" href="#case-KgnHA9e7u3" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=KgnHA9e7u3" target="_blank" rel="noopener">OpenReview #2329</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> Not sure minor/medium, probably medium. This is just a visualization of something. Obviously should not be randomly generated, but just a tiny bit excusable since its not really core experimental data.</div>
 <p>MemVLM (ICLR 2027 #2329) adds a fixed-budget gated recurrent memory to VLMs for long videos, with a &quot;Minimal Write&quot; objective for sparse updates.</p>
@@ -499,7 +553,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h2 class="category-heading" id="cat-2">Copied &amp; Rescaled Curves and Videos</h2>
 
 <div class="case-block case-featured" id="case-RoZ1M00W0a">
-<h3>GEAR: Generative Efficient Gap Amplification for Goal-Conditioned Reinforcement Learning</h3>
+<h3>GEAR: Generative Efficient Gap Amplification for Goal-Conditioned Reinforcement Learning<a class="case-anchor" href="#case-RoZ1M00W0a" aria-label="Link to this case">#</a></h3>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=RoZ1M00W0a" target="_blank" rel="noopener">OpenReview #24067</a></div>
 <p>GEAR (#24067) proposes a goal-conditioned reinforcement learning method evaluated on three robotics benchmarks: DeepMind Control (DMC), ManiSkill2, and Habitat. Our automated curve checker flagged that its training curves in main-text Fig. 3 and appendix Fig. 7 match those of TD-MPC2 (Hansen et al., ICLR 2024).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t1_locomotion.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t1_locomotion.webp" alt="GEAR Fig. 7 vs TD-MPC2 Fig. 15 on Dog-stand, Dog-trot, and Humanoid-run" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -513,11 +567,11 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t4_videos.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/RoZ1M00W0a/t4_videos.webp" alt="GEAR demo video frames vs TD-MPC2 project website videos" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 </div>
 
-<details class="cases-spoiler">
+<details class="cases-spoiler" id="more-cat-2">
 <summary>Show 2 more copied &amp; rescaled curves and videos cases</summary>
 <div class="cases-spoiler-body">
 <div class="case-block case-spoiler-item" id="case-VzgEv5RS75">
-<h4>ReL-WM: Grounding World Model in Progress-Aware Scene Graphs</h4>
+<span class="case-alias" id="case-Ov5aermY35"></span><h4>ReL-WM: Grounding World Model in Progress-Aware Scene Graphs<a class="case-anchor" href="#case-VzgEv5RS75" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=VzgEv5RS75" target="_blank" rel="noopener">OpenReview #59895</a> <a href="https://openreview.net/forum?id=Ov5aermY35" target="_blank" rel="noopener">OpenReview #60226</a><div class="case-siblings">Related submission(s): #60226 Hawkes-Augmented World Model for Event-Driven Reinforcement Learning</div></div>
 <p>#59895 (ReL-WM) proposes a scene-graph latent world model for robot manipulation. #60226 (Hawkes-WM) is a sibling world-model submission on the same 4 ManiSkill tasks.</p>
 <p>ReL-WM Figure 5 and Hawkes-WM Figure 4 show their main success-rate learning curves.</p>
@@ -537,7 +591,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-VkZkJ9Pw3Z">
-<h4>Taming Preconditioner Drift: Unlocking the Potential of Second-Order Optimizers for Federated Learning on Non-IID Data</h4>
+<span class="case-alias" id="case-ubuVHANoTB"></span><h4>Taming Preconditioner Drift: Unlocking the Potential of Second-Order Optimizers for Federated Learning on Non-IID Data<a class="case-anchor" href="#case-VkZkJ9Pw3Z" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=VkZkJ9Pw3Z" target="_blank" rel="noopener">OpenReview #7981</a> <a href="https://openreview.net/forum?id=ubuVHANoTB" target="_blank" rel="noopener">OpenReview #7985</a><div class="case-siblings">Related submission(s): #7985 FedLore: Communication and Memory Efficient  Federated Learning  via Shared Gradient Low-Rank  Projection</div></div>
 <p>#7981 (FedPAC) studies preconditioner drift in federated second-order optimization (Local SOAP). #7985 (FedLore), submitted 3 min later, studies low-rank federated updates (Local GaLore).</p>
 <p>#7981 Figure 3(a,c) (Local SOAP) and #7985 Figure 1(c,d) (Local GaLore) show their main empirical motivation curves on ViT-Tiny/CIFAR-100: the same 4 drift &amp; accuracy curves.</p>
@@ -562,16 +616,18 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h2 class="category-heading" id="cat-3">Selectively Lowered Baselines &amp; Misprinted Averages</h2>
 
 <div class="case-block case-featured" id="case-6vvzb6nMSe">
-<h3>Towards Hierarchical Invariant Semantics for Inductive Knowledge Graph Reasoning</h3>
+<h3>Towards Hierarchical Invariant Semantics for Inductive Knowledge Graph Reasoning<a class="case-anchor" href="#case-6vvzb6nMSe" aria-label="Link to this case">#</a></h3>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=6vvzb6nMSe" target="_blank" rel="noopener">OpenReview #31498</a></div>
 <p>#31498 (HiKGR) proposes an inductive knowledge-graph reasoning GNN designed to filter out spurious training correlations.</p>
 <p>Table 1 (p. 8) shows its main results, comparing HiKGR against 9 published GNN baselines on 12 inductive KG splits (MRR, Hits@1, Hits@10).</p>
 <p>For RED-GNN, AdaProp, and KnowFormer, 83/108 cells match published papers to 3 decimals. Of the 25 diffs, 13 lower a baseline below HiKGR, and 0 flip against it.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t1_table1_vs_knowformer.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t1_table1_vs_knowformer.webp" alt="HiKGR Table 1 (p. 8) vs KnowFormer Table 2 (arXiv 2409.12865, p. 8)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Look at KnowFormer on FB15k-237 v2. All 3 metrics drop by exact 0.100, just the first digit minus one:</p>
-<p>• MRR: 0.532 → 0.432 (HiKGR 0.463)
-• Hits@1: 43.3% → 0.333 (HiKGR 0.359)
-• Hits@10: 70.3% → 0.603 (HiKGR 0.651)</p>
+<ul>
+<li>MRR: 0.532 → 0.432 (HiKGR 0.463)</li>
+<li>Hits@1: 43.3% → 0.333 (HiKGR 0.359)</li>
+<li>Hits@10: 70.3% → 0.603 (HiKGR 0.651)</li>
+</ul>
 <p>On FB15k-237 v2 MRR, RED-GNN and AdaProp drop below 0.463 too.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t2_adaprop_and_flips.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t2_adaprop_and_flips.webp" alt="AdaProp Table 8 (arXiv 2205.15319, p. 13) and all 13 flipped comparisons" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Added in revision (App. C.1, p. 21): &quot;We evaluate the baselines with their recommended official implementations with the same inductive splits and candidate entity sets (Lee et al., 2023).&quot;</p>
@@ -580,11 +636,11 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <p>To be fair: this only concerns Table 1&#x27;s baselines, not HiKGR&#x27;s own runs or ablations. Also, p. 7 cites CAKGE and HiMod (not on arXiv) for tie-breaking. Neither was checked as a source, though 83/108 exact matches and exact −0.100 drops fit poorly.</p>
 </div>
 
-<details class="cases-spoiler">
+<details class="cases-spoiler" id="more-cat-3">
 <summary>Show 2 more selectively lowered baselines &amp; misprinted averages cases</summary>
 <div class="cases-spoiler-body">
 <div class="case-block case-spoiler-item" id="case-D7Pc87gHKB">
-<h4>HaLA: Householder-adapted Linear Attention for Vision Transformers</h4>
+<h4>HaLA: Householder-adapted Linear Attention for Vision Transformers<a class="case-anchor" href="#case-D7Pc87gHKB" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=D7Pc87gHKB" target="_blank" rel="noopener">OpenReview #5626</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> (no comment)</div>
 <p>#5626 (HaLA) proposes a coordinate-free linear attention mechanism built on RAVLT&#x27;s (CVPR 2025) exact vision backbone, swapping only the feature map (A.9.1).</p>
@@ -605,7 +661,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-JCbLToErpJ">
-<h4>SAPO: Skill-Augmented Policy Optimization</h4>
+<h4>SAPO: Skill-Augmented Policy Optimization<a class="case-anchor" href="#case-JCbLToErpJ" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=JCbLToErpJ" target="_blank" rel="noopener">OpenReview #34726</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> Just a very weird way to claim you are best. Clearly problematic, but its so obvious that I am not sure to call it &quot;Serious&quot; somehow</div>
 <p>SAPO trains RL agents to validate skills before storing them. Table 2 (p. 8) evaluates 7 search-QA tasks on Qwen2.5-7B-Instruct.</p>
@@ -629,7 +685,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h2 class="category-heading" id="cat-4">Offset-Derived Result Tables</h2>
 
 <div class="case-block case-featured" id="case-NUkP7guv48">
-<h3>When Privacy Hurts Mergeability: Geometry-Aware Model Merging under Differential Privacy</h3>
+<h3>When Privacy Hurts Mergeability: Geometry-Aware Model Merging under Differential Privacy<a class="case-anchor" href="#case-NUkP7guv48" aria-label="Link to this case">#</a></h3>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=NUkP7guv48" target="_blank" rel="noopener">OpenReview #39341</a></div>
 <p>#39341 (DP-Merging) studies differentially private model merging, combining independently trained DP task models into one multi-task model.</p>
 <p>Tables 1, 2, 4 and Appendix Table 12 show its DP-merging baseline rows, which we compare to published non-private merging tables.</p>
@@ -654,7 +710,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h2 class="category-heading" id="cat-5">Duplicated Result Rows Across Parallel Submissions</h2>
 
 <div class="case-block case-featured" id="case-nu3KHzX29K">
-<h3>MuLoRA: Spectrally Balanced Low-Rank Adaptation for Continual Learning</h3>
+<span class="case-alias" id="case-UVfHhKCfjj"></span><h3>MuLoRA: Spectrally Balanced Low-Rank Adaptation for Continual Learning<a class="case-anchor" href="#case-nu3KHzX29K" aria-label="Link to this case">#</a></h3>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=nu3KHzX29K" target="_blank" rel="noopener">OpenReview #7972</a> <a href="https://openreview.net/forum?id=UVfHhKCfjj" target="_blank" rel="noopener">OpenReview #8053</a><div class="case-siblings">Related submission(s): #8053 SCULPT-LoRA: Spectral Sculpting for Continual Low-Rank Adaptation</div></div>
 <p>#7972 (MuLoRA) and #8053 (SCULPT-LoRA) are two continual-learning LoRA submissions, filed 2h 16m apart on Sep 2, that tackle plasticity collapse with different methods and optimizers and never cite each other.</p>
 <p>Tables 1–2 show their main benchmarks and Table 3 their component ablation, which we compare side by side.</p>
@@ -673,11 +729,11 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <p>Still, identical 3-seed ± stds can&#x27;t come from Muon and SGD. Both were desk rejected Nov 8.</p>
 </div>
 
-<details class="cases-spoiler">
+<details class="cases-spoiler" id="more-cat-5">
 <summary>Show 3 more duplicated result rows across parallel submissions cases</summary>
 <div class="cases-spoiler-body">
 <div class="case-block case-spoiler-item" id="case-fpY4neF0kD">
-<h4>Matryoshka Continual Learning: Nested Representations for Continual Learning</h4>
+<span class="case-alias" id="case-ye0ymxxEE0"></span><h4>Matryoshka Continual Learning: Nested Representations for Continual Learning<a class="case-anchor" href="#case-fpY4neF0kD" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=fpY4neF0kD" target="_blank" rel="noopener">OpenReview #10215</a> <a href="https://openreview.net/forum?id=ye0ymxxEE0" target="_blank" rel="noopener">OpenReview #10213</a><div class="case-siblings">Related submission(s): #10213 Learning with Unlearning: Synaptic Role Partitioning for Simultaneous Continual Learning and Machine Unlearning</div></div>
 <p>#10215 (MCL) proposes Matryoshka Continual Learning, using nested sub-embeddings to reduce catastrophic forgetting on vision and tactile benchmarks.</p>
 <p>Table 1 shows its Robotic Tactile Internet (RTI) results. Sibling submission #10213 (LwU), compiled 32 s apart, proposes a different continual-learning method on the same Table 1.</p>
@@ -686,10 +742,12 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <p>MCL&#x27;s text below Table 1 shows which way the copy went: &quot;SNV leads Class-IL accuracy on all three benchmarks, by 2.96 points on Seq-CIFAR-100, 1.66 on Seq-Tiny-ImageNet, and 7.79 on RTI&quot;.</p>
 <p>MCL&#x27;s own table gives 53.18 − 42.91 = 10.27. Only LwU&#x27;s SNV (50.70) gives 7.79.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t2_stale_779.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t2_stale_779.webp" alt="MCL Section 4.1 &#x27;7.79 on RTI&#x27; vs LwU and MCL Table 1" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
-<p>The same &quot;mean changed, std kept&quot; fingerprint appears in baseline cells too:
-• PEC (Tiny-ImageNet): 2.88±0.36 → 16.18±0.36
-• SNV (RTI): BWT −72.10±1.34 → −24.20±1.34, PS 62.10±2.41 → 46.30±2.41
-• SNV (Table 3): train min drops (33.84→19.56±8.28), breaking its GPU-hour ratio.</p>
+<p>The same &quot;mean changed, std kept&quot; fingerprint appears in baseline cells too:</p>
+<ul>
+<li>PEC (Tiny-ImageNet): 2.88±0.36 → 16.18±0.36</li>
+<li>SNV (RTI): BWT −72.10±1.34 → −24.20±1.34, PS 62.10±2.41 → 46.30±2.41</li>
+<li>SNV (Table 3): train min drops (33.84→19.56±8.28), breaking its GPU-hour ratio.</li>
+</ul>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t3_mean_kept_std.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t3_mean_kept_std.webp" alt="Mean-changed std-kept baseline cells and SNV GPU-hour consistency control" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>MCL says &quot;all results are averaged over 3 runs&quot;. LwU says &quot;averaged over 3 task orderings.&quot; Both say &quot;we collected&quot; the same RTI dataset and share 216/246 Table 1 entries. Neither cites the other.</p>
 <p>LwU was withdrawn Nov 18. MCL had no rebuttal and was rejected Dec 17.</p>
@@ -698,7 +756,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-u5PBzl1YZJ">
-<h4>Learning What to Trust: Reliability-Conditioned Masked Modeling for Physiological Time Series</h4>
+<span class="case-alias" id="case-iPvVOfpJOk"></span><h4>Learning What to Trust: Reliability-Conditioned Masked Modeling for Physiological Time Series<a class="case-anchor" href="#case-u5PBzl1YZJ" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=u5PBzl1YZJ" target="_blank" rel="noopener">OpenReview #47693</a> <a href="https://openreview.net/forum?id=iPvVOfpJOk" target="_blank" rel="noopener">OpenReview #348</a><div class="case-siblings">Related submission(s): #348 RAMP: Reliability Adaptive Masking for Pretraining Noisy Multimodal Physiological Signals</div></div>
 <p>#47693 (QRAFT) proposes reliability-aware masked self-supervised pretraining for noisy wearable ECG/PPG signals and blood-pressure transfer.</p>
 <p>We compare its main tables, figures, and ablations to an undisclosed parallel submission, #348 (RAMP), which also does reliability-aware masked pretraining on noisy ECG/PPG for reconstruction and blood pressure.</p>
@@ -716,7 +774,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-fLb0wZaF58">
-<h4>Rethinking Cross-View Alignment: Interaction-Grounded Part Semantic Guidance for Weakly Supervised Affordance Grounding</h4>
+<span class="case-alias" id="case-rVekyeo6xZ"></span><h4>Rethinking Cross-View Alignment: Interaction-Grounded Part Semantic Guidance for Weakly Supervised Affordance Grounding<a class="case-anchor" href="#case-fLb0wZaF58" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=fLb0wZaF58" target="_blank" rel="noopener">OpenReview #32990</a> <a href="https://openreview.net/forum?id=rVekyeo6xZ" target="_blank" rel="noopener">OpenReview #32965</a><div class="case-siblings">Related submission(s): #32965 Action-Aware Spatial Supervision for Weakly Supervised Affordance Grounding</div></div>
 <div class="colleague-note"><strong>Colleague review note (medium, TODO pass):</strong> This is sus as fuck, but find it hard at first glance to determine what it actually affects. Might be some copying mistake that led them to withdraw?</div>
 <p>#32990 proposes a weakly supervised affordance-grounding method that localizes object regions supporting actions from exocentric images.</p>
@@ -740,7 +798,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h2 class="category-heading" id="cat-6">Duplicate &amp; Overlapping Submissions</h2>
 
 <div class="case-block case-featured" id="case-3pQM2t3RJi">
-<h3>Risk Concealment Across Modalities: Structural Obfuscation Attacks on Multimodal LLMs in Finance</h3>
+<span class="case-alias" id="case-ncAvxPhboH"></span><h3>Risk Concealment Across Modalities: Structural Obfuscation Attacks on Multimodal LLMs in Finance<a class="case-anchor" href="#case-3pQM2t3RJi" aria-label="Link to this case">#</a></h3>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=3pQM2t3RJi" target="_blank" rel="noopener">OpenReview #29821</a> <a href="https://openreview.net/forum?id=ncAvxPhboH" target="_blank" rel="noopener">OpenReview #29949</a><div class="case-siblings">Related submission(s): #29949 Structural Gaming in Financial Safety Alignment: A Dynamic Strategic Evasion Framework via Tabular Representations</div></div>
 <p>Two ICLR 2027 submissions (#29821 S-ROA and #29949 SO-STAG) propose financial LLM jailbreaks via tabular obfuscation and a &quot;Hidden Chain-of-Table-Thought&quot; loop on FSBench.</p>
 <p>We compare their abstracts, Table 2, Figs. 3–6, Table 6, and appendices side by side.</p>
@@ -760,11 +818,11 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <p>Still, it&#x27;s the same runs filed 17 min apart without disclosure, with 4 baseline Avgs lowered.</p>
 </div>
 
-<details class="cases-spoiler">
+<details class="cases-spoiler" id="more-cat-6">
 <summary>Show 5 more duplicate &amp; overlapping submissions cases</summary>
 <div class="cases-spoiler-body">
 <div class="case-block case-spoiler-item" id="case-4fEnZd9kF4">
-<h4>Beyond ASR: Evaluating Safety Alignment of Multimodal Large Language Models Across Modalities and Low-Resource Languages</h4>
+<span class="case-alias" id="case-ybivpoFgL7"></span><span class="case-alias" id="case-otilssOJMr"></span><span class="case-alias" id="case-ZR4b5ajTQC"></span><h4>Beyond ASR: Evaluating Safety Alignment of Multimodal Large Language Models Across Modalities and Low-Resource Languages<a class="case-anchor" href="#case-4fEnZd9kF4" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=4fEnZd9kF4" target="_blank" rel="noopener">OpenReview #9308</a> <a href="https://openreview.net/forum?id=ybivpoFgL7" target="_blank" rel="noopener">OpenReview #9594</a> <a href="https://openreview.net/forum?id=otilssOJMr" target="_blank" rel="noopener">OpenReview #9974</a> <a href="https://openreview.net/forum?id=ZR4b5ajTQC" target="_blank" rel="noopener">OpenReview #11871</a><div class="case-siblings">Related submission(s): #9594 Seeing Safety Across Languages: Disentangling Multilingual Safety from Visual-Language Failures in Multimodal Large Language Models | #9974 Safety Alignment Under Language Shift: Harmful Compliance, Over-Refusal, and Response-Language Dynamics in Low-Resource Languages | #11871 Beyond Translation: Evaluating Language-Conditioned Safety Misalignment in LLMs Across Cantonese and Tibetan</div></div>
 <p>Four ICLR 2027 submissions (#9308, #9594, #9974, #11871) evaluate multilingual LLM/MLLM safety in English, Mandarin, Cantonese, and Tibetan.</p>
 <p>We compare their result tables, recovery heatmaps, verbatim text, and #9594&#x27;s rebuttal across all four current OpenReview PDFs.</p>
@@ -784,7 +842,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-ZJyRsnodEd">
-<h4>Higher-order Inter-task Interference Modeling for Flexible Model Merging</h4>
+<span class="case-alias" id="case-DP2OQ5uGGq"></span><h4>Higher-order Inter-task Interference Modeling for Flexible Model Merging<a class="case-anchor" href="#case-ZJyRsnodEd" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=ZJyRsnodEd" target="_blank" rel="noopener">OpenReview #1861</a> <a href="https://openreview.net/forum?id=DP2OQ5uGGq" target="_blank" rel="noopener">OpenReview #8383</a><div class="case-siblings">Related submission(s): #8383 Flexible and Evolving Model Merging via Task Interference Modeling</div></div>
 <p>#1861 (IAFM) and #8383 (TIM) are two ICLR 2027 model-merging submissions grouping N tasks into K experts via pairwise + triple interference graphs and spectral clustering.</p>
 <p>We compare their main tables (Table 1), ablations (Tables 3–4), interference tables, and conclusions.</p>
@@ -805,7 +863,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-aRCnhTjvwp">
-<h4>RAFA: Reward-Aligned Flow Tuning for Antibody and Nanobody Design</h4>
+<span class="case-alias" id="case-A2g2PMJBk1"></span><span class="case-alias" id="case-Ts4GQeHYvY"></span><h4>RAFA: Reward-Aligned Flow Tuning for Antibody and Nanobody Design<a class="case-anchor" href="#case-aRCnhTjvwp" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=aRCnhTjvwp" target="_blank" rel="noopener">OpenReview #16081</a> <a href="https://openreview.net/forum?id=A2g2PMJBk1" target="_blank" rel="noopener">OpenReview #16014</a> <a href="https://openreview.net/forum?id=Ts4GQeHYvY" target="_blank" rel="noopener">OpenReview #16089</a><div class="case-siblings">Related submission(s): #16014 MOSAIC: Conditional Structural Memory for Antibody and Nanobody Design | #16089 PODA: Privileged On-Policy Distillation for Antibody and Nanobody Design</div></div>
 <p>Three ICLR 2027 submissions, #16081 (RAFA), #16014 (MOSAIC), and #16089 (PODA), all build on an epitope-conditioned antibody/nanobody flow generator, adding RL tuning, retrieval memory, or on-policy distillation.</p>
 <p>We compare their main tables, contributions, and ablations.</p>
@@ -822,7 +880,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-YkOvTOQ2l8">
-<h4>Knowing Without Saying: Code Models Represent the Bottleneck and Do Not Report It</h4>
+<span class="case-alias" id="case-RwYMqkNeCg"></span><h4>Knowing Without Saying: Code Models Represent the Bottleneck and Do Not Report It<a class="case-anchor" href="#case-YkOvTOQ2l8" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=YkOvTOQ2l8" target="_blank" rel="noopener">OpenReview #46721</a> <a href="https://openreview.net/forum?id=RwYMqkNeCg" target="_blank" rel="noopener">OpenReview #10931</a><div class="case-siblings">Related submission(s): #10931 Probing System-Level Performance Representations in Code Models</div></div>
 <p>Two ICLR 2027 submissions, #10931 and #46721, probe code models on 1,200 request handlers to test whether hidden states represent the capacity bottleneck better than the model&#x27;s output.</p>
 <p>We compare their initial PDFs side by side: titles, abstracts, Tables 1–7, and Fig. 2.</p>
@@ -843,7 +901,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 </div>
 <hr class="case-sep">
 <div class="case-block case-spoiler-item" id="case-aqsOlxs5FH">
-<h4>Bounded Domains for Symplectic Groups and Applications to Representation Learning</h4>
+<span class="case-alias" id="case-MA5s0xrkQr"></span><h4>Bounded Domains for Symplectic Groups and Applications to Representation Learning<a class="case-anchor" href="#case-aqsOlxs5FH" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=aqsOlxs5FH" target="_blank" rel="noopener">OpenReview #44934</a> <a href="https://openreview.net/forum?id=MA5s0xrkQr" target="_blank" rel="noopener">OpenReview #48191</a><div class="case-siblings">Related submission(s): #48191 Symmetric Spaces of Groups over Involutive Algebras for Graph Embeddings</div></div>
 <p>#44934 and #48191 both generalize Siegel spaces via symplectic groups over involutive algebras to build bounded-domain neural nets and graph embeddings (complex HB_n vs quaternionic QB_n).</p>
 <p>We compare their Sec. 2–3 math &amp; proofs, Sec. 5.2 GCN, and graph benchmark tables.</p>
