@@ -148,8 +148,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h3>Agent-Reflex: Teaching Language Agents to Act Reflectively</h3>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> &middot; <a href="https://openreview.net/forum?id=pIJ0FMoWhq" target="_blank" rel="noopener">OpenReview #16789</a></div>
 <p>#16789 (Agent-Reflex) proposes a 3-stage training pipeline (RSD, ReSFT, ORPO) to teach LLM agents to recover from noisy tool feedback.</p>
-<p>We&#x27;re looking at Fig. 4(b) (p. 9), its 100-step RL training reward curves comparing ORPO against five policy-optimization baselines.</p>
-<p>Fig. 4(b) shows 6 RL methods trained for 100 steps on Qwen3-8B: 3 seed runs (faint) plus a bold mean each. 24 curves in total.</p>
+<p>Figure 4(b) (p. 9) shows RL training reward curves for ORPO and five policy-optimization baselines, each trained for 100 steps on Qwen3-8B: 3 seed runs (faint) plus a bold mean each. 24 curves in total.</p>
 <p>Every single one of those 24 curves comes from one <code>np.random.default_rng(7)</code> script—matched to 3e-7 pt, the exact PDF rounding floor.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/pIJ0FMoWhq/t1_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/pIJ0FMoWhq/t1_overlay.webp" alt="Agent-Reflex Fig. 4(b) vs np.random.default_rng(7)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact code behind all 24 curves (2,424 plotted points). Wrong seed 1 is 13,000,000x worse.</p>
@@ -172,8 +171,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>Diagnosing Recoverability: Suppression-Like vs. Overwrite-Like Capability Loss in LLM Post-Training</h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> &middot; <a href="https://openreview.net/forum?id=ifnqPJaf0e" target="_blank" rel="noopener">OpenReview #40652</a></div>
 <p>#40652 (TRIAGE) proposes a diagnostic to distinguish &#x27;suppression-like&#x27; vs &#x27;overwrite-like&#x27; forgetting after LLM post-training.</p>
-<p>We&#x27;re looking at main Fig. 3 (p. 6): 20 recovery curves (Panel a) and 104 half-recovery cost points (Panel b) backing its Axis-1 claim.</p>
-<p>TRIAGE diagnoses whether LLM post-training forgetting is easy to fix (&quot;suppression-like&quot;) or hard (&quot;overwrite-like&quot;). Fig. 3 (p. 6) plots Axis-1 LoRA recovery curves (a) and 104 reference instances (b).</p>
+<p>Figure 3 (p. 6) shows 20 Axis-1 LoRA recovery curves (Panel a) and 104 half-recovery cost points (Panel b) backing its claim that "suppression-like" forgetting recovers rapidly to a higher ceiling, whereas "overwrite-like" forgetting requires 11.5 times more anchor data to recover half the lost capability.</p>
 <p>Every curve and dot in both panels comes from one <code>default_rng(7)</code> script.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t1_fig3_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/ifnqPJaf0e/t1_fig3_overlay.webp" alt="Diagnosing Recoverability Fig. 3 vs np.random.default_rng(7)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact code behind all 2,604 plotted points in Fig. 3: 20 curves (2,400 vertices, rms 2.8e-7 pt—the 6-decimal PDF floor), 100 budget dots (4.5e-11 pt), and all 104 panel-(b) dots (7.2e-11 pt).</p>
@@ -193,8 +191,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>Momentum for Reasoning: Dense Intrinsic Signals in Policy Optimization</h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=znMifjkjwr" target="_blank" rel="noopener">OpenReview #2647</a></div>
 <p>#2647 (Momentum for Reasoning) proposes ISPO for RLVR math reasoning, aiming to prevent zero-advantage collapse and hallucinated certainty in GRPO.</p>
-<p>We&#x27;re looking at its training-dynamics figures (main Figs. 2c and 4, appendix Fig. 6) on Qwen2.5-Math-7B.</p>
-<p>Fig. 4 (p. 9) reports &quot;Training dynamics (Qwen2.5-Math-7B)&quot; for Vanilla GRPO, Dr. GRPO, and ISPO across two panels (6 curves).</p>
+<p>Figures 2c and 4 and Appendix Figure 6 show its training dynamics. Fig. 4 (p. 9), &quot;Training dynamics (Qwen2.5-Math-7B)&quot;, plots Vanilla GRPO, Dr. GRPO, and ISPO across two panels (6 curves).</p>
 <p>Every single curve is a typed formula plus AR(1) noise from <code>np.random.default_rng</code> seeds 11–13 and 21–23—matched to 3e-7 pt (the PDF rounding floor).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/znMifjkjwr/t1_fig4_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/znMifjkjwr/t1_fig4_overlay.webp" alt="Momentum for Reasoning Fig. 4 vs default_rng(11–13, 21–23) overlay and residuals" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact script behind Fig. 4 (wrong seed is 3M–18Mx worse).</p>
@@ -347,7 +344,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning</h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> &middot; <a href="https://openreview.net/forum?id=6LAmMM4UIV" target="_blank" rel="noopener">OpenReview #42861</a></div>
 <p>#42861 (IG-Search) proposes step-level Information Gain (IG) rewards in GRPO for search-augmented QA reasoning.</p>
-<p>We&#x27;re looking at its training-dynamics plots: main Fig. 3 (p. 8) plus Appendix Figs. 9 (p. 26, λ search avoidance) and 11 (p. 28, per-position IG).</p>
+<p>Figure 3 (p. 8) and Appendix Figures 9 (p. 26, λ search avoidance) and 11 (p. 28, per-position IG) show its training dynamics.</p>
 <p>Fig. 11 (p. 28, backing per-position IG separation) plots 3 curves over 200 steps.</p>
 <p>All 3 are exact <code>np.random.seed(0)</code>: logistic + <code>sigma*randn(200)</code> smoothed by <code>rolling(6, min_periods=1).mean()</code>, matching 585 vertices to 0.99–1.03× PDF floor (seed 1: &gt;20M× worse).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/6LAmMM4UIV/t1_fig11_exact.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/6LAmMM4UIV/t1_fig11_exact.webp" alt="IG-Search Fig. 11 unaltered vs np.random.seed(0) + rolling(6) overlay and exact code" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -369,7 +366,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>Recovering Silenced Gradients: Noise-Robust Prompt Tuning for Vision-Language Models</h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> &middot; <a href="https://openreview.net/forum?id=pep79Uc1B8" target="_blank" rel="noopener">OpenReview #13160</a></div>
 <p>#13160 (GGRP) proposes noise-robust prompt tuning for vision-language models (CLIP) to recover &quot;silenced gradients&quot; on hard clean samples.</p>
-<p>We&#x27;re looking at Fig. 1 (p. 2), tracking hard-sample rejection (R_hard) and gradient ratio (η_t) on Caltech101 at 25% and 75% noise.</p>
+<p>Figure 1 (p. 2) shows hard-sample rejection (R_hard) and gradient ratio (η_t) on Caltech101 at 25% and 75% noise.</p>
 <p>All four solid &quot;Ours (GGRP)&quot; curves in Fig. 1 (50 points on <code>linspace(0, 50, 50)</code>) come from one <code>np.random.seed(0)</code> script.</p>
 <p>Sub-pixel fit to the PNG: rms 0.0013–0.0019 px (at the 0.0014–0.0018 px raster floor). Wrong seed or +1 shift: 2.1–3.2 px (~1,500x worse).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/pep79Uc1B8/t1_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/pep79Uc1B8/t1_overlay.webp" alt="GGRP Fig. 1 (p. 2) unaltered vs np.random.seed(0) overlay" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -390,7 +387,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> &middot; <a href="https://openreview.net/forum?id=w5JR2zPMQM" target="_blank" rel="noopener">OpenReview #1652</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium — TODO pass):</strong> Obviously problematic, but unclear what the influence on results is (also wonder if the curve before the step can be fitted similarly but with a different function or so? Feels very strange that this only occurs from step N)</div>
 <p>#1652 (OP-GRPO) adds a replay buffer, sequence-level importance correction, and trajectory truncation to Flow-GRPO for flow-matching image and video models.</p>
-<p>We&#x27;re looking at Fig. 6(b) (p. 9), which ablates the off-policy ratio on GenEval, and Fig. 3(c) (p. 6).</p>
+<p>Figure 6(b) (p. 9) shows an ablation of the off-policy ratio on GenEval, and Figure 3(c) (p. 6) shows the headline GenEval curve.</p>
 <p>In Fig. 6(b), the last 29% of OP-GRPO (steps 498–700) and 36% of OP-GRPO-5 (446–700) are padded with <code>np.random.default_rng(7)</code> and <code>default_rng(42)</code>.</p>
 <p>96/96 and 120/126 tail vertices match at the 6-decimal PDF floor (1.3e-9 &amp; 1.1e-9; wrong seed 1 is &gt;22M× worse).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/w5JR2zPMQM/t1_fig6b_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/w5JR2zPMQM/t1_fig6b_overlay.webp" alt="OP-GRPO Fig. 6(b) unaltered vs default_rng(7) and default_rng(42) overlays and exact numpy formulas" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -409,8 +406,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=BcLTOzeLdx" target="_blank" rel="noopener">OpenReview #24228</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium — TODO pass):</strong> Clearly problematic, but I guess they removed the plots later</div>
 <p>#24228 proposes EI-MARL and MG-Coord for multi-government economic policy RL, aiming for higher sample efficiency and policy stability.</p>
-<p>We&#x27;re looking at its main-text learning curves (Figs. 3–4, pp. 7–8) from the initial submission, and what changed in the revision.</p>
-<p>This paper proposes EI-MARL &amp; MG-Coord for multi-government economic policy RL. Its Sept 16 Figs. 3–4 plot 9 welfare curves captioned &quot;averaged over 5 seeds.&quot;</p>
+<p>Figures 3–4 (pp. 7–8) of the initial Sept 16 submission show its main-text learning curves: 9 welfare curves captioned &quot;averaged over 5 seeds.&quot;</p>
 <p>All 9 (1,734 pts) come from <code>np.random.default_rng(1..5)</code>—matched to 4.7e-6 pt (wrong seed 0 is 617,000x worse).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/BcLTOzeLdx/t1_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/BcLTOzeLdx/t1_overlay.webp" alt="Submission #24228 Figs. 3–4 vs np.random.default_rng(1..5) overlay" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact code behind all 9 curves.</p>
@@ -449,8 +445,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> &middot; <a href="https://openreview.net/forum?id=7hFGTe1Y1j" target="_blank" rel="noopener">OpenReview #18519</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium — TODO pass):</strong> Clearly problematic, but desk rejection and only in appendix</div>
 <p>#18519 TempoRoute proposes a world-model planner for continuous control that routes each imagined node to a multi-step skip, one-step standard, or recurrent-depth burst operator.</p>
-<p>We&#x27;re looking at Appendix Fig. 5 (p. 20), its Walker-Run &quot;deployed burst probability&quot; trace.</p>
-<p>Appendix Fig. 5 (p. 20) is captioned &quot;Walker-Run segment: deployed burst probability&quot; with &quot;stance-contact annotations.&quot;</p>
+<p>Appendix Figure 5 (p. 20) shows a &quot;Walker-Run segment: deployed burst probability&quot; trace with &quot;stance-contact annotations.&quot;</p>
 <p>All 620 plotted points come from one 7-line <code>np.random.seed(7)</code> script—matched to 2.86e-7 pt, the exact 6-decimal PDF rounding floor.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/7hFGTe1Y1j/t1_fig5_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/7hFGTe1Y1j/t1_fig5_overlay.webp" alt="TempoRoute Appendix Fig. 5 vs np.random.seed(7) overlay" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact code behind Fig. 5 (wrong seed 8 is 9,700,000× worse).</p>
@@ -468,8 +463,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=4kWaRylmcv" target="_blank" rel="noopener">OpenReview #16787</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium — TODO pass):</strong> Clearly problematic, but likely does not affect results and likely was actually first written by their agent as &quot;illustrative&quot; and then they accidentally made another LLM see this as actual data or so.</div>
 <p>#16787 (MORL) trains LLM agents with GRPO over a fixed pool of 5 reasoning orchestrations, using Discounted-UCB routing instead of mutating orchestrations mid-training.</p>
-<p>We&#x27;re looking at Appendix Fig. 6 (p. 20), which compares a fixed vs. mutated pool.</p>
-<p>Appendix Fig. 6 plots two 100-step RL runs on Search QA (Qwen2.5-3B-Ins): &quot;fixed pool + curriculum routing&quot; vs. &quot;pool mutated during training.&quot;</p>
+<p>Appendix Figure 6 (p. 20) shows two 100-step RL runs on Search QA (Qwen2.5-3B-Ins): &quot;fixed pool + curriculum routing&quot; vs. &quot;pool mutated during training.&quot;</p>
 <p>Both curves (202/202 points) come from one <code>np.random.default_rng(7)</code> script—matched to 2.9e-7 pt, the exact 6-decimal PDF floor.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/4kWaRylmcv/t1_overlay.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/4kWaRylmcv/t1_overlay.webp" alt="MORL Appendix Fig. 6 vs np.random.default_rng(7) overlay" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Here is the exact code behind both curves. Wrong seed 1 is 12,158,760× worse overall (16.8M× on the mutated curve).</p>
@@ -527,8 +521,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>ReL-WM: Grounding World Model in Progress-Aware Scene Graphs</h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=VzgEv5RS75" target="_blank" rel="noopener">OpenReview #59895</a> &middot; <a href="https://openreview.net/forum?id=Ov5aermY35" target="_blank" rel="noopener">OpenReview #60226</a><div class="case-siblings">Related submission(s): #60226 Hawkes-Augmented World Model for Event-Driven Reinforcement Learning</div></div>
 <p>#59895 (ReL-WM) proposes a scene-graph latent world model for robot manipulation; #60226 (Hawkes-WM) is a sibling world-model submission on the same 4 ManiSkill tasks.</p>
-<p>We&#x27;re looking at their main success-rate learning curves (ReL-WM Fig. 5 vs Hawkes-WM Fig. 4).</p>
-<p>Two ICLR 2027 world-model submissions—#59895 (ReL-WM) and #60226 (Hawkes-WM)—benchmark on the same 4 ManiSkill tasks.</p>
+<p>ReL-WM Figure 5 and Hawkes-WM Figure 4 show their main success-rate learning curves.</p>
 <p>ReL-WM&#x27;s Pick Cube &quot;Ours&quot; curve (Fig. 5) is Hawkes-WM&#x27;s Place Sphere &quot;Ours&quot; curve (Fig. 4) multiplied by 13/11.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/VzgEv5RS75/t1_figures.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/VzgEv5RS75/t1_figures.webp" alt="ReL-WM Fig. 5 (p. 7) and Hawkes-WM Fig. 4 (p. 8) with Pick Cube and Place Sphere boxed" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Both PDFs store vector curves. All 163 raw points share the exact x positions, with ratio 1.18182–1.18184 (= 13/11) everywhere y &gt; 0.05.</p>
@@ -547,10 +540,8 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <div class="case-block case-spoiler-item" id="case-VkZkJ9Pw3Z">
 <h4>Taming Preconditioner Drift: Unlocking the Potential of Second-Order Optimizers for Federated Learning on Non-IID Data</h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> &middot; <a href="https://openreview.net/forum?id=VkZkJ9Pw3Z" target="_blank" rel="noopener">OpenReview #7981</a> &middot; <a href="https://openreview.net/forum?id=ubuVHANoTB" target="_blank" rel="noopener">OpenReview #7985</a><div class="case-siblings">Related submission(s): #7985 FedLore: Communication and Memory Efficient  Federated Learning  via Shared Gradient Low-Rank  Projection</div></div>
-<p>#7981 (FedPAC) studies preconditioner drift in federated second-order optimization (Local SOAP); #7985 (FedLore) studies low-rank federated updates (Local GaLore).</p>
-<p>We&#x27;re looking at their main empirical motivation curves: #7981 Fig. 3(a,c) vs #7985 Fig. 1(c,d).</p>
-<p>#7981 (FedPAC) aligns second-order optimizers in federated learning; #7985 (FedLore), submitted 3 min later, shares low-rank gradient subspaces.</p>
-<p>On ViT-Tiny/CIFAR-100, #7981 Fig. 3(a,c) (Local SOAP) and #7985 Fig. 1(c,d) (Local GaLore) plot the same 4 drift &amp; accuracy curves.</p>
+<p>#7981 (FedPAC) studies preconditioner drift in federated second-order optimization (Local SOAP); #7985 (FedLore), submitted 3 min later, studies low-rank federated updates (Local GaLore).</p>
+<p>#7981 Figure 3(a,c) (Local SOAP) and #7985 Figure 1(c,d) (Local GaLore) show their main empirical motivation curves on ViT-Tiny/CIFAR-100: the same 4 drift &amp; accuracy curves.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t1_side_by_side.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/VkZkJ9Pw3Z/t1_side_by_side.webp" alt="Intact Fig. 3 of #7981 vs intact Fig. 1 of #7985 FedLore" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>#7985 Fig. 1(c) divides all 4 drift curves from #7981 Fig. 3(a) (y: 0–45) by 44.9 to fit y: 0–1 (non-IID r = 0.994–0.998; wiggle r = 0.88–0.95 vs control 0.29).</p>
 <p>#7985 Fig. 1(d) squeezes the 200-round accuracy curves onto 150 rounds (r ≥ 0.9996; 43.9% peak r119 → r89).</p>
@@ -575,8 +566,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h3>Towards Hierarchical Invariant Semantics for Inductive Knowledge Graph Reasoning</h3>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> &middot; <a href="https://openreview.net/forum?id=6vvzb6nMSe" target="_blank" rel="noopener">OpenReview #31498</a></div>
 <p>#31498 (HiKGR) proposes an inductive knowledge-graph reasoning GNN designed to filter out spurious training correlations.</p>
-<p>We&#x27;re looking at its main results table (Table 1, p. 8) comparing HiKGR against published GNN baselines across 12 inductive KG splits.</p>
-<p>Table 1 (p. 8) compares HiKGR to 9 baselines on 12 inductive KG splits (MRR, Hits@1, Hits@10).</p>
+<p>Table 1 (p. 8) shows its main results, comparing HiKGR against 9 published GNN baselines on 12 inductive KG splits (MRR, Hits@1, Hits@10).</p>
 <p>For RED-GNN, AdaProp, and KnowFormer, 83/108 cells match published papers to 3 decimals. Of the 25 diffs, 13 lower a baseline below HiKGR—and 0 flip against it.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t1_table1_vs_knowformer.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/6vvzb6nMSe/t1_table1_vs_knowformer.webp" alt="HiKGR Table 1 (p. 8) vs KnowFormer Table 2 (arXiv 2409.12865, p. 8)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Look at KnowFormer on FB15k-237 v2. All 3 metrics drop by exact 0.100—just the first digit minus one:</p>
@@ -598,9 +588,8 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>HaLA: Householder-adapted Linear Attention for Vision Transformers</h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=D7Pc87gHKB" target="_blank" rel="noopener">OpenReview #5626</a></div>
 <div class="colleague-note"><strong>Colleague review note (medium — TODO pass):</strong> (no comment)</div>
-<p>#5626 (HaLA) proposes a coordinate-free linear attention mechanism built directly on top of RAVLT&#x27;s vision backbone.</p>
-<p>We&#x27;re looking at the RAVLT baseline numbers reported across HaLA&#x27;s ImageNet, COCO, and ADE20K tables compared to RAVLT&#x27;s published paper.</p>
-<p>HaLA uses RAVLT&#x27;s (CVPR 2025) exact backbone, swapping only the feature map (A.9.1).</p>
+<p>#5626 (HaLA) proposes a coordinate-free linear attention mechanism built on RAVLT&#x27;s (CVPR 2025) exact vision backbone, swapping only the feature map (A.9.1).</p>
+<p>HaLA&#x27;s ImageNet, COCO, and ADE20K tables show RAVLT baseline numbers, which we compare to RAVLT&#x27;s published paper.</p>
 <p>Across 40 RAVLT cells in HaLA&#x27;s tables: 15 match published, 25 are lower, 0 higher—12 flipping ties/losses to HaLA wins.</p>
 <p>On ImageNet (Tab. 1), RAVLT-T/B/L drop below HaLA; RAVLT-S is omitted.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t1_imagenet.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/D7Pc87gHKB/t1_imagenet.webp" alt="HaLA Table 1 vs RAVLT Table 3 on ImageNet-1K" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -644,7 +633,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h3>When Privacy Hurts Mergeability: Geometry-Aware Model Merging under Differential Privacy</h3>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=NUkP7guv48" target="_blank" rel="noopener">OpenReview #39341</a></div>
 <p>#39341 (DP-Merging) studies differentially private model merging, combining independently trained DP task models into one multi-task model.</p>
-<p>We&#x27;re looking at its DP-merging baseline rows in main Tables 1, 2, 4 and Appendix Table 12 vs published non-private merging tables.</p>
+<p>Tables 1, 2, 4 and Appendix Table 12 show its DP-merging baseline rows, which we compare to published non-private merging tables.</p>
 <p>Appendix Table 12 (Table 11 in the initial PDF) claims CLIP ViT-B/16 DP runs (ε=4) with <code>±std</code>.</p>
 <p>Its &quot;DP + Weight Averaging&quot; row is AdaMerging&#x27;s published non-private ViT-B/32 row minus exactly 20.0 in all 8/8 tasks + Avg. Task Arithmetic &amp; TIES are minus 10/20/30.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/NUkP7guv48/t1_table12_vs_adamerging.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/NUkP7guv48/t1_table12_vs_adamerging.webp" alt="AdaMerging Table 1 (ViT-B/32) vs DP-Merging Table 12 (ViT-B/16)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
@@ -668,9 +657,8 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <div class="case-block case-featured" id="case-nu3KHzX29K">
 <h3>MuLoRA: Spectrally Balanced Low-Rank Adaptation for Continual Learning</h3>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> &middot; <a href="https://openreview.net/forum?id=nu3KHzX29K" target="_blank" rel="noopener">OpenReview #7972</a> &middot; <a href="https://openreview.net/forum?id=UVfHhKCfjj" target="_blank" rel="noopener">OpenReview #8053</a><div class="case-siblings">Related submission(s): #8053 SCULPT-LoRA: Spectral Sculpting for Continual Low-Rank Adaptation</div></div>
-<p>#7972 (MuLoRA) and #8053 (SCULPT-LoRA) are two continual-learning LoRA submissions tackling plasticity collapse with different methods and optimizers.</p>
-<p>We&#x27;re looking at their main benchmark tables (Tables 1–2) and component ablation (Table 3) side by side.</p>
-<p>Two ICLR 2027 submissions filed 2h 16m apart on Sep 2—#7972 MuLoRA and #8053 SCULPT-LoRA—propose different methods and never cite each other.</p>
+<p>#7972 (MuLoRA) and #8053 (SCULPT-LoRA) are two continual-learning LoRA submissions, filed 2h 16m apart on Sep 2, that tackle plasticity collapse with different methods and optimizers and never cite each other.</p>
+<p>Tables 1–2 show their main benchmarks and Table 3 their component ablation, which we compare side by side.</p>
 <p>Yet in Table 1, 6 of 8 own-method cells (mean ± std over 3 seeds) are identical to the second decimal.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t1_table1.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/nu3KHzX29K/t1_table1.webp" alt="Table 1 own-method comparison between MuLoRA (#7972) and SCULPT-LoRA (#8053)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Same pattern in Table 2: another 6 of 8 own-method cells match identically, incl. ± std—12 of 16 across Tables 1–2.</p>
@@ -693,8 +681,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>Matryoshka Continual Learning: Nested Representations for Continual Learning</h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=fpY4neF0kD" target="_blank" rel="noopener">OpenReview #10215</a> &middot; <a href="https://openreview.net/forum?id=ye0ymxxEE0" target="_blank" rel="noopener">OpenReview #10213</a><div class="case-siblings">Related submission(s): #10213 Learning with Unlearning: Synaptic Role Partitioning for Simultaneous Continual Learning and Machine Unlearning</div></div>
 <p>#10215 (MCL) proposes Matryoshka Continual Learning, using nested sub-embeddings to reduce catastrophic forgetting on vision and tactile benchmarks.</p>
-<p>We&#x27;re looking at its main-table Robotic Tactile Internet (RTI) results compared to sibling submission #10213 (LwU).</p>
-<p>Two ICLR 2027 submissions, compiled 32 s apart, propose different continual-learning methods (LwU #10213 vs MCL #10215) on the same Table 1.</p>
+<p>Table 1 shows its Robotic Tactile Internet (RTI) results. Sibling submission #10213 (LwU), compiled 32 s apart, proposes a different continual-learning method on the same Table 1.</p>
 <p>On RTI, their own-method rows match in 14/16 numbers—all 8 stds identical. Only the 2 accuracy means drop by exact 3.00 and 4.00.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t1_rti_own_row.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/fpY4neF0kD/t1_rti_own_row.webp" alt="Table 1 RTI own-method rows: LwU (#10213) vs MCL (#10215)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>MCL&#x27;s text below Table 1 shows which way the copy went: &quot;SNV leads Class-IL accuracy on all three benchmarks, by 2.96 points on Seq-CIFAR-100, 1.66 on Seq-Tiny-ImageNet, and 7.79 on RTI&quot;.</p>
@@ -715,8 +702,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>Learning What to Trust: Reliability-Conditioned Masked Modeling for Physiological Time Series</h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> &middot; <a href="https://openreview.net/forum?id=u5PBzl1YZJ" target="_blank" rel="noopener">OpenReview #47693</a> &middot; <a href="https://openreview.net/forum?id=iPvVOfpJOk" target="_blank" rel="noopener">OpenReview #348</a><div class="case-siblings">Related submission(s): #348 RAMP: Reliability Adaptive Masking for Pretraining Noisy Multimodal Physiological Signals</div></div>
 <p>#47693 (QRAFT) proposes reliability-aware masked self-supervised pretraining for noisy wearable ECG/PPG signals and blood-pressure transfer.</p>
-<p>We&#x27;re looking at its main tables, figures, and ablations compared to an undisclosed parallel submission, #348 (RAMP).</p>
-<p>Two parallel ICLR 2027 papers—QRAFT and RAMP—do reliability-aware masked pretraining on noisy ECG/PPG for reconstruction and blood pressure.</p>
+<p>We compare its main tables, figures, and ablations to an undisclosed parallel submission, #348 (RAMP), which also does reliability-aware masked pretraining on noisy ECG/PPG for reconstruction and blood pressure.</p>
 <p>Below: QRAFT&#x27;s main Tables 1–2 (PPG &amp; MIMIC-III BP) reappear verbatim across 8 RAMP tables as &quot;Fixed Precision,&quot; without disclosure.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/u5PBzl1YZJ/t1_headline_tables.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/u5PBzl1YZJ/t1_headline_tables.webp" alt="RAMP Table 1 vs QRAFT Tables 1 and 2" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Could the same lab just have used QRAFT as a baseline without saying so? No—look at the ablations.</p>
@@ -735,8 +721,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=fLb0wZaF58" target="_blank" rel="noopener">OpenReview #32990</a> &middot; <a href="https://openreview.net/forum?id=rVekyeo6xZ" target="_blank" rel="noopener">OpenReview #32965</a><div class="case-siblings">Related submission(s): #32965 Action-Aware Spatial Supervision for Weakly Supervised Affordance Grounding</div></div>
 <div class="colleague-note"><strong>Colleague review note (medium — TODO pass):</strong> This is sus as fuck, but find it hard at first glance to determine what it actually affects. Might be some copying mistake that led them to withdraw?</div>
 <p>#32990 proposes a weakly supervised affordance-grounding method that localizes object regions supporting actions from exocentric images.</p>
-<p>We&#x27;re looking at its component ablation table compared to an undisclosed sibling ICLR 2027 submission (#32965).</p>
-<p>Two ICLR 2027 affordance-grounding papers on AGD20K share one exact Unseen triple to 4 decimals: <code>1.1044 / 0.4438 / 1.4760</code> (unique across ~42.7k ICLR 2027 + all ICLR 2025 papers).</p>
+<p>Its component ablation table and an undisclosed sibling ICLR 2027 submission (#32965) share one exact AGD20K Unseen triple to 4 decimals: <code>1.1044 / 0.4438 / 1.4760</code> (unique across ~42.7k ICLR 2027 + all ICLR 2025 papers).</p>
 <p>In #32965, it&#x27;s the full method (<code>Ours</code>, 3 new modules). In #32990, it&#x27;s <code>Base model</code> (0 modules).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/fLb0wZaF58/t1_tables_compare.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/fLb0wZaF58/t1_tables_compare.webp" alt="#32965 Table 2 (Ours) vs #32990 revised Table 2 (Base model)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>Why this isn&#x27;t a shared-spreadsheet mix-up: each Seen value differs in exactly ONE digit (<code>0.8[6→8]75</code>, <code>0.5[2→1]18</code>, <code>1.5[7→1]40</code>).</p>
@@ -862,7 +847,7 @@ This article lists submissions to ICLR 2027 that we suspect were the product of 
 <h4>Bounded Domains for Symplectic Groups and Applications to Representation Learning</h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> &middot; <a href="https://openreview.net/forum?id=aqsOlxs5FH" target="_blank" rel="noopener">OpenReview #44934</a> &middot; <a href="https://openreview.net/forum?id=MA5s0xrkQr" target="_blank" rel="noopener">OpenReview #48191</a><div class="case-siblings">Related submission(s): #48191 Symmetric Spaces of Groups over Involutive Algebras for Graph Embeddings</div></div>
 <p>#44934 and #48191 both generalize Siegel spaces via symplectic groups over involutive algebras to build bounded-domain neural nets and graph embeddings (complex HB_n vs quaternionic QB_n).</p>
-<p>We&#x27;re comparing their Sec. 2–3 math &amp; proofs, Sec. 5.2 GCN, and graph benchmark tables.</p>
+<p>We compare their Sec. 2–3 math &amp; proofs, Sec. 5.2 GCN, and graph benchmark tables.</p>
 <p>Two undisclosed ICLR 2027 papers—created the same day, PDFs compiled 47 min apart—share 22% / 29% of their body text (64 passages ≥10 words in revised PDFs; ~90% new to this pair), incl. Sec. 2 math and the same Sec. 5.2 GCN claimed as a contribution in both (p. 2, p. 6).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t1_sec52_gcn.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/aqsOlxs5FH/t1_sec52_gcn.webp" alt="#44934 vs #48191 Contributions (p. 2) and verbatim Sec. 5.2 GCN (p. 6)" loading="lazy" decoding="async" class="blogpost-img100"></a></figure>
 <p>The shared template extends into Sec. 3&#x27;s theorem chain: #48191 Prop. 3.1 uses the exact same complex-i formula as #44934 Prop. 3.1.</p>
