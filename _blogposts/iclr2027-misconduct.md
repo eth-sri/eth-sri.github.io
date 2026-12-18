@@ -1,7 +1,7 @@
 ---
 layout: blogpost
 category: other
-title: "Suspected cases of Misconduct in ICLR 2027"
+title: "Suspected Cases of Misconduct in ICLR 2027 Submissions"
 blogpost-authors: "Niels Mündler, Jasper Dekoninck, Martin Vechev"
 date: 2026-12-18
 draft: true
