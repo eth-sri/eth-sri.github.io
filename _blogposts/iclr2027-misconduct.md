@@ -4,6 +4,7 @@ category: other
 title: "Suspected cases of Misconduct in ICLR 2027"
 blogpost-authors: "Niels Mündler, Jasper Dekoninck, Martin Vechev"
 date: 2026-12-18
+draft: true
 thumbnail: iclr2027-misconduct/thumbnail.webp
 show_title_thumbnail: false
 usemathjax: false
@@ -989,7 +990,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 
 <h4>What if you catch an innocent mistake?</h4>
 
-<p>As mentioned above we take great care to filter out cases of innocent mistakes. A full list of papers with suspicious but possibly innocent issues can be found <a href="#TODO-full-list-link">here</a> and we invite authors to inspect it and correct any found errors.</p>
+<p>As mentioned above we take great care to filter out cases of innocent mistakes. A full list of papers with suspicious but possibly innocent issues can be found <a href="/assets/blog/iclr2027-misconduct/iclr2027-findings.csv" download>here</a> and we invite authors to inspect it and correct any found errors.</p>
 
 <p>If an author believes to be listed here wrongfully, we are open to receiving and discussing clarifications.</p>
 

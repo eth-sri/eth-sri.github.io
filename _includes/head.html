@@ -4,6 +4,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="ckvdwsStk3fVdIYn7ZyP_y3qKjn3ONsuk6nj-hEnDbg" />
   {%- seo -%}
+  {%- if page.draft %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.layout == 'matharena' %}
