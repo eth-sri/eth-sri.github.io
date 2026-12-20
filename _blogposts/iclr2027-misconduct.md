@@ -2,6 +2,7 @@
 layout: blogpost
 category: other
 title: "Numerical Irregularities in ICLR 2027 Submissions"
+permalink: /blog/iclr2027-irregularities
 blogpost-authors: "Niels Mündler, Jasper Dekoninck, Martin Vechev"
 date: 2026-12-18
 draft: true
