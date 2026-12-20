@@ -231,22 +231,31 @@ excerpt: "We list ICLR 2027 submissions with numerical irregularities."
     border-color: #1a7f37;
     color: #fff;
   }
-  /* Temporary highlight for newly added cases */
-  .case-nav button.new-case {
-    background: #f3e8ff;
-    border-color: #a78bfa;
-    color: #6d28d9;
+  /* Dropdown for non-accepted, non-representative cases */
+  .case-nav-papers select.case-nav-more {
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 2px 10px;
+    margin: 0;
+    border: 1px solid #c4ccd6;
+    border-radius: 16px;
+    background: #fff;
+    color: #1f3a60;
+    cursor: pointer;
+    max-width: 100%;
   }
-  .case-nav button.new-case:hover {
-    border-color: #6d28d9;
+  .case-nav-papers select.case-nav-more:hover {
+    border-color: #1f3a60;
   }
-  .case-nav button.new-case.active {
-    background: #6d28d9;
-    border-color: #6d28d9;
+  .case-nav-papers select.case-nav-more.active {
+    background: #1f3a60;
+    border-color: #1f3a60;
     color: #fff;
   }
-  .case-nav button.new-case.accepted {
-    border: 2px solid #dc2626;
+  .case-nav-papers select.case-nav-more option {
+    background: #fff;
+    color: #1f3a60;
   }
   #cases.js-cases .case-group > h2,
   #cases.js-cases .case-block {
@@ -387,18 +396,49 @@ excerpt: "We list ICLR 2027 submissions with numerical irregularities."
       current = caseEl;
       groups.forEach(function (g, i) { cats.children[i].classList.toggle("active", g === group); });
       papers.innerHTML = "";
+      var others = [];
       casesOf(group).forEach(function (c) {
+        if (!c.hasAttribute("data-accepted") && !c.hasAttribute("data-representative")) {
+          others.push(c);
+          return;
+        }
         var b = document.createElement("button");
         b.type = "button";
         b.textContent = c.getAttribute("data-label");
         b.title = c.querySelector("h3, h4").textContent.replace(/#$/, "").trim();
         if (c.hasAttribute("data-accepted")) b.classList.add("accepted");
         if (c.hasAttribute("data-representative")) b.classList.add("representative");
-        if (c.hasAttribute("data-new")) b.classList.add("new-case");
         if (c === caseEl) b.classList.add("active");
         b.addEventListener("click", function () { select(c, true); });
         papers.appendChild(b);
       });
+      if (others.length) {
+        var sel = document.createElement("select");
+        sel.className = "case-nav-more";
+        sel.setAttribute("aria-label", "Other submissions in " + group.name);
+        var ph = document.createElement("option");
+        ph.value = "";
+        ph.disabled = true;
+        ph.textContent = "Other submissions (" + others.length + ")";
+        sel.appendChild(ph);
+        others.forEach(function (c) {
+          var opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.getAttribute("data-label");
+          sel.appendChild(opt);
+        });
+        if (others.indexOf(caseEl) >= 0) {
+          sel.value = caseEl.id;
+          sel.classList.add("active");
+        } else {
+          sel.value = "";
+        }
+        sel.addEventListener("change", function () {
+          var target = document.getElementById(sel.value);
+          if (target) select(target, true);
+        });
+        papers.appendChild(sel);
+      }
       var i = all.indexOf(caseEl);
       pager.innerHTML = "";
       var paperRow = document.createElement("div");
@@ -574,7 +614,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 <span id="ref-ifnqPJaf0e-1"><a href="#refsrc-ifnqPJaf0e-1">[1]</a> Hu et al., <a href="https://arxiv.org/abs/2106.09685"><i>LoRA: Low-Rank Adaptation of Large Language Models</i></a>, ICLR 2022</span>
 </div>
 </div>
-<div class="case-block" id="case-RT78MFtfKQ" data-new="1" data-label="AIS-Bench" data-accepted="1">
+<div class="case-block" id="case-RT78MFtfKQ" data-label="AIS-Bench" data-accepted="1">
 <h4>AIS-Bench: An AI Scientist Benchmark for Autonomous Scientific Discovery<a class="case-anchor" href="#case-RT78MFtfKQ" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=RT78MFtfKQ" target="_blank" rel="noopener">OpenReview #39831</a></div>
 <p>AIS-Bench (#39831, ICLR 2027) scores AI-scientist agents on idea reconstruction, code and reporting.</p>
@@ -595,7 +635,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 </div>
 </div>
 
-<div class="case-block" id="case-t09qJcvW7h" data-new="1" data-label="BRIDGE" data-accepted="1">
+<div class="case-block" id="case-t09qJcvW7h" data-label="BRIDGE" data-accepted="1">
 <h4>BRIDGE: Robustness as Dynamic Generalization without Parameter Updates<a class="case-anchor" href="#case-t09qJcvW7h" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=t09qJcvW7h" target="_blank" rel="noopener">OpenReview #37930</a></div>
 <div class="colleague-note">How our automated check detected these curves without fitting a spline first: it applies a second-difference (high-pass) filter to every extracted curve, cancelling any smooth trend and leaving only the point-to-point noise, which is then matched against common seeded random number streams.</div>
@@ -623,7 +663,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 </div>
 </div>
 
-<div class="case-block" id="case-bkwlR0ND2g" data-new="1" data-label="ENGRAM" data-accepted="1">
+<div class="case-block" id="case-bkwlR0ND2g" data-label="ENGRAM" data-accepted="1">
 <h4>ENGRAM: Associative Recall for Prolonged Test-Time Adaptation<a class="case-anchor" href="#case-bkwlR0ND2g" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=bkwlR0ND2g" target="_blank" rel="noopener">OpenReview #18804</a></div>
 <p>#18804 (ENGRAM) gives test-time adaptation a memory of past parameter adjustments, so a model can recall them when a corruption returns.</p>
@@ -641,7 +681,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 <p>Both figures are unchanged in the camera-ready. Accepted at ICLR 2027.</p>
 </div>
 
-<div class="case-block" id="case-CQhfkgeoPM" data-new="1" data-label="Task-State Agents" data-accepted="1">
+<div class="case-block" id="case-CQhfkgeoPM" data-label="Task-State Agents" data-accepted="1">
 <h4>Learning Task-State Abstractions for Long-Horizon Database Agents<a class="case-anchor" href="#case-CQhfkgeoPM" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=CQhfkgeoPM" target="_blank" rel="noopener">OpenReview #15879</a></div>
 <p>#15879 TSADB gives a database agent a learned task state and trains a small PPO <a id="refsrc-CQhfkgeoPM-1" href="#ref-CQhfkgeoPM-1">[1]</a> policy that picks tools, while a frozen GPT-5 <a id="refsrc-CQhfkgeoPM-2" href="#ref-CQhfkgeoPM-2">[2]</a> writes the tool arguments.</p>
@@ -668,7 +708,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 </div>
 </div>
 
-<div class="case-block" id="case-ZFCw6a3QKH" data-new="1" data-label="Privilege Distill." data-accepted="1">
+<div class="case-block" id="case-ZFCw6a3QKH" data-label="Privilege Distill." data-accepted="1">
 <h4>Not All Privilege Is Distillable: Calibrating Teacher Corrections for Few-Step Video Generation<a class="case-anchor" href="#case-ZFCw6a3QKH" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=ZFCw6a3QKH" target="_blank" rel="noopener">OpenReview #492</a></div>
 <p>#492 distills few-step video generators from a teacher that sees privileged future frames. It introduces PITV, a measure of how much teacher corrections vary across reference videos.</p>
@@ -683,7 +723,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 <p>Unchanged in the camera-ready. Accepted at ICLR 2027.</p>
 </div>
 
-<div class="case-block" id="case-wUmx9uhfE5" data-new="1" data-label="Verifiable P2V" data-accepted="1">
+<div class="case-block" id="case-wUmx9uhfE5" data-label="Verifiable P2V" data-accepted="1">
 <h4>Verifiable Paper-to-Video Generation<a class="case-anchor" href="#case-wUmx9uhfE5" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=wUmx9uhfE5" target="_blank" rel="noopener">OpenReview #10491</a></div>
 <div class="colleague-note">The discrepancy between Table 1 and Figure 4 (left) may suggest a leftover placeholder plot initialized with random numbers, though it still appears in the paper as an experimental result.</div>
@@ -701,7 +741,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 <p>Fig. 4 (left) is unchanged in the Nov 15 revision. Accepted at ICLR 2027.</p>
 </div>
 
-<div class="case-block" id="case-n9zG3wmMK9" data-new="1" data-label="UNIT-MIB" data-accepted="1">
+<div class="case-block" id="case-n9zG3wmMK9" data-label="UNIT-MIB" data-accepted="1">
 <h4>Uncertainty-Driven Trustworthy Multi-modal Information Bottleneck Clustering<a class="case-anchor" href="#case-n9zG3wmMK9" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=n9zG3wmMK9" target="_blank" rel="noopener">OpenReview #11848</a></div>
 <div class="colleague-note">While the residual noise matches the seeded random number stream, we did not recover the exact underlying trend formula.</div>
@@ -720,7 +760,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 </div>
 </div>
 
-<div class="case-block" id="case-hoVTOkIhvt" data-new="1" data-label="LatentStream" data-accepted="1">
+<div class="case-block" id="case-hoVTOkIhvt" data-label="LatentStream" data-accepted="1">
 <h4>Beyond Retrieval: Progressive Latent Memory Evolution for Streaming Video Understanding<a class="case-anchor" href="#case-hoVTOkIhvt" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-accept">Accepted at ICLR 2027</span> <a href="https://openreview.net/forum?id=hoVTOkIhvt" target="_blank" rel="noopener">OpenReview #8360</a></div>
 <div class="colleague-note">Three of the 45 text-token points do not match the seeded stream, so the exact origin of those three points remains unclear.</div>
@@ -950,7 +990,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <span id="ref-pep79Uc1B8-3"><a href="#refsrc-pep79Uc1B8-3">[3]</a> Pan et al., <a href="https://arxiv.org/abs/2412.01256"><i>NLPrompt: Noise-Label Prompt Learning for Vision-Language Models</i></a>, CVPR 2025</span>
 </div>
 </div>
-<div class="case-block" id="case-uZy3BzTx20" data-new="1" data-label="SR-PPO">
+<div class="case-block" id="case-uZy3BzTx20" data-label="SR-PPO">
 <h4>Learning with a Single Rollout via Pass@k Policy Optimization<a class="case-anchor" href="#case-uZy3BzTx20" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=uZy3BzTx20" target="_blank" rel="noopener">OpenReview #27449</a></div>
 <div class="colleague-note">While a discrepancy between plots and tables alone could suggest an accidental placeholder, the revised version redrew the plots and again used seeded random noise.</div>
@@ -971,7 +1011,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Rejected at ICLR 2027.</p>
 </div>
 
-<div class="case-block" id="case-5QXqEF9niI" data-new="1" data-label="Physio-DPO">
+<div class="case-block" id="case-5QXqEF9niI" data-label="Physio-DPO">
 <h4>Physio-DPO: Aligning Protein Language Models with Local Energy Gaps to Mitigate Structural Hallucinations<a class="case-anchor" href="#case-5QXqEF9niI" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=5QXqEF9niI" target="_blank" rel="noopener">OpenReview #21292</a></div>
 <p>#21292 Physio-DPO fine-tunes a protein language model (ProGen2-XL <a id="refsrc-5QXqEF9niI-1" href="#ref-5QXqEF9niI-1">[1]</a>) with DPO <a id="refsrc-5QXqEF9niI-2" href="#ref-5QXqEF9niI-2">[2]</a>, weighting preference pairs by local energy gaps.</p>
@@ -991,7 +1031,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 </div>
 </div>
 
-<div class="case-block" id="case-YKHB1yEnWz" data-new="1" data-label="PACT">
+<div class="case-block" id="case-YKHB1yEnWz" data-label="PACT">
 <h4>Plausibility Is Not Quality: Observability-Aware Optical Evidence for Surveillance Image Assessment<a class="case-anchor" href="#case-YKHB1yEnWz" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Withdrawn</span> <a href="https://openreview.net/forum?id=YKHB1yEnWz" target="_blank" rel="noopener">OpenReview #11502</a></div>
 <p>#11502 PACT scores how physically plausible a surveillance frame looks, separately from its image quality. The paper&#x27;s central claim is that quality (MOS) and plausibility (PPS) are &quot;dissociable&quot;.</p>
@@ -1008,7 +1048,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Withdrawn from ICLR 2027, with no author response on OpenReview.</p>
 </div>
 
-<div class="case-block" id="case-Hoj8bAyczQ" data-new="1" data-label="OP-FRS">
+<div class="case-block" id="case-Hoj8bAyczQ" data-label="OP-FRS">
 <h4>Controlling Functional Drift in Replay-Free Continual Open-Vocabulary Segmentation<a class="case-anchor" href="#case-Hoj8bAyczQ" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=Hoj8bAyczQ" target="_blank" rel="noopener">OpenReview #14082</a></div>
 <p>#14082 (OP-FRS) adapts an open-vocabulary segmenter to new datasets. It filters each update with a &quot;composed Jacobian&quot; that predicts how the update changes protected outputs.</p>
@@ -1026,7 +1066,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Fig. 6 is the same in the submission and the revised PDF. Rejected at ICLR 2027.</p>
 </div>
 
-<div class="case-block" id="case-PIGKDEmNPQ" data-new="1" data-label="BranchFence">
+<div class="case-block" id="case-PIGKDEmNPQ" data-label="BranchFence">
 <h4>BranchFence: Closing Recoverable Query-Planning Hazards under Fixed Native Exposure<a class="case-anchor" href="#case-PIGKDEmNPQ" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=PIGKDEmNPQ" target="_blank" rel="noopener">OpenReview #18384</a></div>
 <p>#18384 (BranchFence) reranks PostgreSQL&#x27;s join-planning choices to avoid spills and timeouts.</p>
@@ -1046,7 +1086,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 </div>
 </div>
 
-<div class="case-block" id="case-mJmUiHJyf9" data-new="1" data-label="TRAQ">
+<div class="case-block" id="case-mJmUiHJyf9" data-label="TRAQ">
 <h4>Beyond Modality Importance: Token Routing Attention for Multimodal LLM Quantization<a class="case-anchor" href="#case-mJmUiHJyf9" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=mJmUiHJyf9" target="_blank" rel="noopener">OpenReview #29246</a></div>
 <p>#29246 (TRAQ) quantizes multimodal LLMs by routing each token between a text and a vision smoothing scale, based on its activation magnitude.</p>
@@ -1066,7 +1106,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 </div>
 </div>
 
-<div class="case-block" id="case-yFskqfP4mX" data-new="1" data-label="GSPS">
+<div class="case-block" id="case-yFskqfP4mX" data-label="GSPS">
 <h4>GSPS: Global Style-guided Protection Synthesis for Ownership Verification and Leakage Tracing of Unlabeled Datasets in Semi-Supervised Learning<a class="case-anchor" href="#case-yFskqfP4mX" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=yFskqfP4mX" target="_blank" rel="noopener">OpenReview #9093</a></div>
 <p>#9093 (GSPS) watermarks unlabeled text datasets with an LLM-chosen writing style. Its QASS module evolves style prompts, scored by four sub-metrics (SF, LS, SR, CT) and their mean CS.</p>
@@ -1188,7 +1228,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 </div>
 </div>
 
-<div class="case-block" id="case-tjPAfnz7Iv" data-new="1" data-label="InfoAno">
+<div class="case-block" id="case-tjPAfnz7Iv" data-label="InfoAno">
 <h4>InfoAno: Information-Theoretic Face Anonymization<a class="case-anchor" href="#case-tjPAfnz7Iv" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Rejected</span> <a href="https://openreview.net/forum?id=tjPAfnz7Iv" target="_blank" rel="noopener">OpenReview #31980</a></div>
 <div class="colleague-note">The affected figure appears only in the appendix, so its impact on the main-text results is limited.</div>
@@ -1205,7 +1245,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>Rejected at ICLR 2027. The revised OpenReview PDF (p. 31) keeps Fig. 18(a) unchanged from the submission (p. 29).</p>
 </div>
 
-<div class="case-block" id="case-yThP9SXO5W" data-new="1" data-label="EVR">
+<div class="case-block" id="case-yThP9SXO5W" data-label="EVR">
 <h4>Epistemic Variance Reduction Against Hallucinations in VLM Reinforcement Learning<a class="case-anchor" href="#case-yThP9SXO5W" aria-label="Link to this case">#</a></h4>
 <div class="case-meta"><span class="status-badge status-other">Desk Rejected</span> <a href="https://openreview.net/forum?id=yThP9SXO5W" target="_blank" rel="noopener">OpenReview #42565</a></div>
 <div class="colleague-note">This submission was desk-rejected, and an accidental placeholder cannot be ruled out, though it appears unlikely.</div>
@@ -1689,10 +1729,6 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
   <li>AI triage: About 97% of the flagged submissions are filtered out as false positives. The remaining <strong>232</strong> findings on 263 submissions are included in the search.</li>
   <li>Manual review: We manually reviewed <strong>57</strong> findings that passed a significance review, removed <strong>6</strong> as minor or possibly accidental, and present the remaining <strong>51</strong> individually in this post.</li>
 </ul>
-
-<h4>If my paper is listed with "None", does that mean it is fine?</h4>
-
-<p>No. "None" means that our automated checks found nothing, or that a flag was dismissed as a false positive. Not all papers contained results that our automatic scripts could process. For example, of the ~42,700 submissions, about 40,300 had tables we could parse, about 22,000 had plotted curves we could extract, and about 21,000 had curves long enough for the random-number check. Also, we only checked the version available at submission time.</p>
 
 <h4>Why do you list the papers with full titles?</h4>
 
