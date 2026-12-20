@@ -1127,20 +1127,20 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 
 <h4>How did we find these cases?</h4>
 
-<p>We gave a coding agent the full list of ICLR 2027 submissions (~42,700 papers) and had it build automated checks for numbers that match another source. The checks include:</p>
+<p>We gave a coding agent the full list of ICLR 2027 submissions (~42,700 papers) and asked it to build easily verifiable checks that can be used to find irregularities at scale. The checks include:</p>
 
 <ul>
   <li><strong>Tables</strong>
     <ul>
       <li>Result rows that appear in more than one submission, where at least one presents the row as its own contribution.</li>
       <li>Result rows equal to another row in the same table, or to a published table, shifted by a constant offset (or equal to the best other method plus an offset).</li>
-      <li>Baseline rows that match published numbers in most cells but differ in a few, where the differing cells change which method ranks first (broad differences in both directions are treated as re-runs and not flagged).</li>
+      <li>Baseline rows that match published numbers in most cells but differ in a few, where the differing cells change which method ranks first.</li>
       <li>Internal arithmetic, such as printed averages that do not equal the mean of their row.</li>
     </ul>
   </li>
   <li><strong>Text</strong>
     <ul>
-      <li>Verbatim word runs and TF-IDF similarity between concurrent submissions that do not cite each other (boilerplate removed).</li>
+      <li>Verbatim word runs and TF-IDF similarity between concurrent submissions that do not cite each other.</li>
     </ul>
   </li>
   <li><strong>Figures</strong>
@@ -1152,17 +1152,17 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
   </li>
 </ul>
 
-<p>Most flagged papers have a benign explanation (shared benchmark tables, public baselines, LaTeX templates, coincidental matches). Flagged papers were first triaged by AI agents and then reviewed by us. Every listed case was re-checked against the latest OpenReview version of the paper and the authors' responses, noting whether an issue was fixed in a revision. We list a case when the affected figure or table is the only independent support for a result or claim stated in the paper, and the paper does not explain the match.</p>
+<p>Most flagged papers have a benign explanation (shared benchmark tables, public baselines, LaTeX templates, coincidental matches). Flagged papers were first triaged by AI agents and then reviewed by us. We list a case when the affected figure or table is the only independent support for a result or claim stated in the paper, and the paper does not explain the match.</p>
 
-<p>For our review, the agents summarized each finding as a short sequence of paragraphs and images. The cases in this post are these summaries, checked and edited by us.</p>
+<p>For our review, the agents summarized each finding as a short sequence of paragraphs and images inspired by Twitter threads.  We recommend this format for reviewing agentic findings to other researchers with similar goals, as it appears to be highly readable. The cases in this post are these summaries, checked and edited by us.</p>
 
 <h4>How many papers were flagged and checked at each stage?</h4>
 
 <ul>
-  <li><strong>42,705</strong> ICLR 2027 submission PDFs scanned.</li>
-  <li>Submissions flagged per check (a submission can be flagged by several): <strong>4,862</strong> by text overlap, <strong>1,869</strong> by image hashes, <strong>1,586</strong> by baseline differences, <strong>1,491</strong> by table-row matches, <strong>1,040</strong> by curve matches, <strong>529</strong> by random-number curves, <strong>175</strong> by table arithmetic.</li>
-  <li>About 97% of the flagged submissions filtered out as false positives in AI triage. The remaining <strong>232</strong> findings on 263 submissions are all included in the search.</li>
-  <li>We manually reviewed <strong>39</strong> strong findings that passed a significance review (the affected element is the only independent support for a stated claim), removed <strong>5</strong> as minor or possibly accidental, and present the remaining <strong>34</strong> individually in this post (48 submissions including concurrent ones, 4 of them accepted at ICLR 2027).</li>
+  <li>All papers: <strong>42,705</strong> ICLR 2027 submissions.</li>
+  <li>Submissions flagged per check: <strong>4,862</strong> by text overlap, <strong>1,869</strong> by image hashes, <strong>1,586</strong> by baseline differences, <strong>1,491</strong> by table-row matches, <strong>1,040</strong> by curve matches, <strong>529</strong> by random-number curves, <strong>175</strong> by table arithmetic.</li>
+  <li>AI triage: About 97% of the flagged submissions are filtered out as false positives. The remaining <strong>232</strong> findings on 263 submissions are included in the search.</li>
+  <li>Manual review: We manually reviewed <strong>39</strong> findings that passed a significance review, removed <strong>5</strong> as minor or possibly accidental, and present the remaining <strong>34</strong> individually in this post.</li>
 </ul>
 
 <h4>If my paper is listed with "None", does that mean it is fine?</h4>
@@ -1175,7 +1175,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 
 <h4>What if a finding has an innocent explanation?</h4>
 
-<p>Some may: a placeholder figure that was never replaced, an illustration whose description was left out, or an error while assembling a table. But even an honest mistake of this kind has no good excuse: every number presented as a result should come from the experiment it describes, and the authors are responsible for checking that before submitting. Where the paper or its authors offer an explanation, we say so in the case. Findings that are minor or possibly benign are included in the search, and we invite authors to check their papers and correct errors.</p>
+<p>Some findings may be honest mistakes, such as a placeholder figure that the authors forgot to replace, or a typo while assembling a table. But even an honest mistake of this kind has no good excuse and the authors are fully responsible for checking validating there results before submission. We invite authors to use our search to check their own submissions for findings that we did not display here.</p>
 
 <p>If you are an author and believe a finding is wrong, for example because the figure shows a disclosed simulation or because you can share the logs or code of the run behind it, please email one of the authors of this post. We will re-check the finding and correct or remove it in the post and in the search.</p>
 
