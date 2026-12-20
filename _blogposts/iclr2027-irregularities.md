@@ -8,7 +8,7 @@ draft: true
 thumbnail: iclr2027-irregularities/thumbnail.webp
 show_title_thumbnail: false
 usemathjax: false
-tldr: "We found numerical irregularities in 65 ICLR 2027 submissions, 12 of which were accepted. In 35 of them, plotted results are the output of a seeded random number generator. Such figures have become much more common since 2026, which we believe is caused by the growing use of LLMs during manuscript creation."
+tldr: "We found significant numerical irregularities in 65 ICLR 2027 submissions, 12 of which were accepted. In 35 of them, plotted results are the output of a seeded random number generator. Such figures have become much more common since 2026, which we believe is caused by the growing use of LLMs during manuscript creation."
 excerpt: "We list ICLR 2027 submissions with numerical irregularities."
 ---
 
@@ -454,7 +454,7 @@ excerpt: "We list ICLR 2027 submissions with numerical irregularities."
 
 We checked all 42,705 ICLR 2027 submissions with automated tests for irregularities. The main findings concern random numbers used for graph generation, results copied from other papers and apparently manipulated baselines. 
 
-Most cases concern figures generated from random numbers. Here, alleged results are actually generated using a random number generator. This means we could reproduce figures exactly using the Python or NumPy random number generator with a common seed (e.g. 42, or 2026).
+166 of 263 automatically detected cases concern figures generated from random numbers. Here, alleged results are actually generated using a random number generator. This means we could reproduce figures exactly using the Python or NumPy random number generator with a common seed (e.g. 42, or 2026).
 
 Concerningly, such cases have become much more common in the last 2 years. We ran the same detector on all ICLR submissions from 2021 to 2027. Up to 2025, we confirmed about 1 to 2 papers per 1,000 papers. Since 2026, it has been about 7 to 9. Meanwhile, other irregularities, such as results copied from other papers and baselines with edited values, remain rare in every year.
 
@@ -462,7 +462,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 
 <p>A plausible mechanism that links this rise to LLMs is illustrated by our finding for submission <a href="#case-4kWaRylmcv">#16787</a>: its main text describes the relevant figure as &quot;illustrat[ing] this failure mode&quot;, while the appendix analyzes the same figure as a real training run. We suspect that the authors asked a coding agent to create a figure that illustrates a training run, which the agent interpreted as permission to use randomly generated placeholder numbers. The authors did not notice this and later interpreted the plot as if it depicted the actual data.</p>
 
-<p>Below we list the <strong>51</strong> most significant cases we found and manually reviewed. These represent cases that we believe invalidate the papers' results and were caused by gross negligence or malpractice. They cover <strong>65 submissions</strong>, <strong>12</strong> of them accepted at ICLR 2027. We also provide an extensive list of all flagged papers, and recommend authors of ICLR 2027 submissions to check whether their paper contains irregularities.</p>
+<p>Below we list <strong>65</strong> submissions that contain significant irregularities, which we manually reviewed. These represent cases that we believe invalidate the papers' results and were caused by gross negligence or malpractice. Of these, <strong>12</strong> were accepted at ICLR 2027. We also provide an extensive list of all flagged papers, and recommend authors of ICLR 2027 submissions to check whether their paper contains irregularities.</p>
 
 <h3 id="search">Search all ICLR 2027 submissions</h3>
 
