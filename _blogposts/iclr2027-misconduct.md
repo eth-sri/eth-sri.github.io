@@ -435,13 +435,9 @@ Such curves have become much more common. We ran the same detector on the accept
 
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/seeded_trend_accepted.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/seeded_trend_accepted.webp" alt="Accepted ICLR papers with curves generated from seeded random numbers per 1,000 checkable papers, 2021 to 2027" loading="lazy" decoding="async" class="blogpost-img80"></a><figcaption class="case-caption">Accepted ICLR papers with curves generated from seeded random numbers, per 1,000 accepted papers with at least one vector-drawn curve long enough to test. Flagged by the detector, confirmed by manual review, with 95% intervals.</figcaption></figure>
 
-<p>Below we list the <strong>34</strong> most significant cases we found, covering <strong>48 submissions</strong>, <strong>4</strong> of them accepted at ICLR 2027. Less significant findings are included in the search below. The listed cases by type:</p>
-<ul>
-<li><a href="#cat-1">Curves that match seeded random number generators</a>: 18 submissions (2 accepted).</li>
-<li><a href="#cat-2">Curves that match other papers' curves up to a scale factor</a>: 3 cases, 5 submissions (1 accepted).</li>
-<li><a href="#cat-3">Table values</a>: baseline values lower than in their cited source, averages that do not match their cells, and rows equal to published rows minus a constant: 4 submissions (1 accepted).</li>
-<li><a href="#cat-5">Concurrent submissions with identical results</a>: 9 cases, 21 submissions.</li>
-</ul>
+<p>A plausible explanation is illustrated by our case <a href="#case-4kWaRylmcv">#16787</a>: the main text says that an appendix figure &quot;illustrates this failure mode&quot;, while the appendix presents the same figure as a real training run. Possibly the authors asked a coding agent to create a figure that illustrates the training curve, which the agent interpreted as permission to use placeholder numbers. The authors did not notice and later interpreted the plot as if it depicted the actual data.</p>
+
+<p>Below we list the <strong>34</strong> most significant cases we found, covering <strong>48 submissions</strong>, <strong>4</strong> of them accepted at ICLR 2027. Less significant findings are included in the search below.</p>
 
 <h3 id="search">Search all ICLR 2027 submissions</h3>
 
@@ -1156,11 +1152,8 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <ul>
   <li><strong>42,705</strong> ICLR 2027 submission PDFs scanned.</li>
   <li>Submissions flagged per check (a submission can be flagged by several): <strong>4,862</strong> by text overlap, <strong>1,869</strong> by image hashes, <strong>1,586</strong> by baseline differences, <strong>1,491</strong> by table-row matches, <strong>1,040</strong> by curve matches, <strong>529</strong> by random-number curves, <strong>175</strong> by table arithmetic.</li>
-  <li>About 97% of the flagged submissions set aside in AI triage, leaving <strong>232</strong> logged findings on 263 submissions. Two of these findings concern the same paper (#7981) and are shown as one case, so they make up <strong>231</strong> distinct cases.</li>
-  <li><strong>83</strong> findings rated medium or weak (minor, unclear or likely benign), leaving <strong>149</strong> strong findings (143, plus 6 groups of concurrent submissions).</li>
-  <li><strong>92</strong> strong findings not retained in a per-case significance review (requiring that the affected element is the only independent support for a stated claim), leaving <strong>57</strong>.</li>
-  <li>Final manual review: <strong>5</strong> of the first <strong>39</strong> removed as minor or possibly accidental, leaving the <strong>34</strong> cases listed here (48 submissions including concurrent ones, 4 of them accepted at ICLR 2027). The other <strong>18</strong>, all from the random-number check, are still in our final manual review.</li>
-  <li>The other <strong>197</strong> cases are included in the search.</li>
+  <li>About 97% of the flagged submissions filtered out as false positives in AI triage. The remaining <strong>232</strong> findings on 263 submissions are all included in the search.</li>
+  <li>We manually reviewed <strong>39</strong> strong findings that passed a significance review (the affected element is the only independent support for a stated claim), removed <strong>5</strong> as minor or possibly accidental, and present the remaining <strong>34</strong> individually in this post (48 submissions including concurrent ones, 4 of them accepted at ICLR 2027).</li>
 </ul>
 
 <h4>Why do you list the papers with full titles?</h4>
