@@ -2511,6 +2511,26 @@
     ],
     "width": 1400
   },
+  "/assets/blog/iclr2027-misconduct/seeded_trend_accepted.webp": {
+    "digest": "cebdc930ff6ce7c4",
+    "height": 709,
+    "src": "/assets/generated/thumbnails/cebdc930ff6ce7c4-640.webp",
+    "variants": [
+      {
+        "url": "/assets/generated/thumbnails/cebdc930ff6ce7c4-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/assets/generated/thumbnails/cebdc930ff6ce7c4-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/assets/generated/thumbnails/cebdc930ff6ce7c4-1280.webp",
+        "width": 1280
+      }
+    ],
+    "width": 1289
+  },
   "/assets/blog/iclr2027-misconduct/thumbnail.webp": {
     "digest": "faa8c0dc76134518",
     "height": 510,
