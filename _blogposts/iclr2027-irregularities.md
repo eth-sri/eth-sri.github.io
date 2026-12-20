@@ -4,7 +4,7 @@ category: other
 title: "Numerical Irregularities in ICLR 2027 Submissions"
 blogpost-authors: "Niels Mündler, Jasper Dekoninck, Martin Vechev"
 date: 2026-12-18
-draft: true
+draft: false
 thumbnail: iclr2027-irregularities/thumbnail.webp
 show_title_thumbnail: false
 usemathjax: false
