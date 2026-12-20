@@ -335,7 +335,6 @@ excerpt: "We list ICLR 2027 submissions with numerical irregularities."
   .sub-table th { position: sticky; top: 0; background: #f6f8fa; text-align: left; padding: 6px 8px; border-bottom: 1px solid #d0d7de; }
   .sub-table td { padding: 5px 8px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
   .sub-table tr.has-case td { background: #fff8e1; }
-  .sub-authors { font-size: 0.85em; color: #666; }
   .sub-links { font-size: 0.9em; margin-top: 6px; }
   .case-caption { font-size: 0.88em; color: #555; margin-top: 6px; text-align: left; }
   .sub-none { color: #8c959f; }
@@ -514,7 +513,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 
 
 <div class="sub-search" id="sub-search">
-<div class="sub-q-wrap"><input type="search" id="sub-q" placeholder="Search by title, author or submission number" aria-label="Search ICLR 2027 submissions" autocomplete="off"><button type="button" class="sub-clear" id="sub-clear" aria-label="Clear search" hidden>&times;</button></div>
+<div class="sub-q-wrap"><input type="search" id="sub-q" placeholder="Search by title or submission number" aria-label="Search ICLR 2027 submissions" autocomplete="off"><button type="button" class="sub-clear" id="sub-clear" aria-label="Clear search" hidden>&times;</button></div>
 <div class="sub-info" id="sub-info">Loading the list of submissions…</div>
 <div class="sub-table-wrap" id="sub-wrap" hidden><table class="sub-table"><thead><tr><th>#</th><th>Title</th><th>Status</th><th>Our finding</th></tr></thead><tbody id="sub-body"></tbody></table></div>
 </div>
@@ -542,7 +541,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
         var toks = s.toLowerCase().split(/\s+/);
         hits = rows.filter(function (r) {
           if (r[1] === s) return true;
-          var hay = r[7] || (r[7] = (r[2] + " " + r[4]).toLowerCase());
+          var hay = r[6] || (r[6] = r[2].toLowerCase());
           return toks.every(function (t) { return hay.indexOf(t) >= 0; });
         });
       }
@@ -550,12 +549,11 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
       wrap.hidden = hits.length === 0;
       hits.slice(0, MAX).forEach(function (r) {
         var tr = document.createElement("tr");
-        if (r[5]) tr.className = "has-case";
+        if (r[4]) tr.className = "has-case";
         cell(tr, "#" + r[0]);
-        cell(tr, '<a href="https://openreview.net/forum?id=' + r[1] + '" target="_blank" rel="noopener">' + esc(r[2]) + "</a>" +
-          (r[4] ? '<div class="sub-authors">' + esc(r[4]) + "</div>" : ""));
+        cell(tr, '<a href="https://openreview.net/forum?id=' + r[1] + '" target="_blank" rel="noopener">' + esc(r[2]) + "</a>");
         cell(tr, r[3]);
-        cell(tr, r[5] ? '<a href="#case-' + r[5] + '">See case</a>' : r[6] ? '<span class="sub-finding">' + esc(r[6]) + "</span>" : '<span class="sub-none">None</span>');
+        cell(tr, r[4] ? '<a href="#case-' + r[4] + '">See case</a>' : r[5] ? '<span class="sub-finding">' + esc(r[5]) + "</span>" : '<span class="sub-none">None</span>');
         body.appendChild(tr);
       });
       info.textContent = hits.length === 0 ? "No submission matches." : (hits.length > MAX ? "Showing " + MAX + " of " : "") + hits.length + " matching submission" + (hits.length === 1 ? "" : "s") + ".";
