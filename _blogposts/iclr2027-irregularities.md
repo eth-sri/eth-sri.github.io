@@ -8,7 +8,8 @@ draft: true
 thumbnail: iclr2027-irregularities/thumbnail.webp
 show_title_thumbnail: false
 usemathjax: false
-tldr: "We found significant numerical irregularities in 65 ICLR 2027 submissions, 12 of which were accepted. In 35 of them, plotted results are the output of a seeded random number generator. Such figures have become much more common since 2026, which we believe is caused by the growing use of LLMs during manuscript creation."
+tldr: "We found significant numerical irregularities 65 ICLR submissions, 12 of which are accepted. In 35 of them, randomly generated numbers are passed off as plotted results. 
+Concerningly, such figures have become much more common since 2026, which we believe is caused by the growing use of LLMs during manuscript creation."
 excerpt: "We list ICLR 2027 submissions with numerical irregularities."
 ---
 
