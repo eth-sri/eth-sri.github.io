@@ -1,15 +1,15 @@
 ---
 layout: blogpost
 category: other
-title: "Suspected Cases of Misconduct in ICLR 2027 Submissions"
+title: "Numerical Irregularities in ICLR 2027 Submissions"
 blogpost-authors: "Niels Mündler, Jasper Dekoninck, Martin Vechev"
 date: 2026-12-18
 draft: true
 thumbnail: iclr2027-misconduct/thumbnail.webp
 show_title_thumbnail: false
 usemathjax: false
-tldr: "We document 48 ICLR 2027 submissions (including 4 accepted papers) showing strong signs of deliberate academic misconduct, including copied curves and videos, plots generated from random numbers, selectively lowered baselines, and duplicate submissions."
-excerpt: "This article lists submissions to ICLR 2027 that we suspect were the product of deliberate academic misconduct."
+tldr: "We found numerical irregularities in 48 ICLR 2027 submissions, four of which were accepted. In 18 of them, plotted results are the output of a seeded random number generator. Such figures have become much more common since 2026, which we believe is caused by the growing use of LLMs during manuscript creation."
+excerpt: "We list ICLR 2027 submissions with numerical irregularities."
 ---
 
 <style>
@@ -289,6 +289,19 @@ excerpt: "This article lists submissions to ICLR 2027 that we suspect were the p
     text-align: right;
     align-items: flex-end;
   }
+  /* Search over all submissions */
+  .sub-search { margin: 10px 0 26px 0; }
+  .sub-search input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 12px; border: 1px solid #c4ccd6; border-radius: 6px; }
+  .sub-info { font-size: 0.9em; color: #555; margin: 6px 0; }
+  .sub-table-wrap { max-height: 460px; overflow-y: auto; border: 1px solid #d0d7de; border-radius: 6px; }
+  .sub-table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin: 0; }
+  .sub-table th { position: sticky; top: 0; background: #f6f8fa; text-align: left; padding: 6px 8px; border-bottom: 1px solid #d0d7de; }
+  .sub-table td { padding: 5px 8px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+  .sub-table tr.has-case td { background: #fff8e1; }
+  .sub-authors { font-size: 0.85em; color: #666; }
+  .sub-links { font-size: 0.9em; margin-top: 6px; }
+  .case-caption { font-size: 0.88em; color: #555; margin-top: 6px; text-align: left; }
+  .sub-none { color: #8c959f; }
 </style>
 
 <script>
@@ -413,9 +426,76 @@ excerpt: "This article lists submissions to ICLR 2027 that we suspect were the p
   });
 </script>
 
-This article lists submissions to ICLR 2027 that we suspect were the product of deliberate academic misconduct. To obtain these results, we used AI assistance to generate heuristics for overlaps in figures, numbers or text that were systematically applied to all submissions. All presented results are flagged by this process and then reviewed by two authors for significance. More details about the process can be found in the [FAQ](#faq).
+We checked all 42,705 ICLR 2027 submissions with automated tests for numbers that match another source: the output of a seeded random number generator, curves or tables of other papers, or the results of a concurrent submission. Two of us reviewed every case listed here against the latest version of the paper on OpenReview. For each case we show the original figure or table, our reconstruction of its numbers, and a control that does not match. The process is described in the [FAQ](#faq).
 
-<p>We list <strong>34 cases</strong>, covering <strong>48 submissions</strong> in total, including <strong>4 accepted at ICLR 2027</strong>. They fall into four categories: training curves generated from random numbers, copied and rescaled curves and videos, manipulated scores (selectively lowered baselines, misprinted averages and result tables derived by fixed offsets), and duplicated submissions (the same results or papers submitted more than once).</p>
+Most cases concern curves generated from random numbers. A random number generator turns a seed into a fixed stream of numbers: after <code>np.random.seed(42)</code>, NumPy always produces the same values in the same order. When a short script with one particular seed reproduces every point of a plotted training curve, while other seeds fit millions of times worse, the curve was produced by that script.
+
+Such curves have become much more common. We ran the same detector on the accepted papers of ICLR 2021 to 2027. Up to 2025, we confirmed about 1 to 2 papers per 1,000 papers we could check. Since 2026, it has been about 7 to 10. We believe that this increase is caused by the growing availability and use of LLMs during manuscript creation.
+
+<figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/seeded_trend_accepted.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/seeded_trend_accepted.webp" alt="Accepted ICLR papers with curves generated from seeded random numbers per 1,000 checkable papers, 2021 to 2027" loading="lazy" decoding="async" class="blogpost-img80"></a><figcaption class="case-caption">Accepted ICLR papers with curves generated from seeded random numbers, per 1,000 accepted papers with at least one vector-drawn curve long enough to test. Flagged by the detector, confirmed by manual review, with 95% intervals.</figcaption></figure>
+
+<p>Below we list the <strong>34</strong> most significant cases we found, covering <strong>48 submissions</strong>, <strong>4</strong> of them accepted at ICLR 2027. Less significant findings are included in the search below. The listed cases by type:</p>
+<ul>
+<li><a href="#cat-1">Curves that match seeded random number generators</a>: 18 submissions (2 accepted).</li>
+<li><a href="#cat-2">Curves that match other papers' curves up to a scale factor</a>: 3 cases, 5 submissions (1 accepted).</li>
+<li><a href="#cat-3">Table values</a>: baseline values lower than in their cited source, averages that do not match their cells, and rows equal to published rows minus a constant: 4 submissions (1 accepted).</li>
+<li><a href="#cat-5">Concurrent submissions with identical results</a>: 9 cases, 21 submissions.</li>
+</ul>
+
+<h3 id="search">Search all ICLR 2027 submissions</h3>
+
+<p>We recommend that authors of ICLR 2027 submissions search for their paper to see whether we found any irregularities in it.</p>
+
+<div class="sub-search" id="sub-search">
+<input type="search" id="sub-q" placeholder="Search" aria-label="Search ICLR 2027 submissions" autocomplete="off">
+<div class="sub-info" id="sub-info">Loading the list of submissions…</div>
+<div class="sub-table-wrap"><table class="sub-table"><thead><tr><th>#</th><th>Title</th><th>Status</th><th>Our finding</th></tr></thead><tbody id="sub-body"></tbody></table></div>
+</div>
+
+<script>
+  // Search over all ICLR 2027 submissions (iclr2027-submissions.json). Empty query: the submissions listed in this post.
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = document.getElementById("sub-q"), info = document.getElementById("sub-info"), body = document.getElementById("sub-body");
+    var rows = null, MAX = 200;
+    function cell(tr, html) { var td = document.createElement("td"); td.innerHTML = html; tr.appendChild(td); return td; }
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function render() {
+      var s = q.value.trim(), hits;
+      if (!s) {
+        hits = rows.filter(function (r) { return r[5]; });
+      } else if (/^#?\d+$/.test(s)) {
+        var n = parseInt(s.replace("#", ""), 10);
+        hits = rows.filter(function (r) { return r[0] === n; });
+      } else {
+        var toks = s.toLowerCase().split(/\s+/);
+        hits = rows.filter(function (r) {
+          if (r[1] === s) return true;
+          var hay = r[7] || (r[7] = (r[2] + " " + r[4]).toLowerCase());
+          return toks.every(function (t) { return hay.indexOf(t) >= 0; });
+        });
+      }
+      body.innerHTML = "";
+      hits.slice(0, MAX).forEach(function (r) {
+        var tr = document.createElement("tr");
+        if (r[5]) tr.className = "has-case";
+        cell(tr, "#" + r[0]);
+        cell(tr, '<a href="https://openreview.net/forum?id=' + r[1] + '" target="_blank" rel="noopener">' + esc(r[2]) + "</a>" +
+          (r[4] ? '<div class="sub-authors">' + esc(r[4]) + "</div>" : ""));
+        cell(tr, r[3]);
+        cell(tr, r[5] ? '<a href="#case-' + r[5] + '">See case</a>' : r[6] ? '<span class="sub-finding">' + esc(r[6]) + "</span>" : '<span class="sub-none">None</span>');
+        body.appendChild(tr);
+      });
+      info.textContent = !s ? hits.length + " submissions are covered by the cases in this post. Type to search all " + rows.length.toLocaleString("en") + " submissions."
+        : hits.length === 0 ? "No submission matches." : (hits.length > MAX ? "Showing " + MAX + " of " : "") + hits.length + " matching submission" + (hits.length === 1 ? "" : "s") + ".";
+    }
+    fetch("/assets/blog/iclr2027-misconduct/iclr2027-submissions.json").then(function (r) { return r.json(); }).then(function (d) {
+      rows = d.rows;
+      render();
+      var t = null;
+      q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(render, 120); });
+    }).catch(function () { info.textContent = "Could not load the list of submissions."; });
+  });
+</script>
 
 <div id="cases">
 <div class="case-nav" id="case-nav"></div>
@@ -826,7 +906,7 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>SAPO prints Avg 47.8, while the mean of its 7 cells is 44.7 (+3.1). SkillRL <a id="ref-source-skillrl" href="#ref-skillrl">[51]</a> prints 45.5 vs. mean 42.8 (+2.7). The same average computation is correct for all 8 other rows (±0.15).</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t1_table2_avg_check.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t1_table2_avg_check.webp" alt="SAPO Table 2 (p. 8) and Printed Avg vs. 7-cell mean check across all 10 rows" loading="lazy" decoding="async" class="blogpost-img80"></a></figure>
 <p>In SkillRL (Tab. 2), SkillRL&#x27;s published Avg is 47.1 (mean 47.5), above SAPO&#x27;s true mean 44.7.</p>
-<p>Sec. 5.2 (p. 9): &quot;As shown in Table 2, SAPO achieves the best average performance among the compared methods.&quot;</p>
+<p>Sec. 5.2 (p. 9): &quot;As shown in Table 2, SAPO achieves the best average performance among the compared methods.&quot; With all averages recomputed, SAPO still ranks first within Table 2 (44.7), ahead of EvolveR (43.1) and SkillRL (42.8), but below SkillRL&#x27;s published 47.1.</p>
 <p>(For context, 5/7 SkillRL task cells also differ.)</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t2_skillrl_published_and_claim.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/JCbLToErpJ/t2_skillrl_published_and_claim.webp" alt="SkillRL Table 2 (arXiv 2602.08234, p. 6), SAPO Sec. 5.2 claim (p. 9), and Search-QA average comparison" loading="lazy" decoding="async" class="blogpost-img80"></a></figure>
 <p>Table 1 (p. 7) tests ALFWorld <a id="ref-source-alfworld" href="#ref-alfworld">[52]</a> &amp; WebShop <a href="#ref-webshop">[7]</a>. D2Skill&#x27;s <a id="ref-source-d2skill" href="#ref-d2skill">[53]</a> 7 ALFWorld cells copy D2Skill(O3) verbatim, even in D2Skill&#x27;s column order.</p>
@@ -845,13 +925,13 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 <p>#39341 (DP-Merging) studies differentially private model merging, combining independently trained DP task models into one multi-task model.</p>
 <p>Tables 1, 2, 4 and Appendix Table 12 show its DP-merging baseline rows, which we compare to published non-private merging tables.</p>
 <p>Appendix Table 12 (Table 11 in the initial PDF) claims CLIP <a href="#ref-clip">[12]</a> ViT <a href="#ref-vit">[33]</a>-B/16 DP runs (ε=4) with <code>±std</code>.</p>
-<p>Its &quot;DP + Weight Averaging&quot; row is AdaMerging&#x27;s <a id="ref-source-adamerging" href="#ref-adamerging">[54]</a> published non-private ViT-B/32 row minus exactly 20.0 in all 8/8 tasks + Avg. Task Arithmetic &amp; TIES <a id="ref-source-ties" href="#ref-ties">[55]</a> are minus 10/20/30.</p>
+<p>Its &quot;DP + Weight Averaging&quot; row is AdaMerging&#x27;s <a id="ref-source-adamerging" href="#ref-adamerging">[54]</a> published non-private ViT-B/32 row minus exactly 20.0 in all 8/8 tasks + Avg. Task Arithmetic &amp; TIES <a id="ref-source-ties" href="#ref-ties">[55]</a> differ from AdaMerging's rows by exactly 10, 20 or 30 in 6 of 8 tasks each.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/NUkP7guv48/t1_table12_vs_adamerging.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/NUkP7guv48/t1_table12_vs_adamerging.webp" alt="AdaMerging Table 1 (ViT-B/32) vs DP-Merging Table 12 (ViT-B/16)" loading="lazy" decoding="async" class="blogpost-img80"></a></figure>
-<p>Same in main Tables 1–2 (p. 7). Table 1&#x27;s &quot;DP + Task Arithmetic&quot; is AdaMerging&#x27;s ViT-B/32 row minus exact 10/20 on all 8/8 tasks. TIES leaves GTSRB <a id="ref-source-gtsrb" href="#ref-gtsrb">[56]</a> unchanged at 72.1.</p>
-<p>Worse: ViT-L/14 Table 2 isn&#x27;t from ViT-L/14: it&#x27;s Table 12 (ViT-B/16) plus exact +5/+6/+7.</p>
+<p>Same in main Tables 1–2 (p. 7). Table 1&#x27;s &quot;DP + Task Arithmetic&quot; is AdaMerging&#x27;s ViT-B/32 row minus exact 10/20 on all 8/8 tasks. TIES leaves GTSRB <a id="ref-source-gtsrb" href="#ref-gtsrb">[56]</a> unchanged at 72.1 and differs by exactly 10 or 20 in 6 of the other 7 tasks (SVHN: 19.7).</p>
+<p>ViT-L/14 Table 2 equals Table 12 (ViT-B/16) plus whole numbers (+5/+6/+7) in 39 of 56 baseline cells, including all 16 cells of DP + Individual and DP + Weight Averaging.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/NUkP7guv48/t2_tables1_2_diffs.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/NUkP7guv48/t2_tables1_2_diffs.webp" alt="DP-Merging Tables 1–2 and per-task offset summary vs control" loading="lazy" decoding="async" class="blogpost-img80"></a></figure>
 <p>Stranger still: main Table 4 (p. 8) reports RoBERTa-Base <a id="ref-source-roberta" href="#ref-roberta">[57]</a> on 8 GLUE <a id="ref-source-glue" href="#ref-glue">[58]</a> NLP tasks.</p>
-<p>Across WA <a id="ref-source-modelsoups" href="#ref-modelsoups">[59]</a>, RegMean <a id="ref-source-regmean" href="#ref-regmean">[60]</a>, TA <a id="ref-source-taskarith" href="#ref-taskarith">[61]</a>, and TIES, 31/32 cells share the exact tenths digit of AdaMerging&#x27;s 8-task vision ViT-B/32 table (10 cells verbatim: 55.2, 66.7, 78.6, 79.7…, p = 3e-30).</p>
+<p>Across WA <a id="ref-source-modelsoups" href="#ref-modelsoups">[59]</a>, RegMean <a id="ref-source-regmean" href="#ref-regmean">[60]</a>, TA <a id="ref-source-taskarith" href="#ref-taskarith">[61]</a>, and TIES, 31/32 cells share the exact tenths digit of AdaMerging&#x27;s 8-task vision ViT-B/32 table (10 cells verbatim: 55.2, 66.7, 78.6, 79.7…, p = 3e-30). In the earlier arXiv preprint (<a href="https://arxiv.org/abs/2608.26655v1" target="_blank" rel="noopener">2608.26655v1</a>, Aug 27), all 32/32 share the tenths digit and 11 are verbatim.</p>
 <figure class="case-figure"><a href="/assets/blog/iclr2027-misconduct/NUkP7guv48/t3_glue_table4_vs_vision.webp" target="_blank" rel="noopener"><img src="/assets/blog/iclr2027-misconduct/NUkP7guv48/t3_glue_table4_vs_vision.webp" alt="AdaMerging Table 1 (8 vision tasks) vs DP-Merging Table 4 (8 GLUE NLP tasks)" loading="lazy" decoding="async" class="blogpost-img80"></a></figure>
 <p>No source is cited for these numbers. Sec. 6.1: &quot;All baselines independently train task-specific models with the same DP optimizer and privacy budget&quot;, on &quot;NVIDIA RTX 5090 GPUs&quot; (p. 17).</p>
 <p>In the rebuttal they cited &quot;unrounded mean scores&quot; and kept every row unchanged.</p>
@@ -1039,60 +1119,64 @@ Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)</li></ul>
 
 <h3>FAQ</h3>
 
-<h4>What was the method?</h4>
+<h4>How did we find these cases?</h4>
 
-<p>We handed the full list of ICLR 2027 submissions (~42,700 papers) to a coding agent and let it generate automated checks for problematic content. The flagged papers were then triaged using AI and human review for significance. The list of checks includes:</p>
+<p>We gave a coding agent the full list of ICLR 2027 submissions (~42,700 papers) and had it build automated checks for numbers that match another source. The checks include:</p>
 
 <ul>
   <li><strong>Tables</strong>
     <ul>
-      <li>Duplications between result table rows across submissions where one row is a claimed contribution.</li>
-      <li>Result table rows that equal another row in the same table, or a published external table, shifted by a constant offset (or the best other method plus an offset).</li>
-      <li>Baseline result rows that match published numbers verbatim in most cells, except for a few entries lowered where they would otherwise beat the claimed contribution (broad differences in both directions are treated as legitimate re-runs and excluded).</li>
-      <li>Internal table arithmetic checks, such as printed row averages that do not match the mean of their own cells.</li>
+      <li>Result rows that appear in more than one submission, where at least one presents the row as its own contribution.</li>
+      <li>Result rows equal to another row in the same table, or to a published table, shifted by a constant offset (or equal to the best other method plus an offset).</li>
+      <li>Baseline rows that match published numbers in most cells but differ in a few, where the differing cells change which method ranks first (broad differences in both directions are treated as re-runs and not flagged).</li>
+      <li>Internal arithmetic, such as printed averages that do not equal the mean of their row.</li>
     </ul>
   </li>
   <li><strong>Text</strong>
     <ul>
-      <li>Boilerplate-stripped textual overlap (verbatim word runs and TF-IDF similarity) between concurrent submissions without cross-citation.</li>
+      <li>Verbatim word runs and TF-IDF similarity between concurrent submissions that do not cite each other (boilerplate removed).</li>
     </ul>
   </li>
   <li><strong>Figures</strong>
     <ul>
-      <li>Matching plots between figures, including rescaled, shifted, or relabelled learning curves (both across submissions and prior work).</li>
-      <li>Plots containing pseudorandom number streams (e.g. <code>np.random.seed(42)</code> or <code>default_rng(7)</code>).</li>
-      <li>Matching other figures, such as byte-identical embedded images, demonstrations, or alleged rollout videos.</li>
+      <li>Plotted curves that match curves of other submissions or of prior work, including rescaled, shifted or relabelled ones.</li>
+      <li>Plotted curves that match the output of common random number generators with common seeds (e.g. <code>np.random.seed(42)</code> or <code>default_rng(7)</code>).</li>
+      <li>Other identical figures, such as byte-identical embedded images or videos.</li>
     </ul>
   </li>
 </ul>
 
-<p>Every listed case was re-verified against the current OpenReview PDF and author rebuttals (checking whether issues persisted after revision). We only included cases where the affected figure, table, or duplicate claim appears deliberate and is the sole independent support for a stated claim of the paper.</p>
+<p>Most flagged papers have a benign explanation (shared benchmark tables, public baselines, LaTeX templates, coincidental matches). Flagged papers were first triaged by AI agents and then reviewed by us. Every listed case was re-checked against the latest OpenReview version of the paper and the authors' responses, noting whether an issue was fixed in a revision. We list a case when the affected figure or table is the only independent support for a result or claim stated in the paper, and the paper does not explain the match.</p>
 
-<p>For human review, the agents were tasked to summarize the most significant findings as Twitter threads (short, self-contained paragraphs paired with minimal-text visual overlays). This turned out to be a ridiculously convenient format for quickly human-reviewing agent findings. The presented results are the same findings, lightly edited.</p>
+<p>For our review, the agents summarized each finding as a short sequence of paragraphs and images. The cases in this post are these summaries, checked and edited by us.</p>
 
-<h4>How many papers were flagged and filtered out at each stage?</h4>
-
-<p>Most heuristic hits are benign (shared benchmark tables, LaTeX templates, public baselines, or coincidental matches) and are discarded during triage:</p>
+<h4>How many papers were flagged and checked at each stage?</h4>
 
 <ul>
   <li><strong>42,705</strong> ICLR 2027 submission PDFs scanned.</li>
-  <li><strong>8,927</strong> unique submissions initially flagged by at least one heuristic (4,862 via text/verbatim overlap, 1,869 via image hashes, 1,586 via baseline modifications, 1,491 via table-row matching, 1,040 via vector/raster curve matching, 175 via table arithmetic/consistency checks, and 113 via PRNG curve detection).</li>
-  <li><strong>8,744 papers (~98%) triaged away by AI</strong>, leaving <strong>152</strong> logged cases spanning 183 unique papers.</li>
-  <li><strong>47 strong cases triaged away by per-case AI significance review</strong> (requiring deliberate-looking evidence that is the sole independent support for a stated claim, plus exact reconstruction for RNG-generated curves), leaving <strong>39</strong> significant cases.</li>
-  <li><strong>5 cases triaged away by manual human review</strong> as minor or likely accidental (on top of an earlier blind review pass of 28 findings), leaving the <strong>34</strong> cases listed here (spanning 48 submissions when counting duplicate/parallel siblings, including <strong>4 accepted at ICLR 2027</strong>).</li>
+  <li>Submissions flagged per check (a submission can be flagged by several): <strong>4,862</strong> by text overlap, <strong>1,869</strong> by image hashes, <strong>1,586</strong> by baseline differences, <strong>1,491</strong> by table-row matches, <strong>1,040</strong> by curve matches, <strong>529</strong> by random-number curves, <strong>175</strong> by table arithmetic.</li>
+  <li>About 97% of the flagged submissions set aside in AI triage, leaving <strong>232</strong> logged findings on 263 submissions. Two of these findings concern the same paper (#7981) and are shown as one case, so they make up <strong>231</strong> distinct cases.</li>
+  <li><strong>83</strong> findings rated medium or weak (minor, unclear or likely benign), leaving <strong>149</strong> strong findings (143, plus 6 groups of concurrent submissions).</li>
+  <li><strong>92</strong> strong findings not retained in a per-case significance review (requiring that the affected element is the only independent support for a stated claim), leaving <strong>57</strong>.</li>
+  <li>Final manual review: <strong>5</strong> of the first <strong>39</strong> removed as minor or possibly accidental, leaving the <strong>34</strong> cases listed here (48 submissions including concurrent ones, 4 of them accepted at ICLR 2027). The other <strong>18</strong>, all from the random-number check, are still in our final manual review.</li>
+  <li>The other <strong>197</strong> cases are included in the search.</li>
 </ul>
 
 <h4>Why do you list the papers with full titles?</h4>
 
-<p>We believe that the consequences of misconduct are too small to disincentivize researchers from committing fraud. We take a lot of care in our selection of papers on this page, such that a search result for the paper title showing this page is a strong indicator for issues with the paper.</p>
+<p>The submissions are public on OpenReview, and the numbers we describe are in the versions posted there. Readers, reviewers and authors who cite these papers should be able to find what we observed. A listing here states what the numbers match. It is not a judgement about how they came to be.</p>
 
-<h4>What if you catch an innocent mistake?</h4>
+<h4>What if a finding has an innocent explanation?</h4>
 
-<p>As mentioned above we take great care to filter out cases of innocent mistakes. A full list of papers with suspicious but possibly innocent issues can be found <a href="/assets/blog/iclr2027-misconduct/iclr2027-findings.csv" download>here</a> and we invite authors to inspect it and correct any found errors.</p>
+<p>Some may: a placeholder figure that was never replaced, an illustration whose description was left out, or an error while assembling a table. But even an honest mistake of this kind has no good excuse: every number presented as a result should come from the experiment it describes, and the authors are responsible for checking that before submitting. Where the paper or its authors offer an explanation, we say so in the case. Findings that are minor or possibly benign are included in the search, and we invite authors to check their papers and correct errors.</p>
 
-<p>If an author believes to be listed here wrongfully, we are open to receiving and discussing clarifications.</p>
+<p>If you are an author and believe a finding is wrong, for example because the figure shows a disclosed simulation or because you can share the logs or code of the run behind it, please email one of the authors of this post. We will re-check the finding and correct or remove it in the post and in the search.</p>
 
 </div>
+
+<hr class="case-sep">
+
+<p><em>We don't know how these numbers came to be in each paper, and we make no claims about intent.</em></p>
 
 #### References
 
