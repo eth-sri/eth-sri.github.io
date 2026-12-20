@@ -87,6 +87,11 @@ excerpt: "We list ICLR 2027 submissions with numerical irregularities."
     border-radius: 6px;
     background: #fff;
   }
+  @media (min-width: 600px) {
+    .case-figure img {
+      max-width: 80%;
+    }
+  }
   details.cases-spoiler {
     background: #f6f8fa;
     border: 1px solid #d0d7de;
