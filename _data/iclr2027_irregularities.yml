@@ -17,6 +17,7 @@
     title: 'Agent-Reflex: Teaching Language Agents to Act Reflectively'
     status: Accepted at ICLR 2027
     representative: true
+    note: After our publication, the first author posted a [public apology](https://github.com/RUC-NLPIR/Agent-Reflex/issues/9) stating that Figure 4(b) was an AI-generated placeholder left by mistake. They also uploaded a [correction bundle](https://github.com/RUC-NLPIR/Agent-Reflex/blob/main/experiment_results_bundle.zip) with redacted single-run training logs for four of the six displayed methods, with ORPO having the lowest overall training reward (69% vs. 71%). They retract the comparative claims from Figure 4(b). An independent [audit](https://x.com/sheriyuo/status/2134950409735479390) also reported further irregularities in the authors' other papers and in Figure 5 of the arXiv preprint.
     body:
     - '#16789 (Agent-Reflex) proposes a 3-stage training pipeline (RSD, ReSFT, ORPO) to teach LLM agents to recover from noisy tool feedback.'
     - 'Figure 4(b) (p. 9) shows RL training reward curves for ORPO and five policy-optimization baselines, each trained for 100 steps on Qwen3-8B [@yang2025qwen3]: 3 seed runs (faint) plus a bold mean each. 24 curves in total.'
