@@ -509,39 +509,42 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
 
 <p>Below we list <strong>65</strong> submissions that contain significant irregularities, which we manually reviewed. These represent cases that we believe invalidate the papers' results and were caused by gross negligence or malpractice. Of these, <strong>12</strong> were accepted at ICLR 2027. We also provide an extensive list of all flagged papers, and recommend authors of ICLR 2027 submissions to check whether their paper contains irregularities.</p>
 
-<h3 id="search">Search all ICLR 2027 submissions</h3>
+<h3 id="search">Search ICLR submissions</h3>
 
 
 <div class="sub-search" id="sub-search">
-<div class="sub-q-wrap"><input type="search" id="sub-q" placeholder="Search by title or submission number" aria-label="Search ICLR 2027 submissions" autocomplete="off"><button type="button" class="sub-clear" id="sub-clear" aria-label="Clear search" hidden>&times;</button></div>
+<div class="sub-q-wrap"><input type="search" id="sub-q" placeholder="Search by title, submission number, or year (e.g. 2026)" aria-label="Search ICLR submissions" autocomplete="off"><button type="button" class="sub-clear" id="sub-clear" aria-label="Clear search" hidden>&times;</button></div>
 <div class="sub-info" id="sub-info">Loading the list of submissions…</div>
-<div class="sub-table-wrap" id="sub-wrap" hidden><table class="sub-table"><thead><tr><th>#</th><th>Title</th><th>Status</th><th>Our finding</th></tr></thead><tbody id="sub-body"></tbody></table></div>
+<div class="sub-table-wrap" id="sub-wrap" hidden><table class="sub-table"><thead><tr><th>Year</th><th>#</th><th>Title</th><th>Status</th><th>Our finding</th></tr></thead><tbody id="sub-body"></tbody></table></div>
 </div>
 
 <script>
-  // Search over all ICLR 2027 submissions (iclr2027-submissions.json). Empty query: no results shown.
+  // Search over all ICLR 2027 submissions + confirmed ICLR 2021-2026 findings (iclr2027-submissions.json).
   document.addEventListener("DOMContentLoaded", function () {
     var q = document.getElementById("sub-q"), info = document.getElementById("sub-info"), body = document.getElementById("sub-body");
     var wrap = document.getElementById("sub-wrap"), clr = document.getElementById("sub-clear");
-    var rows = null, MAX = 200;
+    var rows = null, n2027 = 0, nPre = 0, MAX = 300;
     function cell(tr, html) { var td = document.createElement("td"); td.innerHTML = html; tr.appendChild(td); return td; }
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function render() {
-      var s = q.value.trim(), hits;
+      var s = q.value.trim(), hits, ym;
       clr.hidden = !q.value;
       if (!s) {
         body.innerHTML = ""; wrap.hidden = true;
-        info.textContent = "Type to search all " + rows.length.toLocaleString("en") + " submissions.";
+        info.textContent = "Type to search all " + n2027.toLocaleString("en") + " ICLR 2027 submissions and " + nPre.toLocaleString("en") + " confirmed ICLR 2021 to 2026 findings.";
         return;
       }
-      if (/^#?\d+$/.test(s)) {
+      if ((ym = /^(?:iclr\s+)?(202[1-7])$/i.exec(s))) {
+        var yr = parseInt(ym[1], 10);
+        hits = rows.filter(function (r) { return r[6] === yr && (r[4] || r[5]); });
+      } else if (/^#?\d+$/.test(s)) {
         var n = parseInt(s.replace("#", ""), 10);
         hits = rows.filter(function (r) { return r[0] === n; });
       } else {
         var toks = s.toLowerCase().split(/\s+/);
         hits = rows.filter(function (r) {
           if (r[1] === s) return true;
-          var hay = r[6] || (r[6] = r[2].toLowerCase());
+          var hay = r[7] || (r[7] = ("iclr " + r[6] + " " + r[2] + " " + r[5]).toLowerCase());
           return toks.every(function (t) { return hay.indexOf(t) >= 0; });
         });
       }
@@ -550,6 +553,7 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
       hits.slice(0, MAX).forEach(function (r) {
         var tr = document.createElement("tr");
         if (r[4]) tr.className = "has-case";
+        cell(tr, String(r[6]));
         cell(tr, "#" + r[0]);
         cell(tr, '<a href="https://openreview.net/forum?id=' + r[1] + '" target="_blank" rel="noopener">' + esc(r[2]) + "</a>");
         cell(tr, r[3]);
@@ -560,6 +564,8 @@ Concerningly, such cases have become much more common in the last 2 years. We ra
     }
     fetch("/assets/blog/iclr2027-irregularities/iclr2027-submissions.json").then(function (r) { return r.json(); }).then(function (d) {
       rows = d.rows;
+      n2027 = rows.filter(function (r) { return r[6] === 2027; }).length;
+      nPre = rows.length - n2027;
       render();
       var t = null;
       q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(render, 120); });
