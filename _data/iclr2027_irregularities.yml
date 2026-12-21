@@ -1,7 +1,7 @@
 # Cases shown in _blogposts/iclr2027-irregularities.md (rendered by _includes/iclr2027-irregularities/cases.html).
 #
 # Per case: id (OpenReview forum id), number, label (short name for the buttons), title, status,
-# representative (optional, shown first), related (optional, sibling submissions), note (optional),
+# representative (optional, shown first), related (optional, sibling submissions), note (optional, Markdown),
 # body.
 # body items are Markdown paragraphs or figures ({figure: file in assets/blog/iclr2027-irregularities/<id>/, alt}).
 # Cite references in the text as [@key], with key from _data/references.yml.
@@ -783,6 +783,7 @@
     title: 'GEAR: Generative Efficient Gap Amplification for Goal-Conditioned Reinforcement Learning'
     status: Accepted at ICLR 2027
     representative: true
+    note: After our publication, the first author withdrew the paper and published a [statement](https://anonymous.4open.science/r/Withdraw_Gear-C766/) with the actual results.
     body:
     - 'GEAR (#24067) proposes a goal-conditioned reinforcement learning method evaluated on three robotics benchmarks: DeepMind Control [@tassa2018deepmind] (DMC), ManiSkill2 [@gu2023maniskill2], and Habitat [@savva2019habitat]. Our automated curve checker flagged that its training curves in main-text Fig. 3 and appendix Fig. 7 match those of TD-MPC2 [@hansen2024td].'
     - figure: t1_locomotion.webp
@@ -1147,7 +1148,7 @@
     - id: Ts4GQeHYvY
       number: 16089
       title: 'PODA: Privileged On-Policy Distillation for Antibody and Nanobody Design'
-    note: After our publication, the authors have reached out, apologized for their mistake, and withdrawn all submissions.
+    note: After our publication, the authors have [reached out](https://x.com/lidongting2022/status/2133465576693715019), apologized for their mistake, and withdrawn all submissions.
     body:
     - 'Three ICLR 2027 submissions, #16081 (RAFA), #16014 (MOSAIC), and #16089 (PODA), all build on an epitope-conditioned antibody/nanobody flow generator, adding RL tuning, retrieval memory, or on-policy distillation.'
     - We compare their main tables, contributions, and ablations.
