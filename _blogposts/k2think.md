@@ -12,41 +12,10 @@ tldr: >
 excerpt: >
     K2-Think is a recently released LLM that claims performance on par with GPT-OSS 120B and DeepSeek v3.1, despite having fewer parameters. As we discuss below, the reported gains are overstated, relying on flawed evaluation marked by contamination, unfair comparisons, and misrepresentation of both its own and competing models’ results. 
 tweet-id: 1966482446276542757
+extracss:
+  - /assets/blog/shared/compact-header.css
+  - /assets/blog/k2think/k2think.css
 ---
-<style>
-    .blogpost-thumbnail {
-        width: 30% !important;
-    }
-    @media (max-width: 768px) {
-    /* styles that apply when viewport is 768px or smaller */
-    .blogpost-title {
-      font-size: 30px;
-    }
-
-    .blogpost-thumbnail {
-        width: 60% !important;
-    }
-
-    .page-subtitle {
-      font-size: 18px
-    }
-
-    .tldr {
-      padding: 5% 5%;
-    }
-
-    .blogpost-col {
-      text-align: left;
-    }
-
-    .blogpost-col p,
-    .blogpost-col h3 {
-      padding-left: 10px !important;
-      padding-right: 10px !important;
-    }
-  }
-    
-</style>
 <a href="https://www.k2think.ai/">K2-Think</a> (different from Kimi-K2!) is a reasoning LLM released a few days ago that claims performance on par with GPT-OSS 120B and DeepSeek v3.1, but with fewer parameters, as described in their <a href="https://arxiv.org/abs/2509.07604">paper</a>. It received a significant amount of attention online, with several news articles being published on the topic (<a href="https://www.wired.com/story/uae-releases-a-tiny-but-powerful-reasoning-model/">Wired</a>, <a href="https://www.forbes.com/sites/patrickmoorhead/2025/09/09/the-uae-showcases-its-abilities-in-ai-reasoning-with-k2-think-model/">Forbes</a>, <a href="https://www.cnbc.com/2025/09/09/abu-dhabi-launches-ai-reasoning-model-to-rival-openai-deepseek.html">CNBC</a>, etc.). However, as we discuss below, the reported gains are overstated, relying on flawed evaluation marked by contamination, unfair comparisons, and misrepresentation of both its own and competing models’ results. Instead, K2-Think performs slightly worse than other models of similar size, such as GPT-OSS 20B, Nemotron-32B or Qwen3 30B 2507.
 
 ### Evaluation is invalid due to data contamination
@@ -110,82 +79,9 @@ The report fails to adequately evaluate other models. Most notably, GPT-OSS is o
 
 Additionally, K2-Think uses outdated versions for many models. For example, even though they evaluate GPT-OSS, which was released in August, the Qwen3 models evaluated in the paper do not appear to be the latest versions of these models, published in July. Specifically, for the three benchmarks that overlap between the releases of Qwen3 and K2-Think (AIME 2025, HMMT 2025, GPQA-Diamond), the results seem to match the older versions, which are significantly (15-20%) below the reported results of the July versions. 
 
-<span id="footnote-source-1">In the table below, we compare the <a href="https://arxiv.org/abs/2505.09388">self-reported results of Qwen3</a> with the numbers reported in the <a href="https://arxiv.org/pdf/2509.07604">K2-Think paper</a>. The scores attributed to Qwen3-30B are far lower than expected, even when compared against the earlier non-July release.<sup><a href="#footnote-1">1</a></sup></span>
+In the table below, we compare the <a href="https://arxiv.org/abs/2505.09388">self-reported results of Qwen3</a> with the numbers reported in the <a href="https://arxiv.org/pdf/2509.07604">K2-Think paper</a>. The scores attributed to Qwen3-30B are far lower than expected, even when compared against the earlier non-July release.[^qwen3-variant]
 
 <div class="table-container">
-  <style>
-    .table-container {
-      --bg: #ffffff;
-      --text: #0f172a;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --header-bg: #f8fafc;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-      color: var(--text);
-    }
-    .table-wrap { max-width: 100%; overflow: auto; border-radius: 11px; } table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; line-height: 1.25; }
-    thead th {
-      background: var(--header-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      text-align: center;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    table th {
-        background: var(--header-bg);
-    }
-    tbody th[scope="row"] {
-      text-align: left;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    tbody td {
-      text-align: center;
-    }
-    th, td {
-      padding: 12px 14px;
-      font-variant-numeric: tabular-nums;
-    }
-    tbody tr:nth-child(odd) td,
-    tbody tr:nth-child(odd) th[scope="row"] {
-      background: #fcfcfd;
-    }
-    /* Rounded corners */
-    table thead tr:first-child th:first-child { border-top-left-radius: 12px; }
-    table thead tr:first-child th:last-child  { border-top-right-radius: 12px; }
-    table tbody tr:last-child th[scope="row"] { border-bottom-left-radius: 12px; }
-    table tbody tr:last-child td:last-child   { border-bottom-right-radius: 12px; }
-    thead th:nth-child(3),
-    tbody td:nth-child(4),
-    thead th:nth-child(6),
-    tbody td:nth-child(7),
-    .model,
-    .name  {
-      border-right: 2px solid var(--border) !important;
-    }
-    .muted { color: var(--muted); font-variant-numeric: normal; }
-    .na { color: var(--muted); text-align: center; }
-    @media (max-width: 768px) {
-      .table-wrap > table th,
-      .table-wrap > table td {
-        white-space: nowrap;
-      }
-      .table-wrap {
-        width: 100%;
-        max-width: 100vw;           /* cap at viewport */
-        overflow-x: auto !important;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-gutter: stable both-edges;
-      }
-      .table-wrap > table {
-        display: block;  
-        width: max-content;         /* grow to fit columns */
-        min-width: 100%;            /* at least fill wrapper */
-      }
-    }
-  </style>
 
   <div class="table-wrap" role="region" aria-label="Benchmark scores">
     <table>
@@ -279,9 +175,4 @@ Overall, we found that the K2-Think model makes wrong claims in several location
 Open models are good and we evaluate them all the time. However, flawed evaluations and exaggerated claims are not helpful. We hope the authors fix these issues in the next iteration of K2-Think and correctly present their achievements. 
 
 
-#### Footnotes
-
-
-<div class="blogpost-footnotes">
-<span id="footnote-1"><a href="#footnote-source-1"><sup>1</sup></a> Since the K2-Think paper does not specify whether the thinking model was used for Qwen3-30B, it is possible that the authors evaluated the instruction-tuned variant instead. However, under that assumption, the reported numbers suddenly become implausibly high, raising further doubts about the validity of these comparisons.</span>
-</div>
+[^qwen3-variant]: Since the K2-Think paper does not specify whether the thinking model was used for Qwen3-30B, it is possible that the authors evaluated the instruction-tuned variant instead. However, under that assumption, the reported numbers suddenly become implausibly high, raising further doubts about the validity of these comparisons.

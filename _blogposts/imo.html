@@ -1,5 +1,5 @@
 ---
-layout: "matharena"
+layout: blogpost
 category: "other"
 title: "Not Even Bronze: Evaluating LLMs on 2025 International Math Olympiad"
 blogpost-authors: "Ivo Petrov, Jasper Dekoninck, Mislav Balunović, Nikola Jovanović, Kristian Minchev, Maria Drencheva, Martin Vechev"
@@ -9,6 +9,12 @@ image: "/assets/blog/matharena/blog_question.png"
 show_title_thumbnail: false
 usemathjax: true
 original_url: "https://matharena.ai/imo/"
+original_name: "MathArena"
+citation-ref: dekoninck2026matharena
+extracss:
+  - /assets/blog/matharena/blog.css
+extrajs:
+  - /assets/blog/matharena/images.js
 tldr: >
   We evaluate five publicly available LLMs on the 2025 International Mathematical Olympiad, with expert human graders reviewing proofs selected from repeated attempts.
   Gemini 2.5 Pro achieves the highest score at 13 out of 42 points, below the 19 needed for bronze.
@@ -81,12 +87,12 @@ tweet-id: "1945848711466160349"
           </a>
         </h2>
         <p>
-          <strong>Setup</strong> We followed a methodology similar to our evaluation of the 2025 USA Math Olympiad [1].
+          <strong>Setup</strong> We followed a methodology similar to our evaluation of the 2025 USA Math Olympiad [@petrov2025proof].
           In particular, four experienced human judges, each with IMO-level mathematical expertise, were recruited to
           evaluate the responses. Evaluation began immediately after the 2025 IMO problems were released to prevent
           contamination. Judges reviewed the problems and developed grading schemes, with each problem scored out of 7
           points. To ensure fairness, each response was anonymized and graded independently by two judges. Grading was
-          conducted using the same interface developed for our Open Proof Corpus project [2].
+          conducted using the same interface developed for our Open Proof Corpus project [@dekoninck2025open].
 
         </p>
         <p>
@@ -100,8 +106,8 @@ tweet-id: "1945848711466160349"
           <strong>Best-of-n Selection</strong> A key critique of our USAMO evaluation was that models shouldn't be
           expected to answer extremely difficult problems in a single attempt. This critique is even more relevant for
           the even more difficult IMO problems. To mitigate this limitation, we applied a best-of-32 selection strategy
-          using a method based on previous work [3].
-          In our prior work [2], we found that this method works very well for proof generation tasks, almost doubling
+          using a method based on previous work [@liu2025pairjudge].
+          In our prior work [@dekoninck2025open], we found that this method works very well for proof generation tasks, almost doubling
           performance of the models on the data we had at hand.
           Specifically, for each model solution, we first generated 32 responses. These responses were evaluated in a
           bracket-style tournament using an LLM-as-a-judge system to select winners in head-to-head comparisons. Here,
@@ -271,26 +277,6 @@ put it in \\boxed{}.</p>
           involved significantly larger compute budgets, something known to boost performance even in publicly available
           models.
         </p>
-
-        <h2 class="anchorable" id="references">
-          <a href="#references">
-            References
-          </a>
-        </h2>
-        <ul>
-          <li>
-            [1] Petrov, Ivo, et al. "Proof or bluff? Evaluating LLMs on 2025 USA Math Olympiad." arXiv preprint
-            arXiv:2503.21934 (2025).
-          </li>
-          <li>
-            [2] Dekoninck, Jasper, et al. "The Open Proof Corpus: A Large-Scale Study of LLM-Generated Mathematical
-            Proofs." arXiv preprint arXiv:2506.21621 (2025).
-          </li>
-          <li>
-            [3] Liu, Yantao, et al. "Pairjudge rm: Perform best-of-n sampling with knockout tournament." arXiv preprint
-            arXiv:2501.13007 (2025).
-          </li>
-        </ul>
 
         <h2 class="anchorable" id="prompts">
           <a href="#prompts">

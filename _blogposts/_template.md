@@ -141,6 +141,7 @@ Experimentally, we showed that LCIFR can provide certificates of individual fair
 If you are interested in more details please check out our [NeurIPS 2020 paper](https://arxiv.org/abs/2002.10312).
 
 Note the format used to cite stuff, avoid (Fischer et al.) and similar.
+For a numbered reference list, cite as `[@key]` with the entry in `_data/references.yml`; for side notes, use footnotes (`[^name]`).
 
 ### Acknowledgments
 

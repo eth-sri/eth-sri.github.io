@@ -1,5 +1,5 @@
 // Keep the original banner image maps aligned with responsive image variants.
-document.querySelectorAll('.matharena-post img[usemap]').forEach((image) => {
+document.querySelectorAll('.blogpost-content img[usemap]').forEach((image) => {
   const map = document.getElementsByName(image.useMap.slice(1))[0];
   if (!map) return;
   const areas = Array.from(map.querySelectorAll('area'), (area) => ({

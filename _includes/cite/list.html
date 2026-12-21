@@ -1,0 +1,6 @@
+{%- comment -%}
+  Reference list for cite_keys, from _data/references.yml. include.scope as in cite/replace.html.
+{%- endcomment -%}
+{%- if include.scope %}{% assign cite_prefix = include.scope | append: '-' %}{% else %}{% assign cite_prefix = '' %}{% endif -%}
+{% for cite_key in cite_keys %}{% assign ref = site.data.references[cite_key] %}<span id="ref-{{ cite_prefix }}{{ forloop.index }}"><a href="#refsrc-{{ cite_prefix }}{{ forloop.index }}">[{{ forloop.index }}]</a> {% if ref %}{{ ref.authors | escape }}, <a href="{{ ref.url }}"><i>{{ ref.title | escape }}</i></a>{% if ref.venue %}, {{ ref.venue | escape }}{% endif %}{% else %}<strong>MISSING REFERENCE {{ cite_key }}</strong>{% endif %}</span>
+{% endfor %}

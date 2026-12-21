@@ -1,5 +1,5 @@
 ---
-layout: "matharena"
+layout: blogpost
 category: "other"
 title: "ArXivLean: How Well Can LLMs Formally Prove Research Math?"
 blogpost-authors: "Tim Gehrunger, Jasper Dekoninck, Martin Vechev"
@@ -9,13 +9,20 @@ image: "/assets/blog/matharena/blog_arxivlean.png"
 show_title_thumbnail: false
 usemathjax: true
 original_url: "https://matharena.ai/arxivlean/"
+original_name: "MathArena"
+citation-ref: dekoninck2026matharena
+extracss:
+  - /assets/blog/matharena/blog.css
+extrajs:
+  - /assets/blog/matharena/images.js
+  - /assets/blog/matharena/vendor/chart.umd.min.js
+  - /assets/blog/matharena/arxivlean.js
 tldr: >
   ArXivLean tests whether LLMs can prove research-level mathematical statements in Lean, using 41 problems drawn from recent arXiv papers.
   All evaluated models, including the specialized Lean agent Aristotle, score below 20% despite access to proof verification and theorem search.
 excerpt: >
   ArXivLean tests whether LLMs can prove research-level mathematical statements in Lean, using 41 problems drawn from recent arXiv papers.
   All evaluated models, including the specialized Lean agent Aristotle, score below 20% despite access to proof verification and theorem search.
-charts: "arxivlean"
 ---
 
 {% include image.html src="/assets/blog/matharena/blog_arxivlean.png" alt="ArXivLean banner" class="main-image" usemap="#arxivlean-map" sizes="(max-width: 1024px) 100vw, 930px" loading="eager" %}
@@ -204,7 +211,7 @@ charts: "arxivlean"
           There is one exception to this setup: Aristotle, an agentic tool by Harmonic, is given the same statements as
           the other models, but runs on its own infrastructure, so we do not know which tools it enables.
           Additionally, since Aristotle only supports Lean v4.28.0, we allow it to provide proofs in this Lean version
-          rather than v4.29.0.<sup><a href="#fn1" id="ref1">1</a></sup>
+          rather than v4.29.0.<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup>
         </p>
 
         <p> <strong>Proof verification.</strong> In theory, proof verification in Lean is straightforward: if the code compiles without errors or gaps,
@@ -628,20 +635,13 @@ charts: "arxivlean"
           </div>
         </div>
 
-        <h2 class="anchorable" id="footnotes">
-          <a href="#footnotes">
-            Footnotes
-          </a>
-        </h2>
-
-        <ol class="footnotes">
-          <li id="fn1">
-            We found that Aristotle sometimes uses the tactic <code>native_decide</code>, which is rejected by our
-            verifier because it introduces a non-standard axiom. To prevent this, we explicitly instruct Aristotle not
-            to use it.
-            <a href="#ref1" class="footnote-backref">↩</a>
-          </li>
-        </ol>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1" role="doc-endnote">
+      <p>We found that Aristotle sometimes uses the tactic <code>native_decide</code>, which is rejected by our verifier because it introduces a non-standard axiom. To prevent this, we explicitly instruct Aristotle not to use it. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
 
         <h2 class="anchorable" id="prompts">
           <a href="#prompts">

@@ -1,5 +1,5 @@
 ---
-layout: "matharena"
+layout: blogpost
 category: "other"
 title: "LLMs Achieve Fellowship-Level Scores on The 2025 Putnam Exam"
 blogpost-authors: "Jasper Dekoninck, Nikola Jovanović, Chenhao Sun, Martin Vechev"
@@ -9,6 +9,12 @@ image: "/assets/blog/matharena/blog_putnam.png"
 show_title_thumbnail: false
 usemathjax: true
 original_url: "https://matharena.ai/putnam/"
+original_name: "MathArena"
+citation-ref: dekoninck2026matharena
+extracss:
+  - /assets/blog/matharena/blog.css
+extrajs:
+  - /assets/blog/matharena/images.js
 tldr: >
   Graded by the Putnam organizers, the DeepSeek-v3.2-Speciale agent scores 103 out of 120 on the 2025 exam, enough for a top-three finish among 4,329 human participants.
   We describe the evaluation and compare open and closed models, alongside results from systems that produce formally verified proofs in Lean.
@@ -70,8 +76,8 @@ tweet-id: "2027149807295590629"
       </p>
 
       <p>
-        Concretely, we evaluated Gemini-3-Pro (Preview) together with Gemini Deep Think 3, GPT-5.1 (high) together with GPT-5-Pro, and the open DeepSeek-v3.2-Speciale model together with a custom agent developed by the DeepSeek authors.<sup><a href="#fn1" id="ref1">1</a></sup>
-        In particular, the DeepSeek agent follows the architecture introduced in <a href="https://arxiv.org/abs/2511.22570" target="_blank">the DeepSeek-Math-V2 paper</a>, though we scaled down the maximum number of queries per problem from 65,000 to 1,000 due to time and API limitations.<sup><a href="#fn2" id="ref2">2</a></sup>
+        Concretely, we evaluated Gemini-3-Pro (Preview) together with Gemini Deep Think 3, GPT-5.1 (high) together with GPT-5-Pro, and the open DeepSeek-v3.2-Speciale model together with a custom agent developed by the DeepSeek authors.<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup>
+        In particular, the DeepSeek agent follows the architecture introduced in <a href="https://arxiv.org/abs/2511.22570" target="_blank">the DeepSeek-Math-V2 paper</a>, though we scaled down the maximum number of queries per problem from 65,000 to 1,000 due to time and API limitations.<sup id="fnref:2" role="doc-noteref"><a href="#fn:2" class="footnote" rel="footnote">2</a></sup>
         Importantly, all model choices were finalized before the competition took place, and no tuning or selection was performed after we received the problems from the organizers.
       </p>
 
@@ -79,7 +85,7 @@ tweet-id: "2027149807295590629"
         <strong>Model execution and answer preparation.</strong>
         Each model was prompted to generate full solutions for all twelve problems.
         The prompt used is provided <a href="{{ "/blog/putnam#conclusion" | relative_url }}">at the end of this post.</a>
-        After that, the generated outputs were converted into LaTeX and compiled into PDF files for submission.<sup><a href="#fn3" id="ref3">3</a></sup>
+        After that, the generated outputs were converted into LaTeX and compiled into PDF files for submission.<sup id="fnref:3" role="doc-noteref"><a href="#fn:3" class="footnote" rel="footnote">3</a></sup>
         To simplify evaluation for the Putnam organizers, we manually fixed formatting and compilation issues where necessary.
         Importantly, we did not modify any of the actual content of any solution.
       </p>
@@ -198,29 +204,19 @@ tweet-id: "2027149807295590629"
 {% endraw %}</div>
         </details>
 
-        <h2 class="anchorable" id="footnotes">
-          <a href="#footnotes">
-            Footnotes
-          </a>
-        </h2>
-        <ol class="footnotes">
-          <li id="fn1">
-            We did not use DeepSeek-Math-V2 directly since it was not available via API, and would therefore require us to decrease the number of agentic queries significantly.
-            Since DeepSeek-v3.2-Speciale was trained using a similar technique and was reported by the authors to obtain similar performance on mathematical competitions, we opted to use it instead.
-            <a href="#ref1" class="footnote-backref">↩</a>
-          </li>
-          <li id="fn2">
-            The implementation and parameters of the DeepSeek agent are openly accessible <a href="https://github.com/eth-sri/matharena" target="_blank">in our GitHub repository</a>.
-            <a href="#ref2" class="footnote-backref">↩</a>
-          </li>
-          <li id="fn3">
-            Originally, it was our intention to present the solutions in handwritten format to the graders, as this is also how human participants submit their solutions.
-            This intention was put down when we found that the solutions were extremely long.
-            In the end, we submitted 292 LaTeX-written pages of solutions across all models, averaging around 4 pages per problem and model.
-            GPT-5.3-Codex tells us that it would have taken us around 200 hours to handwrite all of these solutions, which we preferred to spend on actually interesting research or even just relaxing instead.
-            <a href="#ref3" class="footnote-backref">↩</a>
-          </li>
-        </ol>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1" role="doc-endnote">
+      <p>We did not use DeepSeek-Math-V2 directly since it was not available via API, and would therefore require us to decrease the number of agentic queries significantly. Since DeepSeek-v3.2-Speciale was trained using a similar technique and was reported by the authors to obtain similar performance on mathematical competitions, we opted to use it instead. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:2" role="doc-endnote">
+      <p>The implementation and parameters of the DeepSeek agent are openly accessible <a href="https://github.com/eth-sri/matharena" target="_blank">in our GitHub repository</a>. <a href="#fnref:2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:3" role="doc-endnote">
+      <p>Originally, it was our intention to present the solutions in handwritten format to the graders, as this is also how human participants submit their solutions. This intention was put down when we found that the solutions were extremely long. In the end, we submitted 292 LaTeX-written pages of solutions across all models, averaging around 4 pages per problem and model. GPT-5.3-Codex tells us that it would have taken us around 200 hours to handwrite all of these solutions, which we preferred to spend on actually interesting research or even just relaxing instead. <a href="#fnref:3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
 
 
       </div>

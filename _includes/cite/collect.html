@@ -1,0 +1,9 @@
+{%- comment -%}
+  Appends the keys cited as [@key] in include.text to cite_keys, in order of first citation.
+  The caller initialises cite_keys (e.g. {% assign cite_keys = '' | split: '' %}).
+{%- endcomment -%}
+{%- assign cite_parts = include.text | split: '[@' -%}
+{%- for cite_part in cite_parts offset: 1 -%}
+{%- assign cite_key = cite_part | split: ']' | first -%}
+{%- unless cite_keys contains cite_key %}{% assign cite_keys = cite_keys | push: cite_key %}{% endunless -%}
+{%- endfor -%}

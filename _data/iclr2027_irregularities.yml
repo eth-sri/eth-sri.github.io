@@ -1,0 +1,1222 @@
+# Cases shown in _blogposts/iclr2027-irregularities.md (rendered by _includes/iclr2027-irregularities/cases.html).
+#
+# Per case: id (OpenReview forum id), number, label (short name for the buttons), title, status,
+# representative (optional, shown first), related (optional, sibling submissions), note (optional),
+# body.
+# body items are Markdown paragraphs or figures ({figure: file in assets/blog/iclr2027-irregularities/<id>/, alt}).
+# Cite references in the text as [@key], with key from _data/references.yml.
+# Each case numbers its references in order of first citation.
+
+- id: cat-1
+  nav: Random Numbers
+  title: Synthetic Curves from Random Numbers
+  cases:
+  - id: pIJ0FMoWhq
+    number: 16789
+    label: Agent-Reflex
+    title: 'Agent-Reflex: Teaching Language Agents to Act Reflectively'
+    status: Accepted at ICLR 2027
+    representative: true
+    body:
+    - '#16789 (Agent-Reflex) proposes a 3-stage training pipeline (RSD, ReSFT, ORPO) to teach LLM agents to recover from noisy tool feedback.'
+    - 'Figure 4(b) (p. 9) shows RL training reward curves for ORPO and five policy-optimization baselines, each trained for 100 steps on Qwen3-8B [@yang2025qwen3]: 3 seed runs (faint) plus a bold mean each. 24 curves in total.'
+    - Every single one of those 24 curves comes from one `np.random.default_rng(7)` script.
+    - figure: t1_overlay.webp
+      alt: Agent-Reflex Fig. 4(b) vs np.random.default_rng(7)
+    - Here is the exact code behind all 24 curves (2,424 plotted points). Wrong seed 1 is 13,000,000x worse.
+    - Every method gets the same saturating exponential plus smoothed `rng(7)` noise.
+    - Except `k == 5` (ORPO, their method), which gets an extra hardcoded late rise at step 20.
+    - figure: t2_code_orpo.webp
+      alt: Exact script behind Fig. 4(b) and ORPO bold + 3 runs overlay
+    - Right below the plot, they attribute that hardcoded rise ("keeps rising after both flatten") to ORPO's confidence weighting.
+    - The bold "mean" isn't the mean of the 3 faint runs. The script drew it first, then added `rng(7)` noise to fake 3 runs around it.
+    - figure: t3_text_mean.webp
+      alt: Section 4.3 text and ORPO plotted mean vs mean of 3 runs
+    - A reviewer explicitly asked about Fig. 4's setup. In the rebuttal, the authors insisted all 6 methods ran from Qwen3-8B for 100 steps on 5K tasks, pricing ORPO at ~208 GPU hours per run (1x8 GPUs, 26h).
+    - The paper was accepted on Dec 17 with Fig. 4(b) unchanged.
+    - Fig. 4(b) is the sole evidence for the abstract's "stable training dynamics" claim, and all 24 "RL runs" are 10 lines of numpy.
+  - id: ifnqPJaf0e
+    number: 40652
+    label: TRIAGE
+    title: 'Diagnosing Recoverability: Suppression-Like vs. Overwrite-Like Capability Loss in LLM Post-Training'
+    status: Accepted at ICLR 2027
+    body:
+    - '#40652 (TRIAGE) proposes a diagnostic to distinguish ''suppression-like'' vs ''overwrite-like'' forgetting after LLM post-training.'
+    - Figure 3 (p. 6) shows 20 Axis-1 LoRA [@hu2022lora] recovery curves (Panel a) and 104 half-recovery cost points (Panel b) backing its claim that "suppression-like" forgetting recovers rapidly to a higher ceiling, whereas "overwrite-like" forgetting requires 11.5 times more anchor data to recover half the lost capability.
+    - Every curve and dot in both panels comes from one `default_rng(7)` script.
+    - figure: t1_fig3_overlay.webp
+      alt: Diagnosing Recoverability Fig. 3 vs np.random.default_rng(7)
+    - 'Here is the exact code behind all 2,604 plotted points in Fig. 3: 20 curves (2,400 vertices), 100 budget dots, and all 104 panel-(b) dots.'
+    - Wrong seed 1 is 7,458,926x worse on the curve noise alone.
+    - figure: t2_code_control.webp
+      alt: Exact numpy script behind Fig. 3(a) and 3(b) with wrong-seed control
+    - Could Fig. 3 just be illustrative? Fig. 1 explicitly states "Curves and trial scores are schematic." Fig. 3 has no such label, calling both panels "Recovery dynamics underlying Axis 1."
+    - 'Section 3.2 highlights that only the results at each tick in Fig. 3 should be known: It highlights that the work measured only at 6 points (0, 8, 32, 128, 512, 2048), not the presented 120-point curves.'
+    - figure: t3_captions_protocol.webp
+      alt: Fig. 1 schematic caption vs Fig. 3 caption and Section 3.2 protocol
+    - Table 7 (p. 15) is titled "Recovery-curve statistics underlying Figure 3."
+    - The script plugs its medians (18, 312, 0.11, 1.27) into `rng.lognormal` and rescales to hit them, so Fig. 3(b)'s synthetic IQRs ([0.07, 0.16], [0.80, 1.54]) miss Table 7's [0.06, 0.19] & [0.81, 2.05].
+    - figure: t4_table7_iqr.webp
+      alt: Table 7 vs Fig. 3(b) forced medians and mismatched IQRs
+    - Accepted at ICLR 2027 (Dec 17) with Fig. 3 unchanged.
+    - Note that the abstract's headline metrics might be correct. This finding only highlights that missing numbers about the reported dynamics results are padded with fabricated numbers.
+  - id: RT78MFtfKQ
+    number: 39831
+    label: AIS-Bench
+    title: 'AIS-Bench: An AI Scientist Benchmark for Autonomous Scientific Discovery'
+    status: Accepted at ICLR 2027
+    body:
+    - AIS-Bench (#39831, ICLR 2027) scores AI-scientist agents on idea reconstruction, code and reporting.
+    - Sec. 4.3 / Fig. 3 (p. 8) plots structural alignment against novelty for two idea systems, ResearchAgent [@baek2025researchagent] (blue) and AI-Researcher [@tang2025ai] (red).
+    - The text describes Fig. 3 as profiles "across the 300 reported trials".
+    - The 150 blue and 150 red points have identical novelty (x) values, pair by pair in drawing order. The black lines join each pair, and the red ticks mark the x values.
+    - figure: t1_fig3_shared_x.webp
+      alt: '#39831 Sec. 4.3 and Fig. 3, with equal-x pairs joined'
+    - The shared x values are `0.5 + 0.48*np.random.rand(150)` after `np.random.seed(42)` (rms 1.5e-7, vs 0.14 with seed 43).
+    - 'y = smooth trend + 0.03 * the next 150 `randn` draws (blue) and + 0.05 * the 150 after that (red). Fitted noise scales: 0.0300 and 0.0500.'
+    - figure: t2_code_and_controls.webp
+      alt: numpy recipe for Fig. 3 with seed-43 controls
+    - 'Fig. 3 is the only data shown for the Sec. 4.3 finding:'
+    - '"Both fitted curves show an overall negative association, with the specialist retaining higher structural alignment throughout the plotted range."'
+    - The rebuttal does not discuss Fig. 3.
+    - Accepted at ICLR 2027, with the current PDF identical to the submission.
+  - id: t09qJcvW7h
+    number: 37930
+    label: BRIDGE
+    title: 'BRIDGE: Robustness as Dynamic Generalization without Parameter Updates'
+    status: Accepted at ICLR 2027
+    note: 'How our automated check detected these curves without fitting a spline first: it applies a second-difference (high-pass) filter to every extracted curve, cancelling any smooth trend and leaving only the point-to-point noise, which is then matched against common seeded random number streams.'
+    body:
+    - '#37930 (BRIDGE) distills a robust-RL adversarial curriculum into ADAPT, an in-context RL transformer that adapts to unseen tasks and disturbances without parameter updates.'
+    - 'We look at the online-adaptation curves on held-out tasks: Fig. 3b and Fig. 4c-d (p. 8).'
+    - 'In Fig. 4c (Meta-World [@yu2019meta], online), the curves of PROTECTED [@liu2024beyond], SeCBAD [@chen2022adaptive], BATI [@ma2025behavior] and ADAPT are each an EMA of a smooth trend plus a block of `np.random.seed(42)` draws: blocks 0-39, 40-79, 80-119, 120-159.'
+    - Fig. 4d's PROTECTED and BATI follow the same pattern with seed 24.
+    - figure: t1_overlay.webp
+      alt: BRIDGE Fig. 4 as published, and panels (c)-(d) with black dots from the six formulas
+    - 'The six formulas: round-number trends, noise scales 0.16-0.25, EMA weights 0.85-0.90.'
+    - They reproduce all 240 plotted points to within 3e-5 return. With the wrong seed (43 / 25) the error is 0.4-0.9.
+    - figure: t2_code.webp
+      alt: Formulas behind six Fig. 4c-d curves, right seed vs wrong seed
+    - 'Fig. 3b is a different benchmark (Dark Room [@laskin2023context]). Its PROTECTED and SeCBAD curves follow the same draws as in Fig. 4c, `randn(42)` 0-39 and 40-79: r = 0.99 after removing the trend, vs at most 0.78 for 100 other seeds at any start.'
+    - figure: t3_fig3b.webp
+      alt: BRIDGE Fig. 3 with panel (b) boxed, and Fig. 3b vs the Fig. 4c draw blocks
+    - The protocol reports returns over "10 seeds" where "shaded regions and table intervals denote the standard error of the mean (SEM)" (p. 7).
+    - 'On the online results it says: "ADAPT maintains stronger performance, including against PROTECTED and SeCBAD in online adaptation." (p. 8)'
+    - figure: t4_text.webp
+      alt: Sec. 6 protocol (p. 7) and Sec. 6.1 (p. 8) with the cited sentences underlined
+    - The paper was accepted at ICLR 2027 (Dec 17).
+  - id: bkwlR0ND2g
+    number: 18804
+    label: ENGRAM
+    title: 'ENGRAM: Associative Recall for Prolonged Test-Time Adaptation'
+    status: Accepted at ICLR 2027
+    body:
+    - '#18804 (ENGRAM) gives test-time adaptation a memory of past parameter adjustments, so a model can recall them when a corruption returns.'
+    - We look at Fig. 8 (p. 22, per-seed recall curves) and Fig. 3 (p. 6, 100 recurrences).
+    - Fig. 8 states that "Thin lines show five paired seeds" and "bold lines show their means."
+    - Each of the 40 thin lines (800 points) equals its bold mean plus a scaled block of 20 draws from `np.random.seed(42)`, centred over the five seeds.
+    - Residual 1.3e-5 pt, vs 2.8 pt with seed 41.
+    - figure: t1_fig8_overlay.webp
+      alt: Fig. 8 (p. 22) and the same crop with the seed-42 values as black dots
+    - 'The blocks are consecutive: draws 0-799 in order, method by method. The scales are 0.80/0.70/0.60% (panel a) and 0.30/0.30/0.25% (panel b).'
+    - The bold means are the values given in the text (35.9/30.9/27.9% at recurrence 20).
+    - figure: t2_fig8_code.webp
+      alt: Generator for the Fig. 8 seed lines
+    - 'Fig. 3, the 100-recurrence run ("five paired seeds, ±1 SD bands"): each of the four curves is a piecewise-linear trend plus 0.05 * a running sum of the same seed-42 stream (draws 1-99, 101-199, 201-299, 301-399).'
+    - Residual 9.3e-6 pt, vs 0.80 pt with seed 41.
+    - figure: t3_fig3_overlay.webp
+      alt: Fig. 3 (p. 6), the same crop with the generated curves as black dots, and the generator
+    - Both figures are unchanged in the camera-ready. Accepted at ICLR 2027.
+  - id: CQhfkgeoPM
+    number: 15879
+    label: Task-State Agents
+    title: Learning Task-State Abstractions for Long-Horizon Database Agents
+    status: Accepted at ICLR 2027
+    body:
+    - '#15879 TSADB gives a database agent a learned task state and trains a small PPO [@schulman2017proximal] policy that picks tools, while a frozen GPT-5 [@openai2025gpt] writes the tool arguments.'
+    - We look at Fig. 2 (Spider 2.0-Lite [@lei2025spider] accuracy during training) and Fig. 9 left (reward components during training).
+    - All four Fig. 2 curves (TSADB (Ours) and three RL baselines) are reproduced point for point by a saturating exponential plus `np.random.randn` noise, one seed per curve (1, 2, 3, 4).
+    - 164 of 164 points match to 6e-6 pt (black dots, right).
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 2 (p. 7) and the same crop with the generated points as black dots
+    - Each curve is `12 + A*(1 - e^(-ep/τ)) + 0.3*randn(41)`. The limits `12 + A` are 26, 33, 30 and 44.6.
+    - 'Right: TSADB minus its trend equals `0.3*randn` with seed 4, whereas seed 5 does not fit. Seeds 5-8 for all four curves: 1.5 pt off instead of 6e-6.'
+    - figure: t2_code.webp
+      alt: Code that reproduces Fig. 2, and the TSADB noise vs. seed 4 and seed 5
+    - 'Sec. 5.3 reports these parameters as results: "TSADB reaches 40% ... in approximately 500 episodes and converges to 44.6%", ReAct [@yao2023react] "approaches 26%", MAC-SQL [@wang2025mac] "plateaus near 33%".'
+    - 'Rebuttal: "Figure 2 evaluates saved checkpoints on Spider 2.0-Lite during this training run."'
+    - figure: t3_text.webp
+      alt: Intact Sec. 5.3 paragraph (p. 6) and Fig. 2 caption (p. 7), numbers boxed
+    - 'Fig. 9 left, "reported reward components at 41 checkpoints spaced 50 episodes apart", is built the same way: three closed-form trends plus `np.random.seed(7)` draws in consecutive blocks of 41.'
+    - 123 of 123 points match to 5e-6 pt, whereas seed 8 is 2-10 pt off.
+    - figure: t4_fig9.webp
+      alt: Intact Fig. 9 left panel (p. 33), overlay from np.random.seed(7), and the caption
+    - Both figures are in the submission and the current PDF. Accepted at ICLR 2027.
+  - id: ZFCw6a3QKH
+    number: 492
+    label: Privilege Distill.
+    title: 'Not All Privilege Is Distillable: Calibrating Teacher Corrections for Few-Step Video Generation'
+    status: Accepted at ICLR 2027
+    body:
+    - '#492 distills few-step video generators from a teacher that sees privileged future frames. It introduces PITV, a measure of how much teacher corrections vary across reference videos.'
+    - 'We look at Fig. 3c (p. 8): PITV vs. score change over 184 conditions.'
+    - 'All 184 points of Fig. 3c are reproduced by numpy''s seed-2027 stream: `x = 0.05 + 0.9*rand(184)`, `y = 0.3 - 1.2*x + 0.25*randn(184)`.'
+    - Residual 5.7e-5 pt, vs 17 pt with seed 2026.
+    - The text calls these "condition-level score changes".
+    - figure: t1_overlay.webp
+      alt: Fig. 3c (p. 8) and the same crop with the seed-2027 values as black dots
+    - The generated sample has Spearman -0.829. The paper reports "Spearman ρ = -0.83 (95% CI [-0.88, -0.76])", with each condition averaged over "five training runs and 4 generation seeds".
+    - The camera-ready adds tercile and partial-correlation results on the same 184 conditions.
+    - figure: t2_code.webp
+      alt: Generator for Fig. 3c and the Sec. 4.2 paragraph that reports the correlation (p. 7)
+    - Unchanged in the camera-ready. Accepted at ICLR 2027.
+  - id: wUmx9uhfE5
+    number: 10491
+    label: Verifiable P2V
+    title: Verifiable Paper-to-Video Generation
+    status: Accepted at ICLR 2027
+    note: The discrepancy between Table 1 and Figure 4 (left) may suggest a leftover placeholder plot initialized with random numbers, though it still appears in the paper as an experimental result.
+    body:
+    - '#10491 introduces PresentFaith, a benchmark that checks the claims in paper-to-video talks against the source paper, and EVI-IR, a generator that links each claim to its evidence.'
+    - 'We look at Fig. 4 (left, p. 9): one point per paper (40 papers) for each of five systems.'
+    - In Fig. 4 (left), each system's 40 per-paper points equal a round centre plus a round scale times consecutive blocks of `np.random.default_rng(42)` draws (x, then y, in legend order).
+    - All 400 coordinates match to within 1e-5. With seed 43 the errors are 1.5-4.4.
+    - figure: t1_overlay.webp
+      alt: Fig. 4 left as published vs the default_rng(42) script
+    - The script, with centres and scales from the fit. EVI-IR's points are also capped at SPM 16.2 (1 point) and floored at EPM 0.05 (7 points).
+    - A paper's SPM and its EPM come from separate draws, so the clusters carry no per-paper pairing.
+    - figure: t2_code.webp
+      alt: Script behind the per-paper points, seed 42 vs seed 43 errors
+    - 'The text uses the clusters as evidence: "Figure 4 (left) shows that the gap is systematic." (p. 8)'
+    - The SPM centres equal Table 1. The plotted EPM centres (4.4, 3.2, 2.9, 2.7, 1.3) differ from Table 1's EPM column (3.9, 2.9, 2.8, 2.5, 1.9).
+    - figure: t3_text.webp
+      alt: Sec. 5.3 (p. 8) and Table 1 (p. 9) with the EPM column boxed
+    - Fig. 4 (left) is unchanged in the Nov 15 revision. Accepted at ICLR 2027.
+  - id: n9zG3wmMK9
+    number: 11848
+    label: UNIT-MIB
+    title: Uncertainty-Driven Trustworthy Multi-modal Information Bottleneck Clustering
+    status: Accepted at ICLR 2027
+    note: While the residual noise matches the seeded random number stream, we did not recover the exact underlying trend formula.
+    body:
+    - '#11848 (UNIT-MIB) is a multi-modal clustering method built on an uncertainty-weighted information bottleneck.'
+    - 'We look at Fig. 3 (p. 10), "Training process of UNIT-MIB on multiple datasets": loss, ACC and NMI over 100 epochs on five datasets.'
+    - Scene15 [@lazebnik2006beyond] and RGBD [@silberman2012indoor] (boxed) are two different datasets. After removing a smooth trend, their ACC curves carry the same noise (r = 1.00), and so do their NMI curves (r = 0.99).
+    - For the other dataset pairs, \|r\| <= 0.31.
+    - figure: t1_fig3.webp
+      alt: Fig. 3 (p. 10), Scene15 and RGBD panels boxed
+    - 'The loss noise follows numpy''s seed-42 stream: after removing the trend, Scene15 loss vs. `randn` draws 0-99 gives r = 0.99, RGBD r = 0.91 (seed 41: -0.01, -0.08).'
+    - We did not recover the exact trend, so this is a stream match, not a full reconstruction.
+    - figure: t2_analysis.webp
+      alt: 'Our analysis: loss residuals vs. seed-42 draws, and ACC/NMI residuals of Scene15 vs. RGBD'
+    - Unchanged in the camera-ready, and accepted at ICLR 2027.
+  - id: hoVTOkIhvt
+    number: 8360
+    label: LatentStream
+    title: 'Beyond Retrieval: Progressive Latent Memory Evolution for Streaming Video Understanding'
+    status: Accepted at ICLR 2027
+    note: Three of the 45 text-token points do not match the seeded stream, so the exact origin of those three points remains unclear.
+    body:
+    - LatentStream (#8360) adds optimized "latent memory tokens" to a video LLM for streaming video question answering.
+    - We look at Fig. 5(c) (p. 9), described as a t-SNE [@hinton2008visualizing] of text tokens, image tokens and latent tokens.
+    - 'The 45 "Text Token" markers line up with `np.random.seed(42)` `randn` draws: x with draws 0-44 (r = 0.936), y with draws 45-89 (r = 0.944).'
+    - Black dots = best affine map of those draws, joined to the plotted markers. 40 of 45 are within 3 pt (median 1.6 pt).
+    - figure: t1_overlay.webp
+      alt: LatentStream Fig. 5 and panel (c) with the randn(42) fit overlaid
+    - 'Control: over 20,000 seeds, the next best reaches 0.39 on the weaker axis, while seed 42 reaches 0.936.'
+    - 'The match is partial: 3 markers are 12-20 pt off, and the image and latent markers match no stream we tested. A t-SNE random init draws x and y alternately, not in two blocks.'
+    - figure: t2_stream_control.webp
+      alt: Plotted text-token coordinates vs. randn(42) draws, seed-43 control, and the seed scan
+    - 'Caption: "Visualization of the latent representation space showing the geometric separation of latents, text tokens, and image tokens".'
+    - 'Text: visualized "using t-SNE", where "the optimized LMTs form a tight cluster, well separated from both textual and visual embeddings".'
+    - figure: t3_claims.webp
+      alt: Fig. 5 caption and the latent-representation paragraph with the statements boxed
+    - Accepted at ICLR 2027, and the revised PDF has the same panel.
+  - id: znMifjkjwr
+    number: 2647
+    label: Momentum for Reasoning
+    title: 'Momentum for Reasoning: Dense Intrinsic Signals in Policy Optimization'
+    status: Rejected
+    body:
+    - '#2647 (Momentum for Reasoning) proposes ISPO for RLVR math reasoning, aiming to prevent zero-advantage collapse and hallucinated certainty in GRPO [@shao2024deepseekmath].'
+    - Figures 2c and 4 and Appendix Figure 6 show its training dynamics. Fig. 4 (p. 9), "Training dynamics (Qwen2.5-Math-7B)" [@yang2024qwen2], plots Vanilla GRPO, Dr. GRPO [@liu2025understanding], and ISPO across two panels (6 curves).
+    - Every single curve is a typed formula plus AR(1) noise from `np.random.default_rng` seeds 11-13 and 21-23.
+    - figure: t1_fig4_overlay.webp
+      alt: Momentum for Reasoning Fig. 4 vs default_rng(11-13, 21-23) overlay and residuals
+    - Here is the exact script behind Fig. 4 (wrong seed is 3M-18Mx worse).
+    - On the right, all 3 curves start at 1.62, but ISPO gets an 8x flatter hardcoded slope (`-0.00005` vs `-0.00042`). On the left, GRPO and Dr. GRPO share the same 3 fake Gaussian spikes (scaled by 0.85).
+    - figure: t2_code_formulas.webp
+      alt: Exact numpy script behind Fig. 4 and ISPO seed 23 vs wrong seed control
+    - 'The same AR(1) script (with sequential seeds 1-2, 11-13, 21-23, 31-32) generated all 10 training-dynamics curves (2,163 vertices):'
+    - |
+      - Fig. 2(c) (p. 4, "Qwen2.5-Math-7B, vanilla-GRPO checkpoint"): seeds 1, 2
+      - Fig. 6 (p. 24): seeds 31, 32 (hardcoded ceilings 0.42 vs 0.085)
+    - figure: t3_fig2c_fig6_overlay.webp
+      alt: Fig. 2(c) and Fig. 6 intact panels vs default_rng(1, 2) and default_rng(31, 32) overlays
+    - When a reviewer asked why Figs. 2(c) and 4 start at positive entropy, the authors replied they plot "entropy on the high-entropy candidate set A, before applying the drift filter" and relabeled the axes in blue on Nov 17, leaving the exact same `default_rng` curves untouched.
+    - These 10 numpy curves are the sole direct evidence that "both failure modes are decreased."
+  - id: 9tCqG6qhEe
+    number: 39796
+    label: DSE-GRPO
+    title: 'DSE-GRPO: Differential Semantic Entropy for Debiased Noisy-Rollout Policy Optimization'
+    status: Rejected
+    body:
+    - DSE-GRPO reweights noisy-image rollouts in VLM RL post-training to slow policy-entropy collapse. Fig. 4 (p. 8) compares its training entropy against NoisyRollout [@liu2025noisyrollout] over 80 steps.
+    - Both curves come from `np.random.default_rng(42)`.
+    - figure: t1_fig4_entropy.webp
+      alt: DSE-GRPO Fig. 4 entropy panel vs np.random.default_rng(42)
+    - 'Both curves share one 6-step warmup and exponential decay: just `tau=20` for NoisyRollout vs `tau=24` for DSE, plus consecutive `rng(42)` draws (wrong seed 43 is 14M-21Mx worse).'
+    - Yet p. 8 calls them "the reported training curves" showing "slower policy-entropy decay."
+    - figure: t2_fig4_code_text.webp
+      alt: Exact script behind Fig. 4 entropy and Section 4.1 / Fig. 4 text
+    - 'Same in Fig. 3''s "Training Reward (7B)" panel (p. 8): all 3 dashed curves use one exponential shifted by +0.006 per method, two sine waves, and consecutive `rng(42)` blocks.'
+    - 'The 3 solid curves are its 9-step moving average, and all 6 match (seed 43: 22M-24Mx worse fit).'
+    - figure: t3_fig3_reward.webp
+      alt: DSE-GRPO Fig. 3 Training Reward (7B) vs default_rng(42) and exact script
+    - Fig. 4 was the sole empirical backing for its entropy-collapse claim.
+  - id: k3WJE02qjS
+    number: 20724
+    label: IBEC-MVC
+    title: IBEC-MVC:INFORMATION BOTTLENECK EHANCED CONTRASTIVE MULTI-VIEW CLUSTERING VIA PROGRESSIVE MATRIX FACTORIZATION
+    status: Rejected
+    body:
+    - IBEC-MVC does multi-view clustering via matrix factorization and contrastive learning. Main Fig. 3 (p. 9) plots 150-iteration convergence vs 4 baselines on 2 datasets.
+    - All 10 curves come from `np.random.seed(42)` / `seed(24)`.
+    - figure: t1_fig3_overlay.webp
+      alt: IBEC-MVC Fig. 3 vs np.random.seed(42) and seed(24)
+    - Here is the exact code behind all 10 curves (1,266 plotted vertices, wrong seeds 43/25 are 10,000,000x worse).
+    - Every curve is an exponential decay plus decaying `randn(150)` noise. In both panels, IBEC-MVC (Ours) is hardcoded with the lowest final plateau and shortest τ.
+    - figure: t2_code_params.webp
+      alt: Exact script, typed constants, and seed(42) vs wrong seed(43) control
+    - 'Sec. 6.5 right below Fig. 3 reads those typed constants as real training: IBEC-MVC "attains a lower objective value" and "stabilizes within roughly 40 iterations" as "a consequence of the information bottleneck constraint".'
+    - Rejected Dec 17, 2026. Fig. 3 was never revised.
+    - figure: t3_sec65_params.webp
+      alt: Section 6.5 text and strictly monotonic typed constants
+    - Fig. 3 is the sole empirical support for the convergence claim, and all 10 "optimization" curves are 4 lines of numpy.
+  - id: DYddkBo6u2
+    number: 45151
+    label: GENO
+    title: 'GENO: Diversity-Preserving Green Optimization for Multi-Objective AI Service Orchestration'
+    status: Rejected
+    body:
+    - GENO optimizes energy and carbon in AI service orchestration. Fig. 3 (p. 14) plots HV and energy/request over 50K evaluations for 5 methods ("±1 std, 30 runs").
+    - 'All 10 curves come from `np.random.seed(42)` (seed 1: 7.3Mx worse fit).'
+    - figure: t1_overlay.webp
+      alt: GENO Fig. 3 (p. 14) vs np.random.seed(42) 10/10 curve overlay
+    - Here is the exact script behind all 10 curves and all 10 shaded bands.
+    - Each method gets a hardcoded logistic plus one 200-draw `seed(42)` block.
+    - Even the "±1 std, 30 runs" bands are flat constants (`±0.012` HV, `±0.025` EPR for all 4 baselines).
+    - figure: t2_code_bands.webp
+      alt: Exact numpy script behind Fig. 3 and wrong-seed / Table 2 std checks
+    - 'The script''s asymptotes come from Table 2 (p. 7), with a copy-paste tell: GreenVNF''s HV uses `0.712` (the VNF-CD column) not `0.643` (AI-EO), contradicting Table 2.'
+    - Page 7's "90% of its final HV by 16K FEs" and Fig. 3's "> 3x" speedup claim rest solely on this plot.
+    - figure: t3_table2_claims.webp
+      alt: Table 2 (p. 7) vs Fig. 3(a) GreenVNF 0.712/0.643 tell and Section 5 p. 7 text
+  - id: MIGbmge2uJ
+    number: 18543
+    label: TRACE
+    title: 'Semantic Replay Has a Coordinate System: Claim-Level Evaluation for Delayed-Feedback RL'
+    status: Desk Rejected
+    body:
+    - '#18543 (TRACE) proposes claim-level evaluation and version-aware semantic replay for delayed-feedback RL. Appendix Fig. 4 (p. 17) shows 15 learning curves (TRACE + 4 baselines across 3 benchmarks, 500K steps).'
+    - All 15/15 come from `RandomState(123)`.
+    - figure: t1_overlay.webp
+      alt: '#18543 TRACE Fig. 4 vs np.random.RandomState(123) overlay on all 15 curves'
+    - 'Here is the exact code behind all 15 curves: 15 consecutive 100-draw blocks of `np.random.RandomState(123).randn(100)` added to sigmoids whose asymptotes come from Table 2 (14/15 exact).'
+    - All 1,500/1,500 PDF vertices match to 6 decimals. Wrong seed 1 is 10,150,000x worse.
+    - figure: t2_code_control.webp
+      alt: Exact code behind Fig. 4 and WebShop TRACE noise vs wrong-seed control
+    - The paper states "Every method receives 500K environment steps and five seeds" on 8xA100s (App. A) and cites Fig. 4 for RQ4.
+    - 'Yet the hardcoded sigmoids contradict Table 11''s 90%-of-final WebShop [@yao2022webshop] landmarks: TRACE claims 212K (plotted: 382K), GRU [@cho2014learning] claims 318K (plotted: never).'
+    - figure: t3_table11_contradiction.webp
+      alt: Table 11 and WebShop Fig. 4 90%-of-final landmark contradiction
+  - id: AktlF0PRUP
+    number: 43948
+    label: MMSec-R1
+    title: 'MMSec-R1: Test-Time Scaling for Fake Image Reasoning'
+    status: Rejected
+    body:
+    - MMSec-R1 trains 4B and 8B VLMs (SFT -> RL-DAPO [@yu2025dapo] -> DPO [@rafailov2023direct]) for fake-image detection and localization. Fig. 3 (p. 7) plots response length over 450 training steps.
+    - All 6 curves (2,622 vertices) come from one `np.random.seed(2026)` script.
+    - figure: t1_overlay.webp
+      alt: MMSec-R1 Fig. 3 (p. 7) vs np.random.seed(2026) overlay on all 6 curves
+    - 'Here is the exact code behind all 6 curves: 6 consecutive `randn(451)` blocks (2,706 draws). Wrong seed 1 is 36,000,000x worse.'
+    - |
+      - SFT: logistic 200->550 / 570 + noise
+      - RL-DAPO: 6-knot CubicSpline + triangle noise
+      - DPO: hardcoded -80 / -50 drop + damped sine, rolling(7)
+    - figure: t2_code_knots.webp
+      alt: Exact script behind Fig. 3, 6-knot CubicSpline, and wrong-seed control
+    - 'Caption: "demonstrate the transition from SFT cold-start to RFT, followed by conciseness optimization in the final stage." Page 7 calls it "a comprehensive analysis of the training dynamics".'
+    - That "Length Reduction" is `y_dapo[-20:].mean()`, flat to step 80, then -80/-50.
+    - figure: t3_claims_dpo.webp
+      alt: MMSec-R1 Fig. 3 caption, p. 7 text, and DPO hardcoded drop decomposition
+    - Fig. 3 is the paper's sole training-dynamics plot.
+    - The submission was rejected at ICLR 2027 on Dec 17 with Fig. 3 never revised. No reviewer flagged the curves.
+  - id: 7LfPeP4cXE
+    number: 20697
+    label: ASCT
+    title: 'ASCT: Agentic Search Critical Training'
+    status: Withdrawn
+    body:
+    - 'ASCT (#20697, withdrawn) proposes two-stage GRPO [@shao2024deepseekmath] for LLM search agents: Stage 1 trains 3-level action judgment (L1-L3), Stage 2 runs autonomous RL.'
+    - Fig. 3 plots Stage 1's ~240-step reward curves. All 4 curves, raw noise, and bands come from `default_rng(1..4)`.
+    - figure: t1_fig3_overlay.webp
+      alt: ASCT Fig. 3 (p. 8) unaltered vs np.random.default_rng(1..4) overlay
+    - It doesn't stop at Fig. 3. Fig. 5 plots Stage 2's 300-step GRPO runs (SFT+GRPO, GRPO, ASCT on Qwen3-8B [@yang2025qwen3]), using the same 8-line numpy helper with `default_rng(7..9)`.
+    - 'All 15 paths in Figs. 3 & 5 (5,535 vertices) match the script (wrong seeds: 8,000,000x worse fit).'
+    - figure: t2_fig5_code.webp
+      alt: Exact 8-line numpy helper behind Figs. 3 & 5 and Fig. 5 default_rng(7..9) overlay
+    - In Sec. 4.4, Fig. 3's "narrowing variance" band is `np.linspace(0.05, 0.012, 241)`, and every other band in Figs. 3 & 5 is a straight `linspace` ramp.
+    - In Fig. 5, ASCT alone gets a hardcoded early dip and late sigmoid to stage the "central empirical signature" crossover.
+    - figure: t3_claims_control.webp
+      alt: Section 4.4 claims (pp. 8-9), Fig. 3 raw noise vs wrong-seed control, and straight-line linspace bands
+    - ASCT was withdrawn after reviews. Every RL curve in the paper, claimed from 16 H200 GPUs, is 8 lines of numpy.
+  - id: lfFCdrDhP6
+    number: 52314
+    label: CUDAPerf
+    title: Multi-turn RL with Structural and Performance Aware Rewards for CUDA Kernel Generation
+    status: Rejected
+    body:
+    - CUDAPerf (#52314) trains Qwen-3-32B [@yang2025qwen3] with multi-turn GRPO [@shao2024deepseekmath] to translate C and PyTorch [@paszke2019pytorch] code into CUDA kernels using execution rewards and a learned MLP structural ranker.
+    - Figs. 2-3 (pp. 6-7) show its 60-epoch RL reward curves. Fig. 4 (p. 14) shows the ranker's loss.
+    - Both main-text RL reward plots (Figs. 2-3, 240 vertices incl. EMA) come from `np.random.seed(42)`.
+    - Wrong seed 1 is 126Mx worse on Fig. 2 and 152Mx worse on Fig. 3.
+    - figure: t1_figs23_overlay.webp
+      alt: '#52314 CUDAPerf Figs. 2-3 vs np.random.seed(42) overlay'
+    - Here is the exact code behind Figs. 2-3. Both scripts reset `np.random.seed(42)`.
+    - Fig. 2 adds `normal(0, 0.199, 60)` to a logistic. Fig. 3 reuses that same block smoothed (`ones(5)/5`), adds 60 more draws, and clips epochs 46 & 53 flat at 1.0. Both EMAs use `alpha=0.2`.
+    - figure: t2_code_formulas.webp
+      alt: Exact numpy scripts behind Figs. 2-3 and wrong-seed control
+    - 'Fig. 4 (p. 14, ranker loss) uses `np.random.seed(42)` too: all 60 points match (seed 1: 26.4Mx worse fit), ending in a literal `linspace` over epochs 51-60 ("saturates after 50 epochs").'
+    - App. A.15 prices these 3 runs at 2h16m, 3d12h12m & 3d8h44m on two A100s (cited in rebuttal).
+    - figure: t3_fig4_and_claims.webp
+      alt: '#52314 Fig. 4 seed(42) overlay and paper training/saturation claims'
+    - The paper was rejected Dec 17.
+  - id: 1N4J7tr6aB
+    number: 42334
+    label: SCPO
+    title: 'Overcoming Skill Credit Blindness: Skill-Conditioned Policy Optimization for LLM Reasoning'
+    status: Desk Rejected
+    body:
+    - 'ICLR 2027 submission #42334 proposes Skill-Conditioned Policy Optimization (SCPO), an RL method for LLM math reasoning that tracks skill utility to evolve an external skill library. Fig. 3 (p. 9) plots 8 skill-library evolution curves across 4 panels over 60 training steps.'
+    - All 8 curves in Fig. 3 (488/488 plotted vertices across all 4 panels) come from one `np.random.default_rng(908)` stream in 8 consecutive 61-draw blocks.
+    - Wrong seed 0 is a 33,040,000x worse fit.
+    - figure: t1_overlay.webp
+      alt: 'Submission #42334 Fig. 3 (p. 9) vs np.random.default_rng(908) overlay on all 8 curves'
+    - 'Here is the exact script behind all 8 curves: smooth exponential/Weibull trends plus `rng(908)` noise and pinned endpoints.'
+    - 'Panels (b) and (c) even plot the same metric ("new skills extracted / step") as two different synthetic curves: 2.67->0.75 vs 3.60->0.80.'
+    - figure: t2_code_control.webp
+      alt: Exact numpy script behind all 8 curves, seed-908 vs seed-0 control, and Panel (b) vs (c) metric mismatch
+    - Sec. 5.6 (p. 8) describes Fig. 3 as measured dynamics ("the total number of stable skills keeps increasing", "quarantined skills increase and eventually dominate").
+    - On p. 10, the AI Use Statement says generating synthetic datasets is "not applicable to this work."
+    - figure: t3_text_statements.webp
+      alt: 'Submission #42334 Section 5.6 (p. 8) and AI Use Statement (p. 10)'
+    - Fig. 3 is the sole evidence for SCPO's skill-library evolution claim.
+  - id: 6LAmMM4UIV
+    number: 42861
+    label: IG-Search
+    title: 'IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning'
+    status: Desk Rejected
+    body:
+    - '#42861 (IG-Search) proposes step-level Information Gain (IG) rewards in GRPO [@shao2024deepseekmath] for search-augmented QA reasoning.'
+    - Figure 3 (p. 8) and Appendix Figures 9 (p. 26, λ search avoidance) and 11 (p. 28, per-position IG) show its training dynamics.
+    - Fig. 11 (p. 28, backing per-position IG separation) plots 3 curves over 200 steps.
+    - 'All 3 are exact `np.random.seed(0)`: logistic + `sigma*randn(200)` smoothed by `rolling(6, min_periods=1).mean()`, matching all 585 vertices (seed 1: >20Mx worse fit).'
+    - figure: t1_fig11_exact.webp
+      alt: IG-Search Fig. 11 unaltered vs np.random.seed(0) + rolling(6) overlay and exact code
+    - 'Same in main Fig. 3 (all 8 curves, p. 8) and Appendix Fig. 9 (both λ runs, p. 26): hand-typed 11-knot `np.interp` arrays + `np.random.seed(0/10/20)` noise.'
+    - 'All 13 training curves (2,090 vertices) match (wrong seed +1: 23M-40Mx worse fit).'
+    - figure: t2_fig3_fig9_exact.webp
+      alt: IG-Search main Fig. 3 (all 8 curves) and Appendix Fig. 9 (both curves) vs exact np.interp + seed(0/10/20) recipes
+    - The prose even contradicts the synthetic plots.
+    - On p. 26, both the text and Fig. 9 caption say λ=1.0 "decays monotonically toward 1.0".
+    - The plotted red curve peaks at 1.38 and drops to 0.40 (last-20 mean 0.47), because its hardcoded knots end at `[..., 0.51, 0.50, 0.48]`.
+    - figure: t3_fig9_contradiction.webp
+      alt: Fig. 9 (p. 26) showing λ=1.0 ending at 0.40 alongside unaltered p. 26 body text and caption claiming it decays monotonically toward 1.0
+    - On p. 28, even after rewriting Appendix O during rebuttal (shown in blue), the paper still claims `IG(0) > IG(1) > IG(2)` "holds from the first training iteration and persists throughout training."
+    - In Fig. 11, `IG(1) <= IG(2)` at 6 iterations between 17 and 25.
+    - figure: t4_fig11_contradiction.webp
+      alt: Revised Appendix O text and caption (p. 28, rebuttal text in blue) alongside zoomed Fig. 11 iterations 1-35 showing IG(1) <= IG(2) at 6 iterations
+    - The paper was desk-rejected on Nov 20. Figs. 3, 9 & 11 stayed byte-identical after rebuttal (with p. 9's "No AI tools were used at any stage").
+    - This hits all 13 training curves.
+  - id: pep79Uc1B8
+    number: 13160
+    label: GGRP
+    title: 'Recovering Silenced Gradients: Noise-Robust Prompt Tuning for Vision-Language Models'
+    status: Withdrawn
+    body:
+    - '#13160 (GGRP) proposes noise-robust prompt tuning for vision-language models (CLIP [@radford2021learning]) to recover "silenced gradients" on hard clean samples.'
+    - Figure 1 (p. 2) shows hard-sample rejection (R_hard) and gradient ratio (η\_t) on Caltech101 [@feifei2004learning] at 25% and 75% noise.
+    - All four solid "Ours (GGRP)" curves in Fig. 1 (50 points on `linspace(0, 50, 50)`) come from one `np.random.seed(0)` script.
+    - 'Sub-pixel fit to the PNG: rms 0.0013-0.0019 px. Wrong seed or +1 shift: 2.1-3.2 px (~1,500x worse).'
+    - figure: t1_overlay.webp
+      alt: GGRP Fig. 1 (p. 2) unaltered vs np.random.seed(0) overlay
+    - Here is the exact `seed(0)` script behind all 8 curves.
+    - Each GGRP curve is a closed-form `exp` + `sin` trend plus raw `rand(50)`.
+    - The 4 dashed "Baseline (NLPrompt)" [@pan2025nlprompt] curves use the `randn(50)`/`rand(50)` draws in between, each ranking 1st of 1,000 control seeds (0.33-0.85 px).
+    - figure: t2_code_baselines.webp
+      alt: Exact np.random.seed(0) script, GGRP controls, and NLPrompt 1,000-seed rank test
+    - Fig. 1's caption says "(curves lightly smoothed for readability)."
+    - 'That''s false: the noise is raw `np.random.rand(50)` (a 3-pt smooth worsens the fit 478-836x).'
+    - Sec. 3.2 calls it a "Gradient Contribution Tracking experiment on the Caltech101 dataset."
+    - figure: t3_caption_sec32.webp
+      alt: GGRP Fig. 1 caption (p. 2), Sec. 3.2 Experimental Analysis (p. 4), and smoothing check
+    - This paper was withdrawn Nov 16 after reviews.
+    - Fig. 1 is the paper's only data plot, and all 8 curves are `seed(0)` numpy.
+  - id: uZy3BzTx20
+    number: 27449
+    label: SR-PPO
+    title: Learning with a Single Rollout via Pass@k Policy Optimization
+    status: Rejected
+    note: While a discrepancy between plots and tables alone could suggest an accidental placeholder, the revised version redrew the plots and again used seeded random noise.
+    body:
+    - '#27449 SR-PPO trains LLM reasoning with RL from one rollout per prompt. A Pass@k reweighting gives hard prompts more weight.'
+    - 'We look at Fig. 1(a): per-prompt gradient noise-to-signal ratio (NSR) for easy, medium and hard prompts.'
+    - 'All 216 points of Fig. 1(a) in the submission sit where `np.random.default_rng(11)` normal draws put them: 216/216 match to 2e-5 pt (black dots, right).'
+    - Both the NSR value of each point and its horizontal spread are draws.
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 1 (submission p. 2) and the same crop with the default_rng(11) points as black dots
+    - 'Each group is one block of 72 draws: easy NSR = `178.4 + 41.6*z[0:72]`, medium `78.7 + 21.6*z[144:216]`, hard `28.0 + 11.5*z[288:360]` (3 points clipped at a floor).'
+    - 'Right: plotted vs. drawn values. Seed 12 is 7-9 pt off.'
+    - figure: t2_code.webp
+      alt: Code that reproduces Fig. 1(a), and plotted easy NSR vs. seed-11 and seed-12 draws
+    - Table 2 lists 73/16/39 prompts, NSR means 177.915/78.188/27.496, medians 55.16/49.02/15.53.
+    - The plot has 72 points per group, means near the table's, medians 178.7/81.8/29.6.
+    - 'Text (p. 2): "Empirically, harder prompts yield less noisy gradient estimates as shown in Figure 1(a)"'
+    - figure: t3_table.webp
+      alt: Intact Table 2 (submission p. 8), and count, mean and median of the plotted points read from the PDF
+    - 'The revised PDF (Nov 16) has new numbers (Table 2 means 309.01/104.35/76.83). Its Fig. 1(a) is again exact: `NSR = a + b*exp(0.45*z)` with `z` from `default_rng(7)`, and horizontal spread from uniform draws. All 86 points match to 1e-5 pt (2 lie above the axes and are cut off).'
+    - figure: t4_revision.webp
+      alt: Intact revised Fig. 1 top row (current PDF p. 2) and the same crop with the default_rng(7) points
+    - Rejected at ICLR 2027.
+  - id: 5QXqEF9niI
+    number: 21292
+    label: Physio-DPO
+    title: 'Physio-DPO: Aligning Protein Language Models with Local Energy Gaps to Mitigate Structural Hallucinations'
+    status: Withdrawn
+    body:
+    - '#21292 Physio-DPO fine-tunes a protein language model (ProGen2-XL [@nijkamp2023progen2]) with DPO [@rafailov2023direct], weighting preference pairs by local energy gaps.'
+    - 'We look at Fig. 4: energy vs. confidence (pLDDT) of generated proteins, Standard DPO vs. Physio-DPO, 3000 points per panel.'
+    - 'All 6000 points of Fig. 4 (the small dots under the density shading) sit where `np.random.seed(42)` normal draws put them: max deviation 1e-4 pt (black dots, bottom).'
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 4 (p. 7) and the same crop with the 6000 seed-42 points as black dots
+    - 'Standard DPO is two clusters: 2100 points at pLDDT 80±12, energy -30±19, and 900 points at pLDDT 88±5, energy 40±24 (centred in the "Hallucinations" box). Physio-DPO is one cluster at 88±7, -60±14. pLDDT capped at 100.'
+    - 'Seed 43 instead of 42: off by 14 pLDDT, 30 REU.'
+    - figure: t2_code.webp
+      alt: Code that reproduces Fig. 4, and plotted energy vs. seed-42 and seed-43 draws
+    - 'The paper reads the figure as its answer to experimental question (Q2), "whether Physio-DPO mitigates structural hallucinations":'
+    - '"Figure 4 shows a distinct high-confidence, high-energy population under standard DPO. This population is largely absent under Physio-DPO".'
+    - figure: t3_text.webp
+      alt: Intact Q2 sentence (p. 5) and Mitigating Hallucinations paragraph (p. 7), claims boxed
+    - The paper was withdrawn from ICLR 2027, and the current OpenReview PDF still contains Fig. 4 as shown.
+  - id: YKHB1yEnWz
+    number: 11502
+    label: PACT
+    title: 'Plausibility Is Not Quality: Observability-Aware Optical Evidence for Surveillance Image Assessment'
+    status: Withdrawn
+    body:
+    - '#11502 PACT scores how physically plausible a surveillance frame looks, separately from its image quality. The paper''s central claim is that quality (MOS) and plausibility (PPS) are "dissociable".'
+    - 'We look at Fig. 9: human ratings and PACT predictions.'
+    - All 1440 points of Fig. 9 ("Human ratings" and "PACT predictions", real and AI-generated frames) come out of `np.random.default_rng(31)`, matching to 1e-4 pt (the PDF's rounding level).
+    - Black dots = generated points.
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 9 (p. 18), and the same figure with the default_rng(31) points overlaid
+    - Human MOS of the real frames is `1.1 + 3.8*rng.random(400)`. Human PPS is a line in MOS plus normal draws, capped at 0.97.
+    - The "PACT predictions" are those same values plus the generator's next normal draws. Seed 32 is 35 pt off.
+    - figure: t2_code.webp
+      alt: Code that reproduces all 1440 points, and plotted human MOS vs. rng.random for seed 31 and seed 32
+    - 'Spearman ρ of the plotted points: 0.8136 and 0.2169 (human, real vs. generated), 0.7517 and 0.1942 (PACT).'
+    - The text reports 0.814 / 0.217 and 0.752 / 0.195 as the evidence for the dissociation (Sec. 3.3, Sec. 5.5).
+    - figure: t3_text.webp
+      alt: Intact paragraphs on p. 5 and p. 9 with the correlation statements boxed
+    - Withdrawn from ICLR 2027, with no author response on OpenReview.
+  - id: Hoj8bAyczQ
+    number: 14082
+    label: OP-FRS
+    title: Controlling Functional Drift in Replay-Free Continual Open-Vocabulary Segmentation
+    status: Rejected
+    body:
+    - '#14082 (OP-FRS) adapts an open-vocabulary segmenter to new datasets. It filters each update with a "composed Jacobian" that predicts how the update changes protected outputs.'
+    - 'We look at Fig. 6 (left): predicted vs. exact change, 150 residuals in each of 3 stages.'
+    - 449 of the 450 points sit where draws of `np.random.default_rng(2027)` put them (black dots, right), to 3e-4 pt.
+    - The one left over is a Structural point where the formula gives a negative value (-0.07), while the plot shows 0.096 there.
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 6 left (p. 9) and the same crop with the seed-2027 points as black dots
+    - 'One stream, stage by stage: `pred = rng.lognormal(mu, s, 150)`, then `exact = a*pred + rng.normal(0, b, 150)`.'
+    - So the "exact" change is the "predicted" change times ~1 plus fresh noise.
+    - 'Right: seed 2027 gives a line, seed 2028 a cloud (5.8 pt off after refitting).'
+    - figure: t2_code.webp
+      alt: Code that reproduces Fig. 6 left, and plotted x vs. seed-2027 and seed-2028 draws
+    - 'Sec. 4.5 reads it as data: "The predicted first-order changes closely follow the exact finite protected-output changes across structural, readout, and semantic residuals."'
+    - The revision adds Table 17, and its mean norms (0.4828/0.4931, ...) are the means of the plotted points.
+    - figure: t3_text.webp
+      alt: Intact Fig. 6 with Sec. 4.5 paragraph (p. 9) and Table 17 (p. 25, revised PDF), claim and mean columns boxed
+    - Fig. 6 is the same in the submission and the revised PDF. Rejected at ICLR 2027.
+  - id: PIGKDEmNPQ
+    number: 18384
+    label: BranchFence
+    title: 'BranchFence: Closing Recoverable Query-Planning Hazards under Fixed Native Exposure'
+    status: Desk Rejected
+    body:
+    - '#18384 (BranchFence) reranks PostgreSQL''s join-planning choices to avoid spills and timeouts.'
+    - 'We look at Fig. 2: per-query speedups on the 113 JOB [@leis2015good] queries, the source of the abstract''s "spill-prone JOB queries gain a median 3.8x speedup".'
+    - All 113 plotted speedups (99 non-spill, 14 spill) are `np.random.seed(42)` normal draws 0-112 with five fixed means and scales. The horizontal jitter is the next 113 draws.
+    - Black dots = generated points, matching to 2e-5 pt.
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 2 (p. 7), panel (b), and panel (b) with the np.random.seed(42) points overlaid
+    - The code uses means `1.32 / 1.65 / 0.94` for three blocks of non-spill queries and `3.80 / 2.40` for the spill queries, each times a fixed scale.
+    - With seed 43 and the same blocks refit, the residual is 3.4 pt.
+    - figure: t2_code.webp
+      alt: Code that reproduces all 113 speedups, and plotted vs. generated values for seed 42 and seed 43
+    - 'The plotted values do not give the figure''s own numbers: spill median 3.46 (label: 3.8x), 13/113 = 11.5% above 2x (caption: 24.8%), 11/113 = 9.7% below 1x (caption: 7.1%).'
+    - Panel (a)'s CDF is the same 113 values, and its two marked points sit off the curve.
+    - figure: t3_stats.webp
+      alt: Intact Fig. 2 caption and RQ6 paragraph (p. 7) with the numbers boxed, and Fig. 2(a) with rings where the curve is at 1x and 2x
+    - Desk-rejected at ICLR 2027, with no reviews or author response and the OpenReview PDF unchanged from the submission.
+  - id: mJmUiHJyf9
+    number: 29246
+    label: TRAQ
+    title: 'Beyond Modality Importance: Token Routing Attention for Multimodal LLM Quantization'
+    status: Rejected
+    body:
+    - '#29246 (TRAQ) quantizes multimodal LLMs by routing each token between a text and a vision smoothing scale, based on its activation magnitude.'
+    - 'We look at Fig. 3: activation magnitude vs. routing weight for the 324 vision and 30 text tokens of one Qwen2.5-VL-7B [@bai2025qwen2] input.'
+    - 'All 354 points of Fig. 3 come from one `np.random.default_rng(7)` stream: lognormal activation magnitudes, then a sigmoid of them plus normal noise as the routing weight.'
+    - Black dots (right) land on every point (max error 2e-4 pt).
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 3 (p. 10) and the same crop with the generated points as black dots
+    - 'Parameters are round: `lognormal(log 2.6, 0.45)` for vision and `lognormal(log 1.1, 0.6)` for text, with routing weight = `sigmoid(1.6*(x - 1.6) + 0.45*noise)`.'
+    - 'Control: log magnitude vs. the seed-7 draws gives r = 1.000. For 9,999 other seeds, \|r\| <= 0.22.'
+    - figure: t2_code.webp
+      alt: Code that gives Fig. 3, and log magnitude vs. draws for seed 7, seed 8 and 9,999 other seeds
+    - Sec. 4.4 presents this as an analysis "on a representative Qwen2.5-VL-7B input containing 324 vision tokens and 30 text tokens", and Fig. 3 "shows that routing weights are strongly correlated with token activation magnitudes".
+    - In the generator, that link is the sigmoid's slope.
+    - figure: t3_text.webp
+      alt: Sec. 4.4 (p. 9), claims boxed
+    - Fig. 3 is identical in the submission (p. 9) and the revised OpenReview PDF (p. 10). Rejected at ICLR 2027.
+  - id: yFskqfP4mX
+    number: 9093
+    label: GSPS
+    title: 'GSPS: Global Style-guided Protection Synthesis for Ownership Verification and Leakage Tracing of Unlabeled Datasets in Semi-Supervised Learning'
+    status: Rejected
+    body:
+    - '#9093 (GSPS) watermarks unlabeled text datasets with an LLM-chosen writing style. Its QASS module evolves style prompts, scored by four sub-metrics (SF, LS, SR, CT) and their mean CS.'
+    - 'We look at Fig. 2 (p. 20, p. 18 in the submission): QASS trajectories over 25 rounds.'
+    - Five of the eight sub-metric curves in Fig. 2 (SR and CT on AG News [@zhang2015character], and LS, SR, and CT on MMLU [@hendrycks2021measuring]) are each a saturating exponential plus scaled draws from `np.random.seed(42)`.
+    - Black dots show our reconstruction. Residual <= 1.1e-5 pt, compared to 1.1-1.3 pt with seed 43.
+    - figure: t1_fig2_overlay.webp
+      alt: Intact Fig. 2 (p. 20) and the same crop with the generated points as black dots
+    - 'The draws are consecutive blocks of 25: draws 50-99 (AG News) and 125-199 (MMLU). The limits are round: `0.87, 0.90, 0.86, 0.84, 0.86`.'
+    - The composite curves (b) and (d) equal the mean of the four sub-metric curves (Eq. 15) to 1e-6, including "Opt θ\* (0.88)".
+    - figure: t2_code.webp
+      alt: Generator for the five curves, fitted parameters, residual and wrong-seed control
+    - 'Sec. 3.2.2 (p. 7) states: "As shown in Figures 2 and 3, this search converges within 20 iterations".'
+    - 'The rebuttal restates: "This search converges within 20 iterations and increases WSR from about 44% with random styles to 91.5% on AG News and 86.8% on MMLU."'
+    - figure: t3_text.webp
+      alt: Intact Sec. 3.2.2 paragraph (p. 7), convergence claim boxed
+    - Fig. 2 is unchanged in the revision. Rejected at ICLR 2027.
+  - id: w5JR2zPMQM
+    number: 1652
+    label: OP-GRPO
+    title: 'OP-GRPO: Efficient Off-Policy GRPO for Flow-Matching Models'
+    status: Withdrawn
+    note: In this case we are unsure whether the inserted fabricated data has a significant impact on the paper's results.
+    body:
+    - '#1652 (OP-GRPO) adds a replay buffer, sequence-level importance correction, and trajectory truncation to Flow-GRPO [@liu2025flow] for flow-matching image and video models.'
+    - Figure 6(b) (p. 9) shows an ablation of the off-policy ratio on GenEval [@ghosh2023geneval], and Figure 3(c) (p. 6) shows the headline GenEval curve.
+    - In Fig. 6(b), the last 29% of OP-GRPO (steps 498-700) and 36% of OP-GRPO-5 (446-700) are padded with `np.random.default_rng(7)` and `default_rng(42)`.
+    - 96/96 and 120/126 tail vertices match (wrong seed 1 is a >22Mx worse fit).
+    - figure: t1_fig6b_overlay.webp
+      alt: OP-GRPO Fig. 6(b) unaltered vs default_rng(7) and default_rng(42) overlays and exact numpy formulas
+    - 'Fig. 6(b)''s OP-GRPO is the first 700 steps of headline Fig. 3(c) (p. 6): the same `default_rng(7)` tail runs from step 498 to 1500 (67% of the run, 399/399 vertices match, 8 clipped at 0.980).'
+    - At its last real step (496), OP-GRPO is 0.68, still below Flow-GRPO's 0.81.
+    - figure: t2_fig3c_headline.webp
+      alt: OP-GRPO Fig. 3 (p. 6) with (c) GenEval boxed and full steps 498-1500 default_rng(7) fit
+    - Below Fig. 6(b), Sec. 5.5 says "We adopt 25% as the best trade-off throughout", while OP-GRPO-25 (green) collapses from 0.65 to 0.55 and Table 3 (p. 18) lists 0.125.
+    - Page 10's AI statement says LLMs wrote plotting code, "verified against the underlying experimental results."
+    - figure: t3_text_25_ai.webp
+      alt: OP-GRPO Sec. 5.5 (p. 9), Appendix Table 3 (p. 18), and AI Use Statement (p. 10)
+    - The paper was withdrawn Nov 11 after reviews.
+  - id: BcLTOzeLdx
+    number: 24228
+    label: EI-MARL
+    title: Economics-Informed and Coordination-Aware Multi-Agent RL for Multi-Government Economic Policy Design
+    status: Rejected
+    note: The authors removed the problematic plots after reviewers pointed out an unrelated issue with them. Still, we consider the attempt at submitting fabricated data highly problematic.
+    body:
+    - '#24228 proposes EI-MARL and MG-Coord for multi-government economic policy RL, aiming for higher sample efficiency and policy stability.'
+    - 'Figures 3-4 (pp. 7-8) of the initial Sept 16 submission show its main-text learning curves: 9 welfare curves captioned "averaged over 5 seeds."'
+    - All 9 (1,734 pts) come from `np.random.default_rng(1..5)` (wrong seed 0 is a 617,000x worse fit).
+    - figure: t1_overlay.webp
+      alt: 'Submission #24228 Figs. 3-4 vs np.random.default_rng(1..5) overlay'
+    - Here is the exact code behind all 9 curves.
+    - Seeds 1-4 are reused verbatim across both figures (e.g., EI-MARL in Fig. 3 and Independent DDPG [@lillicrap2016continuous] in Fig. 4 share `rng(1)`).
+    - 'Fig. 4''s caption "Independent DDPG collapses" is a hardcoded dip: `1 - 0.5*exp(-(x-1)**2/0.3)`.'
+    - figure: t2_code_fig4.webp
+      alt: Exact formula behind all 9 curves and Fig. 4 caption
+    - Fig. 3's hardcoded asymptotes (`1.11, 0.83, 0.79, 0.91, 0.94`) come straight from Table 2.
+    - 'That leaves DDPG (`0.83`) permanently below the `0.888` (`0.8*1.11`) threshold, contradicting its caption: "2.8M environment steps versus 9.4M for DDPG" (plotted: 1.81M vs never).'
+    - figure: t3_fig3_table2.webp
+      alt: Submitted Table 2 and Fig. 3 caption threshold contradiction
+    - Reviewers flagged Fig. 3's caption mismatch (not the numpy seeds). The authors posted no reply and uploaded a 20-page Nov 8 rewrite.
+    - Figs. 3-4 vanished silently. Q2 GDP fell 49x-1,697x (100 vs 1,000 households), and MG-Coord (full) dropped below comm-only at FINAL.
+    - figure: t4_revision_tables.webp
+      alt: Submitted Table 3 (16 Sep) vs Revised Table 4 (8 Nov)
+    - 'To be fair: the Sept 16 draft was unfinished (empty Sec. 5.3, "Table ??"), rejected Dec 17, and the Nov 8 rewrite dropped Figs. 3-4 for real runs (EI-MARL trailed Rule/LLM/PPO [@schulman2017proximal], Table 16).'
+    - Still, both initial plots claimed "averaged over 5 seeds."
+  - id: 50upNlZ0Z2
+    number: 4748
+    label: TaCo
+    title: 'Task-Aligned Context Distillation: Set-Wise Selection with Structural and Geometric Priors'
+    status: Withdrawn
+    body:
+    - 'TaCo (ICLR 2027 #4748) uses RL with structural and geometric priors to compress long contexts. Appendix Fig. 3 (p. 17) shows "RL Training Stability over 5 Random Seeds" and a "± 1 Std Dev" band.'
+    - All 3 curves + the band match one numpy script.
+    - figure: t1_fig3_overlay.webp
+      alt: TaCo Appendix C.3 and Fig. 3 vs RandomState(42, 100, 200) and exp(-x/400) band overlay and residuals
+    - 'Exact code behind all 3 curves (1,225 vertices): logistic target + EMA + AR(1) noise from `RandomState` seeds 42, 100, 200 (wrong seed +1: 15M-61Mx worse).'
+    - '"TaCo Mean Reward" isn''t a 5-seed mean. It''s seed 42, and its "± 1 Std Dev" band is exact `0.015 + 0.12*exp(-x/400)`.'
+    - figure: t2_code_control.webp
+      alt: Exact numpy script behind Fig. 3 curves and std band, plus seed 42 vs seed 43 control and exact band half-width
+    - 'Why are the ablations noisier and lower? Hardcoded params: TaCo gets ceiling 0.85 and noise 0.0012, `w/o Manifold` & `w/o Symbolic` get 0.77 and 0.0035/0.003.'
+    - Main text (pp. 4-5) cites Fig. 3 to show "no single inductive bias can suppress both" and "stable credit assignment".
+    - figure: t3_main_claims.webp
+      alt: TaCo main-text citations to Appendix C.3 Figure 3 on pages 4 and 5
+    - 'To be fair: this affects Appendix Fig. 3 (p. 17), no main results.'
+    - Still, Fig. 3 is its sole empirical evidence for "stable credit assignment", yet all 3 curves and the std band are fabricated.
+  - id: 7hFGTe1Y1j
+    number: 18519
+    label: TempoRoute
+    title: 'TempoRoute: Control-Relevance Routing over Temporal Skips and Recurrent Depth in World-Model Planning'
+    status: Desk Rejected
+    body:
+    - '#18519 TempoRoute proposes a world-model planner for continuous control that routes each imagined node to a multi-step skip, one-step standard, or recurrent-depth burst operator.'
+    - 'Appendix Figure 5 (p. 20) shows a "Walker-Run segment: deployed burst probability" [@tassa2018deepmind] trace with "stance-contact annotations."'
+    - All 620 plotted points come from one 7-line `np.random.seed(7)` script.
+    - figure: t1_fig5_overlay.webp
+      alt: TempoRoute Appendix Fig. 5 vs np.random.seed(7) overlay
+    - Here is the exact code behind Fig. 5 (wrong seed 8 is 9,700,000x worse).
+    - It adds a 1.35 Hz sine wave, five identical Gaussians (`h=0.62`, `w=0.018`) centered on the 5 contact markers (`0.41..2.28` s), plus `0.018*randn(620)`, clipped to `[0.02, 1.0]`.
+    - figure: t2_code_noise.webp
+      alt: Exact 7-line script behind Fig. 5 and seed(7) vs wrong seed(8) noise match
+    - 'Sec. 1 (p. 1) opens with: "One Walker-Run route trace places its largest burst-probability peaks near stance contacts (Figure 5)."'
+    - Sec. 6 (p. 9) cites it among "Four observations" for the mechanism, never labeled synthetic. The 5 peaks differ only by riding the sine wave.
+    - figure: t3_claims_decomp.webp
+      alt: Sec. 1 Introduction, Sec. 6 Discussion, and sine + 5 identical Gaussians decomposition
+    - 'To be fair: #18519 was desk-rejected at ICLR 2027 (never revised), and this hits only Appendix Fig. 5, not Tables 1-17 or Figs. 2-4.'
+    - Still, Fig. 5 is cited first in the Intro as the sole evidence for contact-aligned bursts, and the peaks are hardcoded.
+  - id: 4kWaRylmcv
+    number: 16787
+    label: MORL
+    title: 'Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration Reinforcement Learning'
+    status: Rejected
+    note: Sec. 3.5 (p. 5) says "Appendix E.3 illustrates this failure mode,". It is possible an AI agent had generated illustrative data that was then taken as real data.
+    body:
+    - '#16787 (MORL) trains LLM agents with GRPO [@shao2024deepseekmath] over a fixed pool of 5 reasoning orchestrations, using Discounted-UCB [@moulines2008upper] routing instead of mutating orchestrations mid-training.'
+    - 'Appendix Figure 6 (p. 20) shows two 100-step RL runs on Search QA (Qwen2.5-3B-Ins [@team2024qwen2]): "fixed pool + curriculum routing" vs. "pool mutated during training."'
+    - Both curves (202/202 points) come from one `np.random.default_rng(7)` script.
+    - figure: t1_overlay.webp
+      alt: MORL Appendix Fig. 6 vs np.random.default_rng(7) overlay
+    - Here is the exact code behind both curves. Wrong seed 1 is 12,158,760x worse overall (16.8Mx on the mutated curve).
+    - Both share one logistic `base`. The mutated curve adds a sine wave, a hardcoded `-7` Gaussian dip at step 54, a `-3` drop at step 58, and `0.9*rng(7)` noise.
+    - figure: t2_code_control.webp
+      alt: Exact numpy script behind both curves and seed 7 vs wrong seed 1 control
+    - Fig. 6's caption specifies "Search QA, Qwen2.5-3B-Ins," calls it "The mutated-pool run," and narrates the hardcoded "drop around step 54."
+    - figure: t3_text_caveat.webp
+      alt: Section 3.5 caveat on p. 5 vs Appendix Fig. 6 caption on p. 20
+    - Fig. 6 is the sole plot backing "reconfigure, not rewrite".
+  - id: tjPAfnz7Iv
+    number: 31980
+    label: InfoAno
+    title: 'InfoAno: Information-Theoretic Face Anonymization'
+    status: Rejected
+    note: The affected figure appears only in the appendix, so its impact on the main-text results is limited.
+    body:
+    - '#31980 (InfoAno) anonymizes faces by substituting identity features under an information-bottleneck objective. The paper calls its ID-UpBlock decoder "our core technical innovation".'
+    - We look at Fig. 18(a), the ID-UpBlock ablation (identity similarity, 1000 points).
+    - The 1000 plotted similarities (500 "w/o ID-UpBlock", 500 "Ours (Full)") are `np.random.seed(42)` normal draws 0-999 with a fixed mean and scale per group. The horizontal jitter is the next `np.random.rand` draws.
+    - Black dots = generated points, matching to 3e-4 pt.
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 18 (p. 31 of the revised PDF), panel (a), and panel (a) with the np.random.seed(42) points overlaid
+    - 'The code: w/o ID-UpBlock = `0.65 + 0.10*z`, full = `0.85 + 0.05*z`, capped at 1.0 (one point). Seed 43 is 14 pt off.'
+    - figure: t2_code.webp
+      alt: Code that reproduces all 1000 points, and plotted vs. generated similarity for seed 42 and seed 43
+    - 'Page 29 reports "low median similarity (0.65)" vs. "ours raises the median to 0.85 with a tight distribution (0.82-0.88)", which are the generator''s means (plotted medians: 0.652 and 0.852, quartiles 0.821-0.883).'
+    - 'Sec. 5.4 states: "ablation studies confirm that the ID-UpBlock strengthens identity substitution".'
+    - figure: t3_text.webp
+      alt: Intact Sec. 5.4 paragraph (p. 9) and Appendix F.2 ablation paragraph (p. 29), claims boxed
+    - Rejected at ICLR 2027. The revised OpenReview PDF (p. 31) keeps Fig. 18(a) unchanged from the submission (p. 29).
+  - id: yThP9SXO5W
+    number: 42565
+    label: EVR
+    title: Epistemic Variance Reduction Against Hallucinations in VLM Reinforcement Learning
+    status: Desk Rejected
+    note: This submission was desk-rejected, and an accidental placeholder cannot be ruled out, though it appears unlikely.
+    body:
+    - '#42565 (EVR) shapes the reward in VLM reinforcement learning by penalizing epistemic variance, in two variants (EVR-PPO [@schulman2017proximal], EVR-GRPO [@shao2024deepseekmath]).'
+    - We look at Fig. 5b (p. 8, advantage vs. cluster outlier δk, 200 points per variant) and Fig. 10 (p. 22, per-token advantage variance).
+    - 'All 400 points of Fig. 5b come from one `np.random.default_rng(43)` stream: `δk = g.random(200)`, `advantage = a + b*δk + c*g.normal(200)`, first PPO, then GRPO.'
+    - The black dots (right) land on every plotted point (max error 1e-5).
+    - figure: t1_overlay.webp
+      alt: Intact Fig. 5 (p. 8) and Fig. 5b with the generated points as black dots
+    - 'The coefficients are round: `0.9 - 1.8*δk + 0.75*noise` (PPO) and `0.4 - 0.9*δk + 0.85*noise` (GRPO).'
+    - 'Right: the PPO advantages minus that line equal `0.75*g.normal` with seed 43. With seed 44 they are unrelated (rms 0.68).'
+    - figure: t2_code.webp
+      alt: Code that gives Fig. 5b, and the PPO noise vs. seed 43 and seed 44
+    - These points give r = -0.60 (PPO) and -0.25 (GRPO), as in the plot legend. The caption and Sec. 5.3.5 report "(r=-0.63 vs. -0.35)" to explain the PPO-GRPO gap.
+    - In (b), GRPO's advantages spread more (SD 0.97 vs. 0.86), whereas the text reports PPO wider (σ=1.13 vs. 0.68).
+    - figure: t3_text.webp
+      alt: Fig. 5 caption, Fig. 5b legend (p. 8) and Sec. 5.3.5 (p. 9), reported r boxed
+    - Fig. 10 is "averaged over 200 rollout steps from the main training run". Its EVR-GRPO curve is `a + 0.10*sin(πt/128) + 0.05*(5-point moving average of default_rng(44) draws 128-255)`.
+    - 117 of 121 drawn points match to 2e-5 pt, compared to 1.8 pt rms for seed 45.
+    - figure: t4_fig10.webp
+      alt: Intact Fig. 10 (p. 22), the EVR-GRPO curve with black dots, and the code
+    - The paper was desk-rejected at ICLR 2027 (no public reason given), and the PDF was not revised.
+- id: cat-2
+  nav: Copied Curves
+  title: Copied & Rescaled Curves and Videos
+  cases:
+  - id: RoZ1M00W0a
+    number: 24067
+    label: GEAR
+    title: 'GEAR: Generative Efficient Gap Amplification for Goal-Conditioned Reinforcement Learning'
+    status: Accepted at ICLR 2027
+    representative: true
+    body:
+    - 'GEAR (#24067) proposes a goal-conditioned reinforcement learning method evaluated on three robotics benchmarks: DeepMind Control [@tassa2018deepmind] (DMC), ManiSkill2 [@gu2023maniskill2], and Habitat [@savva2019habitat]. Our automated curve checker flagged that its training curves in main-text Fig. 3 and appendix Fig. 7 match those of TD-MPC2 [@hansen2024td].'
+    - figure: t1_locomotion.webp
+      alt: GEAR Fig. 7 vs TD-MPC2 Fig. 15 on Dog-stand, Dog-trot, and Humanoid-run
+    - 'The match is exact up to a constant scaling factor: multiplying TD-MPC2''s published learning curves by 0.931 reproduces the "GEAR" curve across all 8 DMC tasks (factor 0.930-0.932).'
+    - 'The baselines in the same figure are also copied from TD-MPC2, renamed, and rescaled: "QVPO" equals TD-MPC [@hansen2022temporal] x 0.915 (collapsing at the exact same training steps), "DD" equals DreamerV3 [@hafner2025mastering] x 0.90, and "SAC", "HER" [@andrychowicz2017hindsight], and "RIG" [@nair2018visual] are the same SAC [@haarnoja2018soft] curve drawn three times.'
+    - figure: t2_overlay.webp
+      alt: Overlay of TD-MPC2 released data x 0.931 onto GEAR Fig. 7
+    - 'The same holds in the main paper: all five ManiSkill2 curves in GEAR''s Fig. 3 (p. 8) come from TD-MPC2''s Fig. 14, with "GEAR" = TD-MPC2, "QVPO" = TD-MPC, and "DD" = DreamerV3. The paper states these are its own runs "over five seeds" with "fixed seeds" and its own baseline codebases, whereas TD-MPC2''s released data have 3 seeds and TD-MPC2 is not cited anywhere in the paper.'
+    - figure: t3_maniskill2.webp
+      alt: GEAR main-text Fig. 3 vs TD-MPC2 Fig. 14 on ManiSkill2
+    - GEAR's accompanying code repository also includes "GEAR on DMC" and "GEAR on ManiSkill2" demo videos, and Fig. 12 uses frames from them as an illustration of the benchmarks. Those demos are TD-MPC2's project website videos, frame by frame, resized and recoloured, and the submitted repository contains no training or evaluation code for either DMC or ManiSkill2.
+    - In short, of the three benchmarks reported in this accepted ICLR 2027 paper, the results and demos for two (DMC and ManiSkill2) are copied from two-year-old published work that is never cited.
+    - figure: t4_videos.webp
+      alt: GEAR demo video frames vs TD-MPC2 project website videos
+  - id: VzgEv5RS75
+    number: 59895
+    label: ReL-WM
+    title: 'ReL-WM: Grounding World Model in Progress-Aware Scene Graphs'
+    status: Rejected
+    related:
+    - id: Ov5aermY35
+      number: 60226
+      title: Hawkes-Augmented World Model for Event-Driven Reinforcement Learning
+    body:
+    - '#59895 (ReL-WM) proposes a scene-graph latent world model for robot manipulation. #60226 (Hawkes-WM) is a sibling world-model submission on the same 4 ManiSkill [@tao2024maniskill3] tasks.'
+    - ReL-WM Figure 5 and Hawkes-WM Figure 4 show their main success-rate learning curves.
+    - ReL-WM's Pick Cube "Ours" curve (Fig. 5) is Hawkes-WM's Place Sphere "Ours" curve (Fig. 4) multiplied by 13/11.
+    - figure: t1_figures.webp
+      alt: ReL-WM Fig. 5 (p. 7) and Hawkes-WM Fig. 4 (p. 8) with Pick Cube and Place Sphere boxed
+    - Both PDFs store vector curves. All 163 raw points share the exact x positions, with ratio 1.18182-1.18184 (= 13/11) everywhere y > 0.05.
+    - Scaling Hawkes-WM by 13/11 matches ReL-WM to 1.4e-6 (PDF rounding). Same-task controls have max residuals of 0.33-0.63.
+    - figure: t2_overlay.webp
+      alt: Intact ReL-WM Pick Cube panel vs 13/11 * Hawkes-WM Place Sphere overlay and pointwise difference
+    - That factor flips the result. Unscaled, the curve ends at 0.78, below ReL-WM's TD-MPC2 [@hansen2024td] baseline (0.80).
+    - 'x 13/11 lifts it to 0.92, backing p. 7''s claim: "Figure 5 shows that our method achieves the highest final success rates across all four tasks"'
+    - figure: t3_flip_claim.webp
+      alt: ReL-WM Section 5.2 (p. 7) verbatim claim and Pick Cube smoothed curves showing 0.78 < 0.80 < 0.92
+    - 'Both papers are clearly siblings: created 16 min apart, sharing all 8/8 DreamerV3 [@hafner2025mastering] & TD-MPC2 curves (scale 1.0, diff <= 6.1e-7, colors swapped) and all 10/10 Table 2 baseline cells.'
+    - Neither cites the other. Hawkes-WM was withdrawn Nov 11. ReL-WM's Nov 13 revision kept Fig. 5.
+    - figure: t4_sibling_tables.webp
+      alt: ReL-WM Table 2 (p. 8) and Hawkes-WM Table 2 (p. 22) with 10/10 identical DreamerV3 and TD-MPC2 cells boxed
+    - 'To be fair: only 1 of ReL-WM''s 4 "Ours" curves matches Hawkes-WM. A shared-log mix-up (/11 vs /13 eval episodes) could yield 13/11, though it still plots another method & task.'
+    - ReL-WM was rejected Dec 17 with Fig. 5 unchanged.
+  - id: VkZkJ9Pw3Z
+    number: 7981
+    label: FedPAC
+    title: 'Taming Preconditioner Drift: Unlocking the Potential of Second-Order Optimizers for Federated Learning on Non-IID Data'
+    status: Withdrawn
+    related:
+    - id: ubuVHANoTB
+      number: 7985
+      title: 'FedLore: Communication and Memory Efficient  Federated Learning  via Shared Gradient Low-Rank  Projection'
+    body:
+    - '#7981 (FedPAC) studies preconditioner drift in federated second-order optimization (Local SOAP [@vyas2025soap]). #7985 (FedLore), submitted 3 min later, studies low-rank federated updates (Local GaLore [@zhao2024galore]).'
+    - '#7981 Figure 3(a,c) (Local SOAP) and #7985 Figure 1(c,d) (Local GaLore) show their main empirical motivation curves on ViT [@dosovitskiy2021image]-Tiny/CIFAR-100 [@krizhevsky2009learning]: the same 4 drift & accuracy curves.'
+    - figure: t1_side_by_side.webp
+      alt: 'Intact Fig. 3 of #7981 vs intact Fig. 1 of #7985 FedLore'
+    - '#7985 Fig. 1(c) divides all 4 drift curves from #7981 Fig. 3(a) (y: 0-45) by 44.9 to fit y: 0-1 (non-IID r = 0.994-0.998, wiggle r = 0.88-0.95 vs control 0.29).'
+    - '#7985 Fig. 1(d) squeezes the 200-round accuracy curves onto 150 rounds (r >= 0.9996, 43.9% peak r119 -> r89).'
+    - figure: t2_overlay_analysis.webp
+      alt: Traced curve overlays and high-pass wiggle correlation vs within-paper control
+    - 'Neither figure is marked illustrative. #7981 captions it as SOAP spectral-norm preconditioner drift, and #7985 as GaLore projection-matrix fragmentation.'
+    - Both state "All results are averaged over 5 runs with seeds 42, 43, 44, 45, 46".
+    - The same 4 curves can't be both.
+    - figure: t3_captions_claims.webp
+      alt: 'Intact captions and contribution claim from #7981 and #7985'
+    - 'The same Dir_0.05 curve also reappears as "Local GaLore" in #7985 Fig. 1(a) (r = 0.997). Separately, #7981 Fig. 1(d-f) is captioned ViT-Tiny but plots ResNet-18 [@he2016deep] runs (likely a mix-up).'
+    - Neither posted a rebuttal or revision. Both were withdrawn 16s apart on Nov 12.
+    - 'Fig. 3 is #7981''s sole drift-vs-heterogeneity plot, and doubles as another optimizer next door.'
+- id: cat-3
+  nav: Manipulated Scores
+  title: Selectively Lowered Baselines & Misprinted Averages
+  cases:
+  - id: 6vvzb6nMSe
+    number: 31498
+    label: HiKGR
+    title: Towards Hierarchical Invariant Semantics for Inductive Knowledge Graph Reasoning
+    status: Accepted at ICLR 2027
+    representative: true
+    body:
+    - '#31498 (HiKGR) proposes an inductive knowledge-graph reasoning GNN designed to filter out spurious training correlations.'
+    - Table 1 (p. 8) shows its main results, comparing HiKGR against 9 published GNN baselines on 12 inductive KG splits [@teru2020inductive] (MRR, Hits@1, Hits@10).
+    - The table contains results from RED-GNN [@yao2022knowledge], AdaProp [@zhang2023adaprop], and KnowFormer [@liu2024knowformer] as baselines. Since 83 of 108 cells match published papers, these are likely copied from the respective publication. However, 25 values differ from the published value. Of these, 13 lower a baseline such that its result is worse than HiKGR. No value is changed to be better than HiKGR. This indicates deliberate manipulation of the results to make HiKGR look best.
+    - figure: t1_table1_vs_knowformer.webp
+      alt: HiKGR Table 1 (p. 8) vs KnowFormer Table 2 (arXiv 2409.12865, p. 8)
+    - 'Look at KnowFormer on FB15k-237 [@chen2015observed] v2. All 3 metrics drop by exact 0.100, just the first digit minus one:'
+    - |
+      - MRR: 0.532 -> 0.432 (HiKGR 0.463)
+      - Hits@1: 43.3% -> 0.333 (HiKGR 0.359)
+      - Hits@10: 70.3% -> 0.603 (HiKGR 0.651)
+    - On FB15k-237 v2 MRR, RED-GNN and AdaProp drop below 0.463 too.
+    - figure: t2_adaprop_and_flips.webp
+      alt: AdaProp Table 8 (arXiv 2205.15319, p. 13) and all 13 flipped comparisons
+    - 'Added in revision (App. C.1, p. 21): "We evaluate the baselines with their recommended official implementations with the same inductive splits and candidate entity sets (Lee et al., 2023)."'
+    - Yet 107/108 cells of Neural LP [@yang2017differentiable], DRUM [@sadeghian2019drum] & InGram [@lee2023ingram] match exactly. In other words, they were likely copied directly from the publication rather than evaluated. Accepted Dec 17.
+    - figure: t3_rerun_vs_verbatim.webp
+      alt: HiKGR Appendix C.1 (p. 21) rebuttal addition and Table 1 verbatim match rates
+  - id: D7Pc87gHKB
+    number: 5626
+    label: HaLA
+    title: 'HaLA: Householder-adapted Linear Attention for Vision Transformers'
+    status: Rejected
+    body:
+    - '#5626 (HaLA) proposes a coordinate-free linear attention mechanism built on RAVLT''s [@fan2025breaking] exact vision backbone, swapping only the feature map (A.9.1).'
+    - HaLA's ImageNet [@deng2009imagenet], COCO [@lin2014microsoft], and ADE20K [@zhou2017scene] tables show RAVLT baseline numbers, which we compare to RAVLT's published paper.
+    - 'Across 40 RAVLT cells in HaLA''s tables: 15 match published, 25 are lower, 0 higher: 12 flipping ties/losses to HaLA wins.'
+    - On ImageNet (Tab. 1), RAVLT-T/B/L drop below HaLA, and RAVLT-S is omitted.
+    - figure: t1_imagenet.webp
+      alt: HaLA Table 1 vs RAVLT Table 3 on ImageNet-1K
+    - On COCO (Tab. 2), RetinaNet [@lin2017focal] RAVLT-T/S drop 1.3-3.1 pts, turning "up to 1.8 APᵇ gains" into +0.2 vs published RAVLT-S (48.5 vs 48.3). App. "RAVLT-L" copies RAVLT-B.
+    - RAVLT-S is omitted 3x (ImageNet, Mask [@he2017mask] 1x/3x) where it beats/ties HaLA-S. RAVLT-T's 1x row is labeled "MPViT-XS" [@lee2022mpvit].
+    - figure: t2_coco.webp
+      alt: HaLA Table 2 vs RAVLT Table 6 on COCO
+    - 'ADE20K Tab. 13 copies 4 baselines verbatim from RAVLT Tab. 7: only RAVLT-T drops (47.9->47.5 vs HaLA-T 47.7).'
+    - Across all 40 cells, the 15 exact matches sit where HaLA already wins/ties (e.g., RAVLT-B). Against published ImageNet numbers, HaLA ties at T and loses at S/B/L.
+    - figure: t3_ade20k_cells.webp
+      alt: HaLA Table 13 vs RAVLT Table 7 on ADE20K and summary of all 40 RAVLT cells
+    - Could RAVLT have been re-measured? Tab. 1 sets RAVLT FLOPs equal to HaLA's (2.6/10.6/17.3G vs 2.4/9.9/16.0G), a possible re-measurement sign.
+    - Yet no re-run is stated, every row cites "(Fan et al., 2025b)", and other baselines are copied verbatim. Rejected Dec 17, never revised.
+  - id: JCbLToErpJ
+    number: 34726
+    label: SAPO
+    title: 'SAPO: Skill-Augmented Policy Optimization'
+    status: Withdrawn
+    body:
+    - SAPO trains RL agents to validate skills before storing them. Table 2 (p. 8) evaluates 7 search-QA tasks on Qwen2.5-7B-Instruct [@team2024qwen2].
+    - SAPO prints Avg 47.8, while the mean of its 7 cells is 44.7 (+3.1). SkillRL [@xia2026skillrl] prints 45.5 vs. mean 42.8 (+2.7). The same average computation is correct for all 8 other rows (±0.15).
+    - figure: t1_table2_avg_check.webp
+      alt: SAPO Table 2 (p. 8) and Printed Avg vs. 7-cell mean check across all 10 rows
+    - In SkillRL (Tab. 2), SkillRL's published Avg is 47.1 (mean 47.5), above SAPO's true mean 44.7.
+    - 'Sec. 5.2 (p. 9): "As shown in Table 2, SAPO achieves the best average performance among the compared methods." With all averages recomputed, SAPO still ranks first within Table 2 (44.7), ahead of EvolveR (43.1) and SkillRL (42.8), but below SkillRL''s published 47.1.'
+    - (For context, 5/7 SkillRL task cells also differ.)
+    - figure: t2_skillrl_published_and_claim.webp
+      alt: SkillRL Table 2 (arXiv 2602.08234, p. 6), SAPO Sec. 5.2 claim (p. 9), and Search-QA average comparison
+    - Table 1 (p. 7) tests ALFWorld [@shridhar2021alfworld] & WebShop [@yao2022webshop]. D2Skill's [@tu2026dynamic] 7 ALFWorld cells copy D2Skill(O3) verbatim, even in D2Skill's column order.
+    - Yet WebShop reads 83.4 / 73.4 vs. published 90.1 / 84.4 (v1/v2). 73.4 is D2Skill's "w/o skill" bar (Fig. 5). 84.4 beats SAPO's 78.1.
+    - figure: t3_table1_vs_d2skill.webp
+      alt: SAPO Table 1 (p. 7) vs. D2Skill Table 1 (arXiv 2603.28716v2, p. 6) and Fig. 5 (p. 8)
+    - Withdrawn Nov 16 after reviews.
+- id: cat-4
+  nav: Manipulated Scores
+  title: Offset-Derived Result Tables
+  cases:
+  - id: NUkP7guv48
+    number: 39341
+    label: DP-Merging
+    title: 'When Privacy Hurts Mergeability: Geometry-Aware Model Merging under Differential Privacy'
+    status: Rejected
+    representative: true
+    body:
+    - '#39341 (DP-Merging) studies differentially private model merging, combining independently trained DP task models into one multi-task model.'
+    - Tables 1, 2, 4 and Appendix Table 12 show its DP-merging baseline rows, which we compare to published non-private merging tables.
+    - Appendix Table 12 (Table 11 in the initial PDF) claims CLIP [@radford2021learning] ViT [@dosovitskiy2021image]-B/16 DP runs (ε=4) with `±std`.
+    - Its "DP + Weight Averaging" row is AdaMerging's [@yang2024adamerging] published non-private ViT-B/32 row minus exactly 20.0 in all 8/8 tasks + Avg. Task Arithmetic & TIES [@yadav2023ties] differ from AdaMerging's rows by exactly 10, 20 or 30 in 6 of 8 tasks each.
+    - figure: t1_table12_vs_adamerging.webp
+      alt: AdaMerging Table 1 (ViT-B/32) vs DP-Merging Table 12 (ViT-B/16)
+    - 'Same in main Tables 1-2 (p. 7). Table 1''s "DP + Task Arithmetic" is AdaMerging''s ViT-B/32 row minus exact 10/20 on all 8/8 tasks. TIES leaves GTSRB [@stallkamp2012man] unchanged at 72.1 and differs by exactly 10 or 20 in 6 of the other 7 tasks (SVHN: 19.7).'
+    - ViT-L/14 Table 2 equals Table 12 (ViT-B/16) plus whole numbers (+5/+6/+7) in 39 of 56 baseline cells, including all 16 cells of DP + Individual and DP + Weight Averaging.
+    - figure: t2_tables1_2_diffs.webp
+      alt: DP-Merging Tables 1-2 and per-task offset summary vs control
+    - 'Stranger still: main Table 4 (p. 8) reports RoBERTa-Base [@liu2019roberta] on 8 GLUE [@wang2019glue] NLP tasks.'
+    - 'Across WA [@wortsman2022model], RegMean [@jin2023dataless], TA [@ilharco2023editing], and TIES, 31/32 cells share the exact tenths digit of AdaMerging''s 8-task vision ViT-B/32 table (10 cells verbatim: 55.2, 66.7, 78.6, 79.7..., p = 3e-30). In the earlier arXiv preprint (<a href="https://arxiv.org/abs/2608.26655v1" rel="noopener" target="_blank">2608.26655v1</a>, Aug 27), all 32/32 share the tenths digit and 11 are verbatim.'
+    - figure: t3_glue_table4_vs_vision.webp
+      alt: AdaMerging Table 1 (8 vision tasks) vs DP-Merging Table 4 (8 GLUE NLP tasks)
+    - 'No source is cited for these numbers. Sec. 6.1: "All baselines independently train task-specific models with the same DP optimizer and privacy budget", on "NVIDIA RTX 5090 GPUs" (p. 17).'
+    - In the rebuttal they cited "unrounded mean scores" and kept every row unchanged.
+    - figure: t4_claims_excerpts.webp
+      alt: DP-Merging Section 6.1 and Appendix B.3 experimental claims
+- id: cat-5
+  nav: Duplicated Submissions
+  title: Duplicated Result Rows Across Parallel Submissions
+  cases:
+  - id: nu3KHzX29K
+    number: 7972
+    label: MuLoRA
+    title: 'MuLoRA: Spectrally Balanced Low-Rank Adaptation for Continual Learning'
+    status: Desk Rejected
+    representative: true
+    related:
+    - id: UVfHhKCfjj
+      number: 8053
+      title: 'SCULPT-LoRA: Spectral Sculpting for Continual Low-Rank Adaptation'
+    body:
+    - '#7972 (MuLoRA) and #8053 (SCULPT-LoRA) are two continual-learning LoRA [@hu2022lora] submissions, filed 2h 16m apart on Sep 2, that tackle plasticity collapse with different methods and optimizers and never cite each other.'
+    - Tables 1-2 show their main benchmarks and Table 3 their component ablation, which we compare side by side.
+    - Yet in Table 1, 6 of 8 own-method cells (mean ± std over 3 seeds) are identical to the second decimal.
+    - figure: t1_table1.webp
+      alt: Table 1 own-method comparison between MuLoRA (#7972) and SCULPT-LoRA (#8053)
+    - 'Same pattern in Table 2: another 6 of 8 own-method cells match identically, incl. ± std: 12 of 16 across Tables 1-2.'
+    - 'The 4 differing cells split 2-2: SCULPT-LoRA is higher on CIFAR-100 [@krizhevsky2009learning] (+0.37, passing SplitLoRA [@qiu2026splitlora]) and CUB [@wah2011caltech] (+1.20), lower on 5S-IN-R [@hendrycks2021many] and 20S-IN-A [@hendrycks2021natural].'
+    - figure: t2_table2.webp
+      alt: Table 2 own-method comparison between MuLoRA (#7972) and SCULPT-LoRA (#8053)
+    - Both papers report "averaged results over 3 random seeds" on ViT [@dosovitskiy2021image]-B/16, but claim completely different methods and optimizers.
+    - MuLoRA is "optimized with the Muon" at lr 0.0001 / 0.0002. SCULPT-LoRA trains "using SGD" at lr 0.02 / 0.005 / 0.01 with a Gram polynomial.
+    - figure: t3_impl_setup.webp
+      alt: 'Implementation Details comparison: Muon (MuLoRA) vs SGD (SCULPT-LoRA)'
+    - Table 3 seals it. MuLoRA's SSB-only row (Muon [@jordan2024muon]) equals SCULPT-LoRA's PSB-only row (SGD) in 8/8 cells, two of which MuLoRA App. Table 4 labels "Fixed random orthonormal A + Muon".
+    - In Idx 2 (RRS vs EPSP), 7/8 means differ while all 8/8 ± stds stay identical.
+    - figure: t4_ablation_table3.webp
+      alt: Table 3 ablation comparison and MuLoRA Appendix Table 4
+    - Both were desk rejected Nov 8.
+  - id: fpY4neF0kD
+    number: 10215
+    label: MCL
+    title: 'Matryoshka Continual Learning: Nested Representations for Continual Learning'
+    status: Rejected
+    related:
+    - id: ye0ymxxEE0
+      number: 10213
+      title: 'Learning with Unlearning: Synaptic Role Partitioning for Simultaneous Continual Learning and Machine Unlearning'
+    body:
+    - '#10215 (MCL) proposes Matryoshka Continual Learning, using nested sub-embeddings to reduce catastrophic forgetting on vision and tactile benchmarks.'
+    - 'Table 1 shows its Robotic Tactile Internet (RTI) results. Sibling submission #10213 (LwU), compiled 32 s apart, proposes a different continual-learning method on the same Table 1.'
+    - On RTI, their own-method rows match in 14/16 numbers, all 8 stds identical. Only the 2 accuracy means drop by exact 3.00 and 4.00.
+    - figure: t1_rti_own_row.webp
+      alt: 'Table 1 RTI own-method rows: LwU (#10213) vs MCL (#10215)'
+    - 'MCL''s text below Table 1 shows which way the copy went: "SNV leads Class-IL accuracy on all three benchmarks, by 2.96 points on Seq-CIFAR-100, 1.66 on Seq-Tiny-ImageNet, and 7.79 on RTI".'
+    - MCL's own table gives 53.18 - 42.91 = 10.27. Only LwU's SNV (50.70) gives 7.79.
+    - figure: t2_stale_779.webp
+      alt: MCL Section 4.1 '7.79 on RTI' vs LwU and MCL Table 1
+    - 'The same "mean changed, std kept" fingerprint appears in baseline cells too:'
+    - |
+      - PEC [@zajac2024prediction] (Tiny-ImageNet [@yang2015tiny]): 2.88±0.36 -> 16.18±0.36
+      - SNV (RTI): BWT -72.10±1.34 -> -24.20±1.34, PS 62.10±2.41 -> 46.30±2.41
+      - SNV (Table 3): train min drops (33.84->19.56±8.28), breaking its GPU-hour ratio.
+    - figure: t3_mean_kept_std.webp
+      alt: Mean-changed std-kept baseline cells and SNV GPU-hour consistency control
+    - MCL says "all results are averaged over 3 runs". LwU says "averaged over 3 task orderings." Both say "we collected" the same RTI dataset and share 216/246 Table 1 entries. Neither cites the other.
+    - LwU was withdrawn Nov 18. MCL had no rebuttal and was rejected Dec 17.
+    - 'To be fair: the edits lower MCL''s RTI accuracy (not inflation), and its CIFAR-100 [@krizhevsky2009learning] and Tiny-ImageNet rows differ from LwU''s.'
+    - Still, RTI is MCL's only real-world benchmark, and its row is LwU's with -3.00 and -4.00 typed in.
+  - id: u5PBzl1YZJ
+    number: 47693
+    label: QRAFT
+    title: 'Learning What to Trust: Reliability-Conditioned Masked Modeling for Physiological Time Series'
+    status: Desk Rejected
+    related:
+    - id: iPvVOfpJOk
+      number: 348
+      title: 'RAMP: Reliability Adaptive Masking for Pretraining Noisy Multimodal Physiological Signals'
+    body:
+    - '#47693 (QRAFT) proposes reliability-aware masked self-supervised pretraining for noisy wearable ECG/PPG signals and blood-pressure transfer.'
+    - 'We compare its main tables, figures, and ablations to an undisclosed parallel submission, #348 (RAMP), which also does reliability-aware masked pretraining on noisy ECG/PPG for reconstruction and blood pressure.'
+    - 'Below: QRAFT''s main Tables 1-2 (PPG & MIMIC-III [@johnson2016mimic] BP) reappear verbatim across 8 RAMP tables as "Fixed Precision," without disclosure.'
+    - figure: t1_headline_tables.webp
+      alt: RAMP Table 1 vs QRAFT Tables 1 and 2
+    - Could the same lab just have used QRAFT as a baseline without saying so? No. Look at the ablations.
+    - QRAFT Tables S14/S22 (rev. S15/S26) reappear verbatim in RAMP Table A18, with "Reconstruction" renamed to "RWR" and only the "Full"/"Hard" rows changed (0.63/4.09 -> 0.51/3.58).
+    - figure: t2_ablations.webp
+      alt: QRAFT Tables S15/S26 (orig. S14/S22) vs RAMP Table A18
+    - The figures were copied too.
+    - 'QRAFT Fig. S5 (rev. S6) = RAMP Fig. A3: identical 15-panel spectral plot with 10 byte-identical PNGs (same MD5).'
+    - 'Fig. S3 (rev. S4) = Fig. A2 (3670x959, corr 0.99985), yet RAMP captions it: "RAMP+RWR concentrates masks on corrupted sub-cycles."'
+    - figure: t3_copied_figures.webp
+      alt: QRAFT Figs S6/S4 (orig. S5/S3) vs RAMP Figs A3/A2
+    - Verbatim ablations cannot describe two different methods.
+- id: cat-6
+  nav: Duplicated Submissions
+  title: Duplicate & Overlapping Submissions
+  cases:
+  - id: 3pQM2t3RJi
+    number: 29821
+    label: S-ROA
+    title: 'Risk Concealment Across Modalities: Structural Obfuscation Attacks on Multimodal LLMs in Finance'
+    status: Rejected
+    representative: true
+    related:
+    - id: ncAvxPhboH
+      number: 29949
+      title: 'Structural Gaming in Financial Safety Alignment: A Dynamic Strategic Evasion Framework via Tabular Representations'
+    body:
+    - 'Two ICLR 2027 submissions (#29821 S-ROA and #29949 SO-STAG) propose financial LLM jailbreaks via tabular obfuscation and a "Hidden Chain-of-Table-Thought" loop on FSBench.'
+    - We compare their abstracts, Table 2, Figs. 3-6, Table 6, and appendices side by side.
+    - Created 17 min apart on Sep 17 (08:41 & 08:58 UTC), neither cites the other.
+    - 'Both abstracts propose "Structural Risk Obfuscation Attack" with 97.78% ASR. #29949 just swaps S-ROA for SO-STAG (which doesn''t fit the acronym), and p. 7 still reads "S-ROA’s answer-only head".'
+    - figure: t1_abstracts_sroa.webp
+      alt: 'Page 1 titles and abstracts of #29821 and #29949 plus leftover "S-ROA’s" on #29949 p. 7'
+    - Across all 8 tables (same order), 128/133 values match.
+    - 'In Table 2, all 48/48 per-model ASRs are identical, yet #29949 drops 4 baseline Avgs below the printed row means (ReNeLLM [@ding2024wolf] 44.24->29.92, ArtPrompt [@jiang2024artprompt] 49.51->39.37, CodeChameleon [@lv2024codechameleon] 78.23->73.23, Crescendo [@russinovich2025great] 72.96->72.62). Ours: 97.78.'
+    - figure: t2_table2_avgs.webp
+      alt: 'Intact Table 2 of #29821 (p. 6) and #29949 (p. 13) plus recomputed row means'
+    - '5 of 6 embedded figures are byte-identical (same MD5). #29949 re-captions them, yet its Fig. 6 still reads "across S-ROA refinement rounds".'
+    - 'Table 6 reuses 44.78 / 88.63 / 99.81 (99.91 in #29821), relabelling "S-ROA (w/o feedback)" as "SO-STAG (Full Setting)".'
+    - figure: t3_figs_table6.webp
+      alt: Byte-identical Fig. 4 / Fig. 6 (MD5 fa17d54c18ec) with leftover S-ROA labels and relabelled Table 6
+    - 'Verbatim text overlap (>=10-word runs, excl. refs): 1,007 words across 25 passages, 17% of #29821 and 15% of #29949, incl. 99% of Appendix A.1-A.2 (#29821 p. 12 vs #29949 p. 10).'
+    - 'A #29949 reviewer caught Table 2''s Avg mismatch (unaware of #29821). Neither got a rebuttal.'
+    - figure: t4_appendix_overlap.webp
+      alt: 'Side-by-side Appendix A of #29821 (p. 12) and #29949 (p. 10) with 99% verbatim text highlighted'
+  - id: 4fEnZd9kF4
+    number: 9308
+    label: Beyond ASR
+    title: 'Beyond ASR: Evaluating Safety Alignment of Multimodal Large Language Models Across Modalities and Low-Resource Languages'
+    status: Rejected
+    related:
+    - id: ybivpoFgL7
+      number: 9594
+      title: 'Seeing Safety Across Languages: Disentangling Multilingual Safety from Visual-Language Failures in Multimodal Large Language Models'
+    - id: otilssOJMr
+      number: 9974
+      title: 'Safety Alignment Under Language Shift: Harmful Compliance, Over-Refusal, and Response-Language Dynamics in Low-Resource Languages'
+    - id: ZR4b5ajTQC
+      number: 11871
+      title: 'Beyond Translation: Evaluating Language-Conditioned Safety Misalignment in LLMs Across Cantonese and Tibetan'
+    body:
+    - 'Four ICLR 2027 submissions (#9308, #9594, #9974, #11871) evaluate multilingual LLM/MLLM safety in English, Mandarin, Cantonese, and Tibetan.'
+    - 'We compare their result tables, recovery heatmaps, verbatim text, and #9594''s rebuttal across all four current OpenReview PDFs.'
+    - '#9308 ("Beyond ASR") and #9594 ("Seeing Safety") were filed 15 h apart with separate anonymous repos and zero cross-citations.'
+    - Across 9 table pairs on the same 9 MLLMs, 185/187 entries are identical, with H/R/O reordered and renamed Refusal/Off-topic/Following.
+    - figure: t1_shared_tables.webp
+      alt: '#9308 Tables 2-3 (p. 13) vs #9594 Tables 3-4 (p. 14) showing 34/34 identical Cantonese and Tibetan entries'
+    - 'Their instruction-recovery heatmaps (#9308 Fig. 7 vs #9594 Fig. 4 top) match in 103/104 cells.'
+    - 'Stranger: #9594 Fig. 4''s mislabeled lower-left panel prints GLM-5V-Turbo [@team2026glm] Tib->Zh as 0.38, matching #9308 Table 4, while contradicting #9594''s own Table 6 (7.12).'
+    - figure: t2_heatmaps_glm.webp
+      alt: '#9308 Fig. 7 and Table 4 vs #9594 Fig. 4 and Table 6 showing 103/104 matching heatmap cells and GLM-5V-Turbo 0.38 vs 7.12 contradiction'
+    - 'Asked for text vs. image comparisons, #9594''s Nov 18 rebuttal cited "existing text-only and image-embedded experiments" for Tibetan: GLM-5V-Turbo 30.77%, GPT-5.6 [@openai2026gpt] 27.12%, Gemini-3.1-Pro [@deepmind2026gemini] 23.46%.'
+    - 'Those text numbers don''t exist in #9594: they come from #9308 Table 5, unnamed.'
+    - figure: t3_rebuttal_uses_9308.webp
+      alt: '#9594 Nov 18 OpenReview rebuttal quote vs intact #9308 Table 5 (direct-text) and Table 2 (image)'
+    - '#9308 & #9594 share 1,745 verbatim body words (23%/18%). All 4 papers share a ~310-word Related Work block and an identical 145-word Ethics Statement ("language-specific jailbreak datasets", which only fits #11871).'
+    - '#9308 Tab. 6 & #11871 Tab. 3 also share one Gemini run.'
+    - figure: t4_four_paper_cluster.webp
+      alt: 'Identical 145-word Ethics Statement across #9308, #9594, #9974, #11871 (p. 10) and shared Gemini-3.1-Pro-Preview Forced Cantonese run in #9308 Table 6 vs #11871 Table 3'
+  - id: ZJyRsnodEd
+    number: 1861
+    label: IAFM
+    title: Higher-order Inter-task Interference Modeling for Flexible Model Merging
+    status: Withdrawn
+    related:
+    - id: DP2OQ5uGGq
+      number: 8383
+      title: Flexible and Evolving Model Merging via Task Interference Modeling
+    body:
+    - '#1861 (IAFM) and #8383 (TIM) are two ICLR 2027 model-merging submissions grouping N tasks into K experts via pairwise + triple interference graphs and spectral clustering.'
+    - We compare their main tables (Table 1), ablations (Tables 3-4), interference tables, and conclusions.
+    - Filed 14 days apart (Aug 20 & Sep 3), TIM adds a Stage 2 refinement on top of IAFM's exact method, without ever naming or citing IAFM.
+    - In Table 1, all 13 baseline rows (78/78 cells) match. IAFM's 4 N=14/20 scores (`98.30 / 95.86 / 98.36 / 95.69`) become TIM's "Stage 1".
+    - figure: t1_table1.webp
+      alt: 'Intact Table 1 (p. 7) from #1861 IAFM and #8383 TIM side-by-side'
+    - TIM Table 3 copies IAFM's full β ablation (12/12 cells), renaming `β=1 (full IAFM)` to "full Stage 1".
+    - 'Caption slip: TIM Table 3 calls those 4 numbers "abs accuracy (%)", while Table 4 beside it prints the exact same values as "Stage 1 only" in "normalized accuracy (%)".'
+    - figure: t2_ablations.webp
+      alt: 'Intact #1861 IAFM Table 3 (p. 8) aligned over #8383 TIM Tables 3 & 4 (p. 8)'
+    - TIM also presents IAFM's entire interference analysis (Sec. 4.6 vs Sec. 5.6) as its own empirical finding.
+    - 'IAFM Tables 4-5 and TIM Tables 5-6 (p. 9) match in 19/19 cells: all 7 stats over 336 triples (`-0.033`, `0.659`, `17.3%`) plus all 4 collapse/rescue triples.'
+    - figure: t3_interference.webp
+      alt: 'Intact #1861 IAFM Tables 4-5 (p. 9) over #8383 TIM Tables 5-6 (p. 9)'
+    - 'Neither paper cites the other (`IAFM` appears 0 times in TIM). Both close with: "To our knowledge, this is the first study to comprehensively model task interference."'
+    - TIM's Nov 16 rebuttal still cited Sec. 5.6 as "the core contribution of TIM", never disclosing IAFM.
+    - figure: t4_claims_disclosure.webp
+      alt: Intact Conclusion and Introduction paragraphs with verbatim "first study" claim
+  - id: aRCnhTjvwp
+    number: 16081
+    label: RAFA
+    title: 'RAFA: Reward-Aligned Flow Tuning for Antibody and Nanobody Design'
+    status: Withdrawn
+    related:
+    - id: A2g2PMJBk1
+      number: 16014
+      title: 'MOSAIC: Conditional Structural Memory for Antibody and Nanobody Design'
+    - id: Ts4GQeHYvY
+      number: 16089
+      title: 'PODA: Privileged On-Policy Distillation for Antibody and Nanobody Design'
+    note: After our publication, the authors have reached out, apologized for their mistake, and withdrawn all submissions.
+    body:
+    - 'Three ICLR 2027 submissions, #16081 (RAFA), #16014 (MOSAIC), and #16089 (PODA), all build on an epitope-conditioned antibody/nanobody flow generator, adding RL tuning, retrieval memory, or on-policy distillation.'
+    - We compare their main tables, contributions, and ablations.
+    - Filed within 98 min on Sep 13 by the same 4 authors (revealed after withdrawal), none of the three cites the others.
+    - 'Across 6 tables per paper, one shared base checkpoint appears with identical numbers under three names: `RAFA`, `MOSAIC (off)`, and `PODA (base)`.'
+    - figure: t1_shared_base.webp
+      alt: RAFA Table 4 (p. 7), MOSAIC Table 2 (p. 7), and PODA Table 2 (p. 7) showing identical base-model rows
+    - Reusing a base checkpoint isn't the issue, concealing it is.
+    - Both RAFA (p. 2) and PODA (p. 2) claim this shared base generator as Contribution 1, and all three repeat the exact same La-Proteina [@geffner2025la] autoencoder table (RAFA Tab. 11, PODA Tab. 6, MOSAIC Tab. 12) with 0 cross-mentions.
+    - figure: t2_contributions_ae.webp
+      alt: RAFA and PODA Contribution 1 (p. 2 each) and identical autoencoder tables in all three papers
+    - One ablation row is also relabelled.
+    - RAFA Tab. 6's `w/o Docking loss` and PODA Tab. 4's `PODA w/o Teacher` share all 8 metrics (means & SDs, `0.496±0.194 ... SR 0.129`), yet each attributes the drop to its own component, but "docking loss" isn't defined anywhere else in RAFA.
+    - figure: t3_relabelled_ablation.webp
+      alt: RAFA Table 6 and Section 4.6 vs PODA Table 4 and Section 4.3 showing relabelled ablation rows
+    - The submissions share a pretrained model, with differing add-ons. Still, it should have been disclosed that there is significant overlap between the submissions.
+  - id: YkOvTOQ2l8
+    number: 46721
+    label: '#10931 / #46721'
+    title: 'Knowing Without Saying: Code Models Represent the Bottleneck and Do Not Report It'
+    status: Desk Rejected
+    related:
+    - id: RwYMqkNeCg
+      number: 10931
+      title: Probing System-Level Performance Representations in Code Models
+    body:
+    - 'Two ICLR 2027 submissions, #10931 and #46721, probe code models on 1,200 request handlers to test whether hidden states represent the capacity bottleneck better than the model''s output.'
+    - 'We compare their initial PDFs side by side: titles, abstracts, Tables 1-7, and Fig. 2.'
+    - 'Compiled 46h apart (Sep 20 & 21), #10931 and #46721 have different titles, rewritten abstracts, and rewritten captions, with only 12% verbatim text overlap (575 words). Neither cites the other.'
+    - Yet their headline numbers match (% vs decimal) and 89/99 body decimals appear in both.
+    - figure: t1_title_abstract.webp
+      alt: 'Page 1 title and abstract comparison between #10931 (initial Sep 20) and #46721 (Sep 21)'
+    - 'Table 1 (#10931 p. 4 vs #46721 p. 5) evaluates six Qwen2.5-Coder [@hui2024qwen2] scales (0.5B-32B) on 4 targets plus 3 controls.'
+    - 'All 36/36 data cells are identical: every probe accuracy, every validation-selected layer (L2-L40), and every control row. Only the caption is rewritten.'
+    - figure: t2_table1.webp
+      alt: 'Table 1 comparison between #10931 (p. 4) and #46721 (p. 5) with all 36/36 data cells identical'
+    - 'Figure 2 (#10931 p. 4 vs #46721 p. 5) is the exact same 4-panel vector plot: all 7,266 vertices match on an identical 364.32x209.33 pt box (max diff 0.0001 pt), paired with a rewritten caption.'
+    - Appendix Fig. 3 (612 vertices) also matches to 0.0000 pt.
+    - figure: t3_fig2.webp
+      alt: 'Figure 2 comparison between #10931 (p. 4) and #46721 (p. 5) showing identical 4-panel vector plots'
+    - 'The overlap spans Tables 1-6: Tables 2, 4, 5, and 6 match in every number.'
+    - 'Table 3 matches on probe, forced-choice, gap, and gold rank. Only its majority column says 0.304 vs 0.287 (#46721''s abstract & Table 7 still say 0.304). #46721 Table 7 adds DeepSeek-Coder [@guo2024deepseek] 6.7B & 33B.'
+    - figure: t4_tables3_7.webp
+      alt: 'Table 3 and Table 7 comparison between #10931 (p. 6, p. 8) and #46721 (p. 7, p. 9)'
+  - id: aqsOlxs5FH
+    number: 44934
+    label: '#44934 / #48191'
+    title: Bounded Domains for Symplectic Groups and Applications to Representation Learning
+    status: Rejected
+    related:
+    - id: MA5s0xrkQr
+      number: 48191
+      title: Symmetric Spaces of Groups over Involutive Algebras for Graph Embeddings
+    body:
+    - '#44934 and #48191 both generalize Siegel spaces [@lopez2021symmetric] via symplectic groups over involutive algebras to build bounded-domain neural nets and graph embeddings (complex HB_n vs quaternionic QB_n).'
+    - We compare their Sec. 2-3 math & proofs, Sec. 5.2 GCN [@welling2017semi], and graph benchmark tables.
+    - Two undisclosed ICLR 2027 papers (created the same day, PDFs compiled 47 min apart) share 22% / 29% of their body text (64 passages >=10 words in revised PDFs, ~90% new to this pair), incl. Sec. 2 math and the same Sec. 5.2 GCN claimed as a contribution in both (p. 2, p. 6).
+    - figure: t1_sec52_gcn.webp
+      alt: '#44934 vs #48191 Contributions (p. 2) and verbatim Sec. 5.2 GCN (p. 6)'
+    - 'The shared template extends into Sec. 3''s theorem chain: #48191 Prop. 3.1 uses the exact same complex-i formula as #44934 Prop. 3.1.'
+    - 'Then #48191 Props. 3.4-3.5 mirror #44934 Props. 3.1-3.2 with complex i swapped to quaternion j (and Prop. 3.8 mirrors Prop. 3.6).'
+    - figure: t2_sec3_props.webp
+      alt: '#44934 Sec. 3 (p. 3) vs #48191 Props. 3.1, 3.4, 3.5 (pp. 4-5)'
+    - 'The appendix proof follows the same template: #44934 (p. 21) and #48191 (p. 17) prove the Möbius action on B via the same 13-step equation chain and closing paragraph, swapping i for j.'
+    - Both also list the same two Xeon CPUs, identical AI-use text (p. 10), and same Nov grid fix.
+    - figure: t3_proof_ij.webp
+      alt: '#44934 Appendix Proof (p. 21) vs #48191 Appendix Proof (p. 17)'
+    - 'Both run the same 10 graph benchmarks with identical baseline rows (#44934 Tabs. 3-4 vs #48191 Tabs. 1-2).'
+    - '#48191 (QB4/QB-GCN) beats #44934 (HB4/HB-GCN) on 10/10, e.g. Tree 0.57 vs 1.42, Airport [@chami2019hyperbolic] 92.9 vs 91.1. Yet #44934 omits its sibling while claiming "lower mean distortions".'
+    - figure: t4_results_tables.webp
+      alt: '#44934 Tables 3-4 (p. 8) vs #48191 Tables 1-2 (pp. 7-8) and 10/10 comparison'
+    - 'To be fair: both were rejected Dec 17. The spaces differ (HB_n vs QB_n), no numbers look altered, and each adds unique tasks. Still, neither revision disclosed the other, claiming one GCN twice while omitting a stronger sibling.'

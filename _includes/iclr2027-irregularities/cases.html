@@ -1,0 +1,39 @@
+{%- comment -%}
+  Renders the cases of the ICLR 2027 irregularities post from _data/iclr2027_irregularities.yml.
+  Citations [@key] refer to _data/references.yml and are numbered per case
+  in order of first citation.
+{%- endcomment -%}
+<div id="cases">
+<div class="case-nav" id="case-nav"></div>
+{% for cat in site.data.iclr2027_irregularities %}
+<section class="case-group" data-nav="{{ cat.nav | escape }}">
+<h2 class="category-heading" id="{{ cat.id }}">{{ cat.title | escape }}</h2>
+{% for c in cat.cases %}
+{%- assign accepted = false -%}
+{%- if c.status contains 'Accepted' %}{% assign accepted = true %}{% endif -%}
+{%- if c.representative %}{% assign h = 'h3' %}{% else %}{% assign h = 'h4' %}{% endif %}
+<div class="case-block" id="case-{{ c.id }}"{% if c.representative %} data-representative="1"{% endif %} data-label="{{ c.label | escape }}"{% if accepted %} data-accepted="1"{% endif %}>
+{% for r in c.related %}<span class="case-alias" id="case-{{ r.id }}"></span>{% endfor %}<{{ h }}>{{ c.title | escape }}<a class="case-anchor" href="#case-{{ c.id }}" aria-label="Link to this case">#</a></{{ h }}>
+<div class="case-meta"><span class="status-badge {% if accepted %}status-accept{% else %}status-other{% endif %}">{{ c.status | escape }}</span> <a href="https://openreview.net/forum?id={{ c.id }}" target="_blank" rel="noopener">OpenReview #{{ c.number }}</a>
+{%- for r in c.related %} <a href="https://openreview.net/forum?id={{ r.id }}" target="_blank" rel="noopener">OpenReview #{{ r.number }}</a>{% endfor %}
+{%- if c.related %}<div class="case-siblings">Related submission(s): {% for r in c.related %}#{{ r.number }} {{ r.title | escape }}{% unless forloop.last %} | {% endunless %}{% endfor %}</div>{% endif %}</div>
+{% if c.note %}<div class="colleague-note">{{ c.note | escape }}</div>
+{% endif -%}
+{%- assign cite_keys = '' | split: '' -%}
+{%- for b in c.body -%}{%- unless b.figure %}{% include cite/collect.html text=b %}{% endunless -%}{%- endfor -%}
+{% for b in c.body -%}
+{%- if b.figure -%}
+{%- if b.figure contains '/' %}{% assign src = b.figure %}{% else %}{% assign src = '/assets/blog/iclr2027-irregularities/' | append: c.id | append: '/' | append: b.figure %}{% endif -%}
+<figure class="case-figure"><a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ src }}" alt="{{ b.alt | escape }}" loading="lazy" decoding="async" class="blogpost-img80"></a></figure>
+{% else -%}
+{% include cite/replace.html text=b scope=c.id %}
+{{ cite_text | markdownify }}
+{%- endif %}
+{% endfor -%}
+{% if cite_keys.size > 0 %}<div class="case-refs"><div class="case-refs-title">References</div>
+{% include cite/list.html scope=c.id %}</div>
+{% endif %}</div>
+{% endfor %}
+</section>
+{% endfor %}
+</div>

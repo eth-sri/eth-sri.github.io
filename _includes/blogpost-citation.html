@@ -1,0 +1,30 @@
+{% comment %}
+  Citation block for blog posts, built from the front matter
+  (blogpost-authors, title, date, url; original_url/original_name if set).
+  Precedence: `citation:` front matter (BibTeX string) > BibTeX of the publication
+  `citation-ref` (cite a paper without linking it as the post's paper) > BibTeX of the
+  publication `pub-ref` > generated entry.
+  `citation: false` hides the section.
+{% endcomment %}
+{%- assign cite_authors = page.blogpost-authors | remove: '*' | remove: '<sup>†</sup>' | split: ',' -%}
+{%- assign cite_bib_authors = '' | split: '' -%}
+{%- for a in cite_authors -%}
+  {%- assign cite_author = a | strip -%}
+  {%- assign cite_bib_authors = cite_bib_authors | push: cite_author -%}
+{%- endfor -%}
+{%- assign cite_first_last = cite_bib_authors | first | split: ' ' | last | slugify: 'latin' | remove: '-' -%}
+{%- assign cite_first_word = page.title | split: ' ' | first | slugify: 'latin' | remove: '-' -%}
+{%- assign cite_year = page.date | date: '%Y' -%}
+{%- assign cite_key = cite_first_last | append: cite_year | append: cite_first_word -%}
+{%- assign cite_title = page.title | replace: '&', '\&' | replace: '%', '\%' -%}
+{%- assign cite_url = page.original_url | default: page.url | absolute_url -%}
+{%- assign cite_venue = page.original_name | default: 'SRI Lab Blog' -%}
+{%- assign lb = '{' -%}
+{%- assign rb = '}' -%}
+{%- capture cite_bibtex -%}
+@misc{{ lb }}{{ cite_key }}, title={{ lb }}{{ cite_title }}{{ rb }}, author={{ lb }}{{ cite_bib_authors | join: ' and ' }}{{ rb }}, year={{ lb }}{{ cite_year }}{{ rb }}, howpublished={{ lb }}{{ cite_venue }}{{ rb }}, url={{ lb }}{{ cite_url }}{{ rb }}}
+{%- endcapture -%}
+{%- assign cite_pub = site.publications | where: "ref", page.pub-ref | first -%}
+{%- assign cite_ref_pub = site.publications | where: "ref", page.citation-ref | first -%}
+{%- if page.citation %}{% assign cite_bibtex = page.citation | strip %}{% elsif page.citation-ref %}{% assign cite_bibtex = cite_ref_pub.bibtex | strip %}{% elsif page.pub-ref and cite_pub.bibtex %}{% assign cite_bibtex = cite_pub.bibtex | strip %}{% endif -%}
+{% include bibtex.html bibtex=cite_bibtex %}

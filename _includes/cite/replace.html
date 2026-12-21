@@ -1,0 +1,15 @@
+{%- comment -%}
+  Sets cite_text to include.text with every [@key] replaced by a numbered link [n], n = position in cite_keys.
+  The first citation of a key gets the anchor the reference list links back to.
+  include.scope prefixes the anchors (several lists on one page).
+{%- endcomment -%}
+{%- if include.scope %}{% assign cite_prefix = include.scope | append: '-' %}{% else %}{% assign cite_prefix = '' %}{% endif -%}
+{%- assign cite_text = include.text -%}
+{%- for cite_key in cite_keys -%}
+{%- capture cite_mark %}[@{{ cite_key }}]{% endcapture -%}
+{%- if cite_text contains cite_mark -%}
+{%- capture cite_first %}<a id="refsrc-{{ cite_prefix }}{{ forloop.index }}" href="#ref-{{ cite_prefix }}{{ forloop.index }}">[{{ forloop.index }}]</a>{% endcapture -%}
+{%- capture cite_again %}<a href="#ref-{{ cite_prefix }}{{ forloop.index }}">[{{ forloop.index }}]</a>{% endcapture -%}
+{%- assign cite_text = cite_text | replace_first: cite_mark, cite_first | replace: cite_mark, cite_again -%}
+{%- endif -%}
+{%- endfor -%}

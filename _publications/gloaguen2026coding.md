@@ -16,6 +16,7 @@ bibtex: |
   url={https://openreview.net/forum?id=CVg4Honh4Y}
   }
 paper: https://arxiv.org/abs/2605.07769
+blogpost: fixedcode
 slides: https://files.sri.inf.ethz.ch/website/slides/2026FixedCodePresentation.pdf
 ---
 

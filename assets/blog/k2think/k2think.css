@@ -1,0 +1,71 @@
+.table-container {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --header-bg: #f8fafc;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: var(--text);
+}
+.table-wrap { max-width: 100%; overflow: auto; border-radius: 11px; } table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; line-height: 1.25; }
+thead th {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+table th {
+    background: var(--header-bg);
+}
+tbody th[scope="row"] {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody td {
+  text-align: center;
+}
+th, td {
+  padding: 12px 14px;
+  font-variant-numeric: tabular-nums;
+}
+tbody tr:nth-child(odd) td,
+tbody tr:nth-child(odd) th[scope="row"] {
+  background: #fcfcfd;
+}
+/* Rounded corners */
+table thead tr:first-child th:first-child { border-top-left-radius: 12px; }
+table thead tr:first-child th:last-child  { border-top-right-radius: 12px; }
+table tbody tr:last-child th[scope="row"] { border-bottom-left-radius: 12px; }
+table tbody tr:last-child td:last-child   { border-bottom-right-radius: 12px; }
+thead th:nth-child(3),
+tbody td:nth-child(4),
+thead th:nth-child(6),
+tbody td:nth-child(7),
+.model,
+.name  {
+  border-right: 2px solid var(--border) !important;
+}
+.muted { color: var(--muted); font-variant-numeric: normal; }
+.na { color: var(--muted); text-align: center; }
+@media (max-width: 768px) {
+  .table-wrap > table th,
+  .table-wrap > table td {
+    white-space: nowrap;
+  }
+  .table-wrap {
+    width: 100%;
+    max-width: 100vw;           /* cap at viewport */
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable both-edges;
+  }
+  .table-wrap > table {
+    display: block;  
+    width: max-content;         /* grow to fit columns */
+    min-width: 100%;            /* at least fill wrapper */
+  }
+}

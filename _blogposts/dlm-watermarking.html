@@ -12,23 +12,10 @@ tldr: >
   We propose the first watermarking scheme tailored for Diffusion Language Models. Our watermark leverages the existing Red-Green watermark detector and achieves over a 99% true positive rate with minimal impact on text quality, and robustness comparable to established ARLM watermarking schemes.
 excerpt: >
   How to watermark diffusion language models despite their arbitrary generation order: our method, theoretical foundations, demo, and evaluation.
+extracss:
+  - /assets/blog/dlm-watermarking/dlm-watermarking.css
 ---
 
-<style>
-.dlm-watermarking .green { color: #218739; }
-.dlm-watermarking .red { color: #c73939; }
-.dlm-watermarking figure { margin: 24px 0; }
-.dlm-watermarking img, .dlm-watermarking video { max-width: 100%; height: auto; }
-.dlm-watermarking .left-wrapped { float: left; width: 45%; margin: 0 24px 16px 0; }
-.dlm-watermarking .right-wrapped { clear: both; float: right; width: 45%; margin: 0 0 16px 24px; }
-.dlm-watermarking h3 { clear: both; }
-.dlm-watermarking .figure-caption { font-size: 0.9em; margin-top: 12px; }
-.dlm-watermarking pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-@media (max-width: 600px) {
-  .dlm-watermarking .left-wrapped, .dlm-watermarking .right-wrapped { float: none; width: 100% !important; margin: 20px 0; }
-  .dlm-watermarking figure img { width: 100% !important; }
-}
-</style>
 
 <div class="dlm-watermarking">
 <h3>Why is watermarking Diffusion LMs challenging?</h3>
@@ -206,15 +193,4 @@ excerpt: >
               </figcaption>
 </figure>
 
-
-<h3>Citation</h3>
-<pre id="BibTeX">@misc{gloaguen2025watermarkingdiffusionlanguagemodels,
-      title={Watermarking Diffusion Language Models}, 
-      author={Thibaud Gloaguen and Robin Staab and Nikola Jovanović and Martin Vechev},
-      year={2025},
-      eprint={2509.24368},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2509.24368}, 
-}</pre>
 </div>

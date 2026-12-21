@@ -1,0 +1,554 @@
+# Bibliography for blog posts. Cite as [@key] in a post (or in _data/iclr2027_irregularities.yml).
+# Each post (and each ICLR case) numbers its references in order of first citation.
+# Fields: authors, title, url, venue (optional).
+
+andrychowicz2017hindsight:
+  authors: Andrychowicz et al.
+  title: Hindsight Experience Replay
+  url: https://arxiv.org/abs/1707.01495
+  venue: NeurIPS 2017
+baek2025researchagent:
+  authors: Baek et al.
+  title: 'ResearchAgent: Iterative Research Idea Generation over Scientific Literature with Large Language Models'
+  url: https://arxiv.org/abs/2404.07738
+  venue: NAACL 2025
+bai2025qwen2:
+  authors: Bai et al.
+  title: Qwen2.5-VL Technical Report
+  url: https://arxiv.org/abs/2502.13923
+  venue: arXiv 2025
+chami2019hyperbolic:
+  authors: Chami et al.
+  title: Hyperbolic Graph Convolutional Neural Networks
+  url: https://arxiv.org/abs/1910.12933
+  venue: NeurIPS 2019
+chen2015observed:
+  authors: Toutanova & Chen
+  title: Observed versus latent features for knowledge base and text inference
+  url: https://aclanthology.org/W15-4007/
+  venue: CVSC Workshop 2015
+chen2022adaptive:
+  authors: Chen et al.
+  title: An Adaptive Deep RL Method for Non-Stationary Environments with Piecewise Stable Context
+  url: https://arxiv.org/abs/2212.12735
+  venue: NeurIPS 2022
+cho2014learning:
+  authors: Cho et al.
+  title: Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation
+  url: https://arxiv.org/abs/1406.1078
+  venue: EMNLP 2014
+deepmind2026gemini:
+  authors: Google DeepMind
+  title: Gemini 3.1 Pro Model Card
+  url: https://deepmind.google/models/model-cards/gemini-3-1-pro/
+  venue: Model card 2026
+dekoninck2025open:
+  authors: Dekoninck et al.
+  title: 'The Open Proof Corpus: A Large-Scale Study of LLM-Generated Mathematical Proofs'
+  url: https://arxiv.org/abs/2506.21621
+  venue: arXiv 2025
+deng2009imagenet:
+  authors: Deng et al.
+  title: 'ImageNet: A large-scale hierarchical image database'
+  url: https://doi.org/10.1109/CVPR.2009.5206848
+  venue: CVPR 2009
+ding2024wolf:
+  authors: Ding et al.
+  title: 'A Wolf in Sheep''s Clothing: Generalized Nested Jailbreak Prompts can Fool Large Language Models Easily'
+  url: https://arxiv.org/abs/2311.08268
+  venue: NAACL 2024
+dosovitskiy2021image:
+  authors: Dosovitskiy et al.
+  title: 'An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale'
+  url: https://arxiv.org/abs/2010.11929
+  venue: ICLR 2021
+fan2025breaking:
+  authors: Fan et al.
+  title: Breaking the Low-Rank Dilemma of Linear Attention
+  url: https://arxiv.org/abs/2411.07635
+  venue: CVPR 2025
+feifei2004learning:
+  authors: Fei-Fei et al.
+  title: 'Learning Generative Visual Models from Few Training Examples: An Incremental Bayesian Approach Tested on 101 Object Categories'
+  url: https://doi.org/10.1109/CVPR.2004.383
+  venue: CVPR Workshops 2004
+geffner2025la:
+  authors: Geffner et al.
+  title: 'La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching'
+  url: https://arxiv.org/abs/2507.09466
+  venue: arXiv 2025
+ghosh2023geneval:
+  authors: Ghosh et al.
+  title: 'GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment'
+  url: https://arxiv.org/abs/2310.11513
+  venue: NeurIPS 2023
+gloaguen2026evaluating:
+  authors: Gloaguen et al.
+  title: 'Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?'
+  url: /publications/gloaguen2026agentsmd
+  venue: '2026'
+gostev2026bullshitbench:
+  authors: Gostev
+  title: BullshitBench v2
+  url: https://petergpt.github.io/bullshit-Benchmark/viewer/index.v2.html
+  venue: '2026'
+gu2023maniskill2:
+  authors: Gu et al.
+  title: 'ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills'
+  url: https://arxiv.org/abs/2302.04659
+  venue: ICLR 2023
+guo2024deepseek:
+  authors: Guo et al.
+  title: 'DeepSeek-Coder: When the Large Language Model Meets Programming - The Rise of Code Intelligence'
+  url: https://arxiv.org/abs/2401.14196
+  venue: arXiv 2024
+haarnoja2018soft:
+  authors: Haarnoja et al.
+  title: 'Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor'
+  url: https://arxiv.org/abs/1801.01290
+  venue: ICML 2018
+hafner2025mastering:
+  authors: Hafner et al.
+  title: Mastering diverse control tasks through world models
+  url: https://www.nature.com/articles/s41586-025-08744-2
+  venue: Nature 2025
+hansen2022temporal:
+  authors: Hansen et al.
+  title: Temporal Difference Learning for Model Predictive Control
+  url: https://arxiv.org/abs/2203.04955
+  venue: ICML 2022
+hansen2024td:
+  authors: Hansen et al.
+  title: 'TD-MPC2: Scalable, Robust World Models for Continuous Control'
+  url: https://arxiv.org/abs/2310.16828
+  venue: ICLR 2024
+he2016deep:
+  authors: He et al.
+  title: Deep Residual Learning for Image Recognition
+  url: https://arxiv.org/abs/1512.03385
+  venue: CVPR 2016
+he2017mask:
+  authors: He et al.
+  title: Mask R-CNN
+  url: https://arxiv.org/abs/1703.06870
+  venue: ICCV 2017
+hendrycks2021many:
+  authors: Hendrycks et al.
+  title: 'The Many Faces of Robustness: A Critical Analysis of Out-of-Distribution Generalization'
+  url: https://arxiv.org/abs/2006.16241
+  venue: ICCV 2021
+hendrycks2021measuring:
+  authors: Hendrycks et al.
+  title: Measuring Massive Multitask Language Understanding
+  url: https://arxiv.org/abs/2009.03300
+  venue: ICLR 2021
+hendrycks2021natural:
+  authors: Hendrycks et al.
+  title: Natural Adversarial Examples
+  url: https://arxiv.org/abs/1907.07174
+  venue: CVPR 2021
+hinton2008visualizing:
+  authors: van der Maaten & Hinton
+  title: Visualizing Data using t-SNE
+  url: https://jmlr.org/papers/v9/vandermaaten08a.html
+  venue: JMLR 2008
+hu2022lora:
+  authors: Hu et al.
+  title: 'LoRA: Low-Rank Adaptation of Large Language Models'
+  url: https://arxiv.org/abs/2106.09685
+  venue: ICLR 2022
+hui2024qwen2:
+  authors: Hui et al.
+  title: Qwen2.5-Coder Technical Report
+  url: https://arxiv.org/abs/2409.12186
+  venue: arXiv 2024
+ilharco2023editing:
+  authors: Ilharco et al.
+  title: Editing Models with Task Arithmetic
+  url: https://arxiv.org/abs/2212.04089
+  venue: ICLR 2023
+jiang2024artprompt:
+  authors: Jiang et al.
+  title: 'ArtPrompt: ASCII Art-based Jailbreak Attacks against Aligned LLMs'
+  url: https://arxiv.org/abs/2402.11753
+  venue: ACL 2024
+jimenez2024swebench:
+  authors: Jimenez et al.
+  title: 'SWE-Bench: Can Language Models Resolve Real-World GitHub Issues?'
+  url: https://arxiv.org/abs/2310.06770
+  venue: ICLR 2024
+jin2023dataless:
+  authors: Jin et al.
+  title: Dataless Knowledge Fusion by Merging Weights of Language Models
+  url: https://arxiv.org/abs/2212.09849
+  venue: ICLR 2023
+johnson2016mimic:
+  authors: Johnson et al.
+  title: MIMIC-III, a freely accessible critical care database
+  url: https://www.nature.com/articles/sdata201635
+  venue: Scientific Data 2016
+jordan2024muon:
+  authors: Jordan
+  title: 'Muon: An optimizer for hidden layers in neural networks'
+  url: https://kellerjordan.github.io/posts/muon/
+  venue: Blog post 2024
+krizhevsky2009learning:
+  authors: Krizhevsky
+  title: Learning Multiple Layers of Features from Tiny Images
+  url: https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf
+  venue: Tech report 2009
+laskin2023context:
+  authors: Laskin et al.
+  title: In-context Reinforcement Learning with Algorithm Distillation
+  url: https://arxiv.org/abs/2210.14215
+  venue: ICLR 2023
+lazebnik2006beyond:
+  authors: Lazebnik et al.
+  title: 'Beyond Bags of Features: Spatial Pyramid Matching for Recognizing Natural Scene Categories'
+  url: https://doi.org/10.1109/CVPR.2006.68
+  venue: CVPR 2006
+lee2022mpvit:
+  authors: Lee et al.
+  title: 'MPViT: Multi-Path Vision Transformer for Dense Prediction'
+  url: https://arxiv.org/abs/2112.11010
+  venue: CVPR 2022
+lee2023ingram:
+  authors: Lee et al.
+  title: 'InGram: Inductive Knowledge Graph Embedding via Relation Graphs'
+  url: https://arxiv.org/abs/2305.19987
+  venue: ICML 2023
+lei2025spider:
+  authors: Lei et al.
+  title: 'Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows'
+  url: https://arxiv.org/abs/2411.07763
+  venue: ICLR 2025
+leis2015good:
+  authors: Leis et al.
+  title: How Good Are Query Optimizers, Really?
+  url: https://doi.org/10.14778/2850583.2850594
+  venue: PVLDB 2015
+lillicrap2016continuous:
+  authors: Lillicrap et al.
+  title: Continuous control with deep reinforcement learning
+  url: https://arxiv.org/abs/1509.02971
+  venue: ICLR 2016
+lin2014microsoft:
+  authors: Lin et al.
+  title: 'Microsoft COCO: Common Objects in Context'
+  url: https://arxiv.org/abs/1405.0312
+  venue: ECCV 2014
+lin2017focal:
+  authors: Lin et al.
+  title: Focal Loss for Dense Object Detection
+  url: https://arxiv.org/abs/1708.02002
+  venue: ICCV 2017
+liu2019roberta:
+  authors: Liu et al.
+  title: 'RoBERTa: A Robustly Optimized BERT Pretraining Approach'
+  url: https://arxiv.org/abs/1907.11692
+  venue: arXiv 2019
+liu2024beyond:
+  authors: Liu et al.
+  title: 'Beyond Worst-case Attacks: Robust RL with Adaptive Defense via Non-dominated Policies'
+  url: https://arxiv.org/abs/2402.12673
+  venue: ICLR 2024
+liu2024knowformer:
+  authors: Liu et al.
+  title: 'KnowFormer: Revisiting Transformers for Knowledge Graph Reasoning'
+  url: https://arxiv.org/abs/2409.12865
+  venue: ICML 2024
+liu2025flow:
+  authors: Liu et al.
+  title: 'Flow-GRPO: Training Flow Matching Models via Online RL'
+  url: https://arxiv.org/abs/2505.05470
+  venue: NeurIPS 2025
+liu2025noisyrollout:
+  authors: Liu et al.
+  title: 'NoisyRollout: Reinforcing Visual Reasoning with Data Augmentation'
+  url: https://arxiv.org/abs/2504.13055
+  venue: NeurIPS 2025
+liu2025pairjudge:
+  authors: Liu et al.
+  title: 'PairJudge RM: Perform Best-of-N Sampling with Knockout Tournament'
+  url: https://arxiv.org/abs/2501.13007
+  venue: arXiv 2025
+liu2025understanding:
+  authors: Liu et al.
+  title: 'Understanding R1-Zero-Like Training: A Critical Perspective'
+  url: https://arxiv.org/abs/2503.20783
+  venue: COLM 2025
+lopez2021symmetric:
+  authors: López et al.
+  title: 'Symmetric Spaces for Graph Embeddings: A Finsler-Riemannian Approach'
+  url: https://arxiv.org/abs/2106.04941
+  venue: ICML 2021
+lv2024codechameleon:
+  authors: Lv et al.
+  title: 'CodeChameleon: Personalized Encryption Framework for Jailbreaking Large Language Models'
+  url: https://arxiv.org/abs/2402.16717
+  venue: arXiv 2024
+ma2025behavior:
+  authors: Ma et al.
+  title: Behavior-agnostic Task Inference for Robust Offline In-context Reinforcement Learning
+  url: https://proceedings.mlr.press/v267/ma25x.html
+  venue: ICML 2025
+moulines2008upper:
+  authors: Garivier & Moulines
+  title: On Upper-Confidence Bound Policies for Non-Stationary Bandit Problems
+  url: https://arxiv.org/abs/0805.3415
+  venue: arXiv 2008
+nair2018visual:
+  authors: Nair et al.
+  title: Visual Reinforcement Learning with Imagined Goals
+  url: https://arxiv.org/abs/1807.04742
+  venue: NeurIPS 2018
+nijkamp2023progen2:
+  authors: Nijkamp et al.
+  title: 'ProGen2: Exploring the Boundaries of Protein Language Models'
+  url: https://arxiv.org/abs/2206.13517
+  venue: Cell Systems 2023
+openai2025gpt:
+  authors: OpenAI
+  title: GPT-5 System Card
+  url: https://deploymentsafety.openai.com/gpt-5
+  venue: System card 2025
+openai2026gpt:
+  authors: OpenAI
+  title: GPT-5.6 System Card
+  url: https://deploymentsafety.openai.com/gpt-5-6
+  venue: System card 2026
+pan2025nlprompt:
+  authors: Pan et al.
+  title: 'NLPrompt: Noise-Label Prompt Learning for Vision-Language Models'
+  url: https://arxiv.org/abs/2412.01256
+  venue: CVPR 2025
+paszke2019pytorch:
+  authors: Paszke et al.
+  title: 'PyTorch: An Imperative Style, High-Performance Deep Learning Library'
+  url: https://arxiv.org/abs/1912.01703
+  venue: NeurIPS 2019
+petrov2025proof:
+  authors: Petrov et al.
+  title: Proof or Bluff? Evaluating LLMs on 2025 USA Math Olympiad
+  url: https://arxiv.org/abs/2503.21934
+  venue: arXiv 2025
+qiu2026splitlora:
+  authors: Qiu et al.
+  title: 'SplitLoRA: Balancing Stability and Plasticity in Continual Learning Through Gradient Space Splitting'
+  url: https://arxiv.org/abs/2505.22370
+  venue: ICLR 2026
+radford2021learning:
+  authors: Radford et al.
+  title: Learning Transferable Visual Models From Natural Language Supervision
+  url: https://arxiv.org/abs/2103.00020
+  venue: ICML 2021
+rafailov2023direct:
+  authors: Rafailov et al.
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model'
+  url: https://arxiv.org/abs/2305.18290
+  venue: NeurIPS 2023
+russinovich2025great:
+  authors: Russinovich et al.
+  title: 'Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack'
+  url: https://arxiv.org/abs/2404.01833
+  venue: USENIX Security 2025
+sadeghian2019drum:
+  authors: Sadeghian et al.
+  title: 'DRUM: End-To-End Differentiable Rule Mining On Knowledge Graphs'
+  url: https://arxiv.org/abs/1911.00055
+  venue: NeurIPS 2019
+savva2019habitat:
+  authors: Savva et al.
+  title: 'Habitat: A Platform for Embodied AI Research'
+  url: https://arxiv.org/abs/1904.01201
+  venue: ICCV 2019
+schulman2017proximal:
+  authors: Schulman et al.
+  title: Proximal Policy Optimization Algorithms
+  url: https://arxiv.org/abs/1707.06347
+  venue: arXiv 2017
+shao2024deepseekmath:
+  authors: Shao et al.
+  title: 'DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'
+  url: https://arxiv.org/abs/2402.03300
+  venue: arXiv 2024
+shridhar2021alfworld:
+  authors: Shridhar et al.
+  title: 'ALFWorld: Aligning Text and Embodied Environments for Interactive Learning'
+  url: https://arxiv.org/abs/2010.03768
+  venue: ICLR 2021
+silberman2012indoor:
+  authors: Silberman et al.
+  title: Indoor Segmentation and Support Inference from RGBD Images
+  url: https://doi.org/10.1007/978-3-642-33715-4_54
+  venue: ECCV 2012
+stallkamp2012man:
+  authors: Stallkamp et al.
+  title: 'Man vs. computer: Benchmarking machine learning algorithms for traffic sign recognition'
+  url: https://doi.org/10.1016/j.neunet.2012.02.016
+  venue: Neural Networks 2012
+tang2025ai:
+  authors: Tang et al.
+  title: 'AI-Researcher: Autonomous Scientific Innovation'
+  url: https://arxiv.org/abs/2505.18705
+  venue: NeurIPS 2025
+tao2024maniskill3:
+  authors: Tao et al.
+  title: 'ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI'
+  url: https://arxiv.org/abs/2410.00425
+  venue: arXiv 2024
+tassa2018deepmind:
+  authors: Tassa et al.
+  title: DeepMind Control Suite
+  url: https://arxiv.org/abs/1801.00690
+  venue: arXiv 2018
+team2024qwen2:
+  authors: Qwen Team
+  title: Qwen2.5 Technical Report
+  url: https://arxiv.org/abs/2412.15115
+  venue: arXiv 2024
+team2026glm:
+  authors: GLM-V Team
+  title: 'GLM-5V-Turbo: Toward a Native Foundation Model for Multimodal Agents'
+  url: https://arxiv.org/abs/2604.26752
+  venue: arXiv 2026
+teru2020inductive:
+  authors: Teru et al.
+  title: Inductive Relation Prediction by Subgraph Reasoning
+  url: https://arxiv.org/abs/1911.06962
+  venue: ICML 2020
+thillen2026codetaste:
+  authors: Thillen et al.
+  title: 'CodeTaste: Can LLMs Generate Human-Level Code Refactorings?'
+  url: /publications/thillen2026codetaste
+  venue: '2026'
+todorov2012mujoco:
+  authors: Todorov et al.
+  title: 'MuJoCo: A physics engine for model-based control'
+  url: https://doi.org/10.1109/IROS.2012.6386109
+  venue: IROS 2012
+tu2026dynamic:
+  authors: Tu et al.
+  title: Dynamic Dual-Granularity Skill Bank for Agentic RL
+  url: https://arxiv.org/abs/2603.28716
+  venue: arXiv 2026
+vyas2025soap:
+  authors: Vyas et al.
+  title: 'SOAP: Improving and Stabilizing Shampoo using Adam'
+  url: https://arxiv.org/abs/2409.11321
+  venue: ICLR 2025
+wah2011caltech:
+  authors: Wah et al.
+  title: The Caltech-UCSD Birds-200-2011 Dataset
+  url: https://authors.library.caltech.edu/records/cvm3y-5hh21
+  venue: Tech report 2011
+wang2019glue:
+  authors: Wang et al.
+  title: 'GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding'
+  url: https://arxiv.org/abs/1804.07461
+  venue: ICLR 2019
+wang2025mac:
+  authors: Wang et al.
+  title: 'MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL'
+  url: https://arxiv.org/abs/2312.11242
+  venue: COLING 2025
+wang2026position:
+  authors: Wang et al.
+  title: 'Position: Humans are Missing from AI Coding Agent Research'
+  url: https://zorazrw.github.io/files/position-haicode.pdf
+  venue: '2026'
+welling2017semi:
+  authors: Kipf & Welling
+  title: Semi-Supervised Classification with Graph Convolutional Networks
+  url: https://arxiv.org/abs/1609.02907
+  venue: ICLR 2017
+wortsman2022model:
+  authors: Wortsman et al.
+  title: 'Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time'
+  url: https://arxiv.org/abs/2203.05482
+  venue: ICML 2022
+xia2026skillrl:
+  authors: Xia et al.
+  title: 'SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning'
+  url: https://arxiv.org/abs/2602.08234
+  venue: NeurIPS 2026
+yadav2023ties:
+  authors: Yadav et al.
+  title: 'TIES-Merging: Resolving Interference When Merging Models'
+  url: https://arxiv.org/abs/2306.01708
+  venue: NeurIPS 2023
+yang2015tiny:
+  authors: Le & Yang
+  title: Tiny ImageNet Visual Recognition Challenge
+  url: http://cs231n.stanford.edu/reports/2015/pdfs/yle_project.pdf
+  venue: CS231N report 2015
+yang2017differentiable:
+  authors: Yang et al.
+  title: Differentiable Learning of Logical Rules for Knowledge Base Reasoning
+  url: https://arxiv.org/abs/1702.08367
+  venue: NeurIPS 2017
+yang2024adamerging:
+  authors: Yang et al.
+  title: 'AdaMerging: Adaptive Model Merging for Multi-Task Learning'
+  url: https://arxiv.org/abs/2310.02575
+  venue: ICLR 2024
+yang2024qwen2:
+  authors: Yang et al.
+  title: 'Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement'
+  url: https://arxiv.org/abs/2409.12122
+  venue: arXiv 2024
+yang2025qwen3:
+  authors: Yang et al.
+  title: Qwen3 Technical Report
+  url: https://arxiv.org/abs/2505.09388
+  venue: arXiv 2025
+yao2022knowledge:
+  authors: Zhang & Yao
+  title: Knowledge Graph Reasoning with Relational Digraph
+  url: https://arxiv.org/abs/2108.06040
+  venue: WWW 2022
+yao2022webshop:
+  authors: Yao et al.
+  title: 'WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents'
+  url: https://arxiv.org/abs/2207.01206
+  venue: NeurIPS 2022
+yao2023react:
+  authors: Yao et al.
+  title: 'ReAct: Synergizing Reasoning and Acting in Language Models'
+  url: https://arxiv.org/abs/2210.03629
+  venue: ICLR 2023
+yu2019meta:
+  authors: Yu et al.
+  title: 'Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning'
+  url: https://arxiv.org/abs/1910.10897
+  venue: CoRL 2019
+yu2025dapo:
+  authors: Yu et al.
+  title: 'DAPO: An Open-Source LLM Reinforcement Learning System at Scale'
+  url: https://arxiv.org/abs/2503.14476
+  venue: NeurIPS 2025
+zajac2024prediction:
+  authors: Zając et al.
+  title: Prediction Error-based Classification for Class-Incremental Learning
+  url: https://arxiv.org/abs/2305.18806
+  venue: ICLR 2024
+zhang2015character:
+  authors: Zhang et al.
+  title: Character-level Convolutional Networks for Text Classification
+  url: https://arxiv.org/abs/1509.01626
+  venue: NeurIPS 2015
+zhang2023adaprop:
+  authors: Zhang et al.
+  title: 'AdaProp: Learning Adaptive Propagation for Graph Neural Network based Knowledge Graph Reasoning'
+  url: https://arxiv.org/abs/2205.15319
+  venue: KDD 2023
+zhao2024galore:
+  authors: Zhao et al.
+  title: 'GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection'
+  url: https://arxiv.org/abs/2403.03507
+  venue: ICML 2024
+zhou2017scene:
+  authors: Zhou et al.
+  title: Scene Parsing through ADE20K Dataset
+  url: https://openaccess.thecvf.com/content_cvpr_2017/html/Zhou_Scene_Parsing_Through_CVPR_2017_paper.html
+  venue: CVPR 2017

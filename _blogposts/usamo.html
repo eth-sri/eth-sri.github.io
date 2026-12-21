@@ -1,5 +1,5 @@
 ---
-layout: "matharena"
+layout: blogpost
 category: "other"
 title: "Proof, Not Bluff: LLMs Reach 95% on the 2026 USA Math Olympiad"
 blogpost-authors: "Jasper Dekoninck, Kári Rögnvaldsson, Chenhao Sun, Ivo Petrov, Martin Vechev"
@@ -9,6 +9,12 @@ image: "/assets/blog/matharena/blog_usamo.jpeg"
 show_title_thumbnail: false
 usemathjax: true
 original_url: "https://matharena.ai/usamo/"
+original_name: "MathArena"
+citation-ref: dekoninck2026matharena
+extracss:
+  - /assets/blog/matharena/blog.css
+extrajs:
+  - /assets/blog/matharena/images.js
 tldr: >
   A year after LLMs struggled on the USA Math Olympiad, GPT-5.4 scores 95% on the 2026 problems.
   We explain how we graded the proofs using LLM juries and human review, and examine the gaps between models.
@@ -131,7 +137,7 @@ excerpt: >
         <li>
           <strong>LLM jury:</strong> We replace a single judge with an LLM jury consisting of GPT-5.4,
           Gemini-3.1-Pro, and Opus-4.6. If the three judges agree within two points, out of seven, we take the
-          minimum of their scores, since, in our experience, LLM judges tend to be overly generous.<sup><a href="#fn1" id="ref1">1</a></sup> If they
+          minimum of their scores, since, in our experience, LLM judges tend to be overly generous.<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup> If they
           disagree by more than two points, we provide each judge with all three initial judgments and ask them to
           reconcile them. After this second round, we take the minimum of the three revised scores as the final
           grade.
@@ -938,17 +944,13 @@ Your proof should be self-contained and should not reference the original proof 
 {% endraw %}</div>
         </details>
 
-        <h2 class="anchorable" id="footnotes">
-          <a href="#footnotes">
-            Footnotes
-          </a>
-        </h2>
-        <ol class="footnotes">
-          <li id="fn1">
-            We intended to only take the minimum when judges agreed to within one point instead of two
-        points. However, we accidentally included a misconfiguration in the judge that was executed.<a href="#ref1" class="footnote-backref">↩</a>
-          </li>
-        </ol>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1" role="doc-endnote">
+      <p>We intended to only take the minimum when judges agreed to within one point instead of two points. However, we accidentally included a misconfiguration in the judge that was executed. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
 
 
       </div>

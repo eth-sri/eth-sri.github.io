@@ -13,7 +13,7 @@ excerpt: >
     We present Phoenix (CCS '22), the first system for privacy-preserving neural network inference with robustness and fairness guarantees.
 tweet-id: 1590381396299694080
 ---
-In this post we present our ACM CCS 2022 publication, [Private and Reliable Neural Network Inference](https://www.sri.inf.ethz.ch/publications/jovanovic2022phoenix), where we introduced Phoenix, a tool for NN inference that both protects client data privacy and enables important reliability guarantees.
+In this post we present Phoenix, a tool for NN inference that both protects client data privacy and enables important reliability guarantees.
 
 We focus on the common _ML as a service_ scenario, a two-party setting where a client offloads intensive computation (commonly NN inference) to the server.
 The client data is of sensitive nature in many of the applications (e.g., financial, judicial), which motivated work in the field of _privacy-preserving NN inference_, aiming to build methods that perform the computation without the server learning the client data. 

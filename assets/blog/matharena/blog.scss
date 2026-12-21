@@ -3,7 +3,7 @@
 
 // Only the imported articles use these styles; the SRI header and blog layout
 // retain their usual typography and spacing.
-.matharena-post {
+.blogpost-content {
   --brand-color: #0079af;
   --text-color: #404040;
   --secondary-text-color: #555;
@@ -12,12 +12,6 @@
   color: var(--text-color);
   line-height: 1.7;
   text-align: left;
-
-  .matharena-source {
-    color: var(--secondary-text-color);
-    font-size: 0.9em;
-    margin-bottom: 2rem;
-  }
 
   h2, h3, h4 {
     line-height: 1.4;
@@ -143,7 +137,6 @@
   .table-container { overflow-x: auto; max-width: 100%; }
   table { width: 100%; font-size: 0.9em; }
   .MathJax_Display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-  .footnotes { font-size: 0.9em; line-height: 1.6; }
 
   @media (max-width: 1024px) {
     padding: 0 1rem;
@@ -159,7 +152,7 @@
   }
 }
 
-.matharena-post {
+.blogpost-content {
 .content figure.paper-comparison{position:relative;max-width:760px;margin:2rem auto 2.25rem;text-align:left}
 .comparison-legend{position:absolute;z-index:1;top:12px;right:12px;display:grid;gap:.35rem;font-size:.75rem;color:var(--text-color);padding:.2rem .35rem;background:rgba(255,255,255,.9)}
 .comparison-legend>span{display:flex;align-items:center;gap:.4rem}

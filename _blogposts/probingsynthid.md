@@ -13,22 +13,10 @@ tldr: >
 excerpt: >
     We apply the techniques from our recent work to investigate how SynthID-Text, the first large-scale deployment of an LLM watermarking scheme, fares in several adversarial scenarios. We discuss a range of findings, provide novel insights into the properties of this scheme, and outline interesting future research directions.
 tweet-id: 1870145176619913443
+extracss:
+  - /assets/blog/probingsynthid/probingsynthid.css
 ---
 
-<style> 
-    .ws {
-        color: #aa8dd8;
-    }
-    .contextsize {
-        color: #f46d43;
-    }
-    .tournament {
-        color: #126eff;
-    }
-    .cache {
-        color: #ff1241;
-    }
-</style>
 
 [SynthID-Text](https://deepmind.google/technologies/synthid/) is the first publicized large-scale deployment of an LLM watermarking algorithm. 
 It was recently deployed in Gemini App and Web and [open-sourced](https://github.com/google-deepmind/synthid-text) following a [Nature publication](https://www.nature.com/articles/s41586-024-08025-4).

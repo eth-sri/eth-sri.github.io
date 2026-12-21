@@ -1,0 +1,66 @@
+.trace-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.trace-details > summary {
+  list-style: none;
+}
+
+.trace-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.trace-summary {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+.trace-summary * {
+  pointer-events: none;
+}
+
+.trace-details {
+  display: inline-block;
+  background: #dbdbdb;
+  width: 100%;
+}
+
+.trace-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2f7;
+  border: 1px solid #d8e0ea;
+  color: #213547;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.trace-badge-primary {
+  background: #213547;
+  border-color: #213547;
+  color: #ffffff;
+}
+
+.trace-badge-primary::before {
+  content: "▸";
+  margin-right: 6px;
+  font-size: 11px;
+}
+
+.trace-details[open] .trace-badge-primary::before {
+  content: "▾";
+}
+
+.trace-badge-accent {
+  background: #f3e8d2;
+  border-color: #e2c68e;
+  color: #6b4e16;
+}

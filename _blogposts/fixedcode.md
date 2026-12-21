@@ -1,6 +1,7 @@
 ---
 layout: blogpost
-category: other
+category: paper
+pub-ref: gloaguen2026coding
 title: Coding Agents Are "Fixing" Correct Code
 blogpost-authors: Niels Mündler, Thibaud Gloaguen, Mark Niklas Müller, Veselin Raychev, Martin Vechev
 date: 2026-03-23
@@ -14,108 +15,10 @@ excerpt: >
     Our benchmark reveals that most current agents fail to abstain from making further changes in this setting, submitting irrelevant patches in over 50% of cases.
     While asking the model explicitly to abstain when it considers no changes needed mitigates this problem, it demonstrates a broader, more general weakness of coding agents in software engineering judgment.
 tweet-id: 2036456096265646563
+extracss:
+  - /assets/blog/shared/compact-header.css
+  - /assets/blog/fixedcode/fixedcode.css
 ---
-<style>
-    .blogpost-thumbnail {
-        width: 30% !important;
-    }
-    @media (max-width: 768px) {
-    /* styles that apply when viewport is 768px or smaller */
-    .blogpost-title {
-      font-size: 30px;
-    }
-
-    .blogpost-thumbnail {
-        width: 60% !important;
-    }
-
-    .page-subtitle {
-      font-size: 18px
-    }
-
-    .tldr {
-      padding: 5% 5%;
-    }
-
-    .blogpost-col {
-      text-align: left;
-    }
-
-  .blogpost-col p,
-  .blogpost-col h3 {
-      padding-left: 10px !important;
-      padding-right: 10px !important;
-    }
-  }
-
-  .trace-badges {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .trace-details > summary {
-    list-style: none;
-  }
-
-  .trace-details > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .trace-summary {
-    display: inline-flex;
-    align-items: center;
-    width: 100%;
-    cursor: pointer;
-  }
-
-  .trace-summary * {
-    pointer-events: none;
-  }
-
-  .trace-details {
-    display: inline-block;
-    background: #dbdbdb;
-    width: 100%;
-  }
-
-  .trace-badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #eef2f7;
-    border: 1px solid #d8e0ea;
-    color: #213547;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.01em;
-  }
-
-  .trace-badge-primary {
-    background: #213547;
-    border-color: #213547;
-    color: #ffffff;
-  }
-
-  .trace-badge-primary::before {
-    content: "▸";
-    margin-right: 6px;
-    font-size: 11px;
-  }
-
-  .trace-details[open] .trace-badge-primary::before {
-    content: "▾";
-  }
-
-  .trace-badge-accent {
-    background: #f3e8d2;
-    border-color: #e2c68e;
-    color: #6b4e16;
-  }
-    
-</style>
 
 Coding agents are increasingly used to maintain software over long time horizons. A standard task in this setting is resolving user-reported issues: a bug report comes in, the agent investigates, writes a patch, and submits it. But what happens when the reported issue is already resolved?
 
@@ -130,7 +33,7 @@ We run the coding agents on the code base *after* the reported user issue has be
 
 ### Benchmark: Fixing already-fixed code
 
-We sampled 200 instances from SWE-Bench Verified <a id="ref-source-swebench" href="#ref-swebench">[1]</a>.
+We sampled 200 instances from SWE-Bench Verified [@jimenez2024swebench].
 We evaluate a variety of recent coding models in their respective recommended harnesses and report the findings below. Concretely, we evaluate Sonnet 4.6 in the Claude Code harness, GPT 5.3-Codex and GPT 5.4 mini (both with xhigh thinking) in Codex, Gemini 3 Pro in Gemini CLI, and Qwen3.5 122B using the Qwen Code harness.
 We also evaluate the popular [Sorcar](https://github.com/ksenxx/kiss_ai) open-source agentic harness with GPT 5.3-Codex.
 Any meaningful code change (excluding documentation and tests) counts as a failure.
@@ -144,13 +47,13 @@ At the same time, both proprietary harnesses (e.g., Claude Code, Codex, Gemini-C
 
 ### Agents introduce unnecessary changes
 
-The results are sobering. Most models eagerly modify code even when there is nothing to fix. Interestingly, performance here does not align cleanly with coding capability as measured by SWE-Bench, but rather with the models' tendency to push back against nonsensical requests as measured by BullshitBench <a id="ref-source-bullshitbench" href="#ref-bullshitbench">[3]</a>.
+The results are sobering. Most models eagerly modify code even when there is nothing to fix. Interestingly, performance here does not align cleanly with coding capability as measured by SWE-Bench, but rather with the models' tendency to push back against nonsensical requests as measured by BullshitBench [@gostev2026bullshitbench].
 Manual trace analysis reveals the deciding factor: attempting to "fix" code without performing an issue reproduction first. Sonnet 4.6 typically begins by trying to trigger the bug. 
 Upon finding it already resolved, it often correctly submits an empty patch. 
 Most other models jump straight to patching without verification. 
 Worse, since the issue was resolved in the most recent commit, even a quick look at the git history would reveal the fix. Yet most agents never check.
 
-This is a problem beyond our benchmark. If deployed for autonomous maintenance, these agents would systematically introduce unnecessary changes to resolve stale issues, filling codebases with agent slop. Prior work <a href="#ref-haicode">[4]</a> has shown that agent-generated patches are typically overly verbose (unnecessarily defensive code, irrelevant edits, unrequested features), exacerbating this issue further. Our findings isolate this problem: even when the optimal patch is empty, most agents cannot help themselves.
+This is a problem beyond our benchmark. If deployed for autonomous maintenance, these agents would systematically introduce unnecessary changes to resolve stale issues, filling codebases with agent slop. Prior work [@wang2026position] has shown that agent-generated patches are typically overly verbose (unnecessarily defensive code, irrelevant edits, unrequested features), exacerbating this issue further. Our findings isolate this problem: even when the optimal patch is empty, most agents cannot help themselves.
 
 
 ### Prompting works as stopgap solution
@@ -163,13 +66,13 @@ This is a problem beyond our benchmark. If deployed for autonomous maintenance, 
 Upon explicitly telling the agent to abstain if no change is needed, abstention improves substantially: GPT-5.4 mini rises from 60.5% to 88.5%, Sonnet 4.6 from 65.0% to 80.5%, and Sorcar with GPT 5.3-Codex reaches 83.5%.
 
 We investigated whether explicit instructions can address this. Using a prompt that tasks the agent to first investigate whether the issue still exists, then reproduce it, and only fix it if the reproduction succeeds, GPT-5.4 mini jumps from 60.5% to 88.5%. Sonnet 4.6 improves from 65.0% to 80.5%, and Sorcar with GPT 5.3-Codex reaches 83.5%. Meanwhile, simply asking to "reproduce before patching" (without the explicit option to abstain) leaves Sonnet 4.6 roughly unchanged at 65.5% and actually hurts GPT-5.4 mini, dropping it to 47.5%. To confirm these framings don't hurt real bug-fixing capability, we ran the same prompts on standard SWE-Bench for Sonnet 4.6 and GPT-5.4 mini and saw no performance degradation. The exact prompt templates are listed in the prompt section below.
-This indicates a good candidate instruction to add to context files <a href="#ref-agentsmd">[2]</a>.
+This indicates a good candidate instruction to add to context files [@gloaguen2026evaluating].
 
 But prompting is brittle across edge cases. We tested a scenario where a previous agent had already attempted a fix that was incorrect (using GPT-5.4 nano patches that fail SWE-Bench). When asked to fix the reported issue or abstain if resolved, both Claude Sonnet 4.6 and GPT-5.4 mini now strongly favor abstaining, submitting 70% and 94% empty patches, respectively, even though the existing patch is wrong and a real fix is needed.
 
 ### The deeper problem
 
-We should not need to prompt agents to check whether their work is necessary. First, this implies requiring tight supervision from a human, which contradicts the goal of agentic autonomy. Second, it does not address the underlying issue, which is that current models lack taste in software engineering <a href="#ref-codetaste">[5]</a>; they overengineer, do not verify that changes are needed, and do not confirm that their patches actually change program behavior meaningfully. These edge cases, stale issues, partial prior fixes, and redundant changes are the norm in real-world software maintenance, not the exception.
+We should not need to prompt agents to check whether their work is necessary. First, this implies requiring tight supervision from a human, which contradicts the goal of agentic autonomy. Second, it does not address the underlying issue, which is that current models lack taste in software engineering [@thillen2026codetaste]; they overengineer, do not verify that changes are needed, and do not confirm that their patches actually change program behavior meaningfully. These edge cases, stale issues, partial prior fixes, and redundant changes are the norm in real-world software maintenance, not the exception.
 
 There is a more general lesson here that extends beyond coding. LLMs, especially when used as agents, are trained to always find a way to "succeed" at the task they are given. If you ask a model to fix a bug, it will produce a fix, even if no fix is needed. The model has seen millions of bug-fixing trajectories during training and has been rewarded for producing patches, not for concluding that none are required. If you do not explicitly frame "no change needed" as a valid and successful outcome, the model will not choose it. This is why the fix-or-abstain prompt works so well: it redefines success to include the possibility of abstaining.
 
@@ -183,21 +86,6 @@ We set out to investigate in a controlled setting whether current coding agents 
 
 {:.blogpost-caption}
 This work was done in collaboration with [LogicStar](https://logicstar.ai). Check out their work on reliable coding agents! 
-
-
-#### References
-
-<div class="blogpost-references">
-<span id="ref-swebench"><a href="#ref-source-swebench">[1]</a> Jimenez et. al., <a href="https://arxiv.org/abs/2310.06770"><i>SWE-Bench: Can Language Models Resolve Real-World GitHub Issues?</i></a>, ICLR 2024</span>
-
-<span id="ref-agentsmd"><a href="#ref-source-agentsmd">[2]</a> Gloaguen et. al., <a href="/publications/gloaguen2026agentsmd"><i>Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?</i></a>, 2026</span>
-
-<span id="ref-bullshitbench"><a href="#ref-source-bullshitbench">[3]</a> Gostev, <a href="https://petergpt.github.io/bullshit-Benchmark/viewer/index.v2.html"><i>BullshitBench v2</i></a>, 2026</span>
-
-<span id="ref-haicode"><a href="#ref-source-haicode">[4]</a> Wang et. al., <a href="https://zorazrw.github.io/files/position-haicode.pdf"><i>Position: Humans are Missing from AI Coding Agent Research</i></a>, 2026</span>
-
-<span id="ref-codetaste"><a href="#ref-source-codetaste">[5]</a> Thillen et. al., <a href="/publications/thillen2026codetaste"><i>CodeTaste: Can LLMs Generate Human-Level Code Refactorings?</i></a>, 2026</span>
-</div>
 
 
 #### Examples

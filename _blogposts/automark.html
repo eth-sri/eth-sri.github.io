@@ -7,6 +7,8 @@ blogpost-authors: "Thibaud Gloaguen, Robin Staab"
 date: 2026-09-28
 thumbnail: automark/thumbnail.svg
 show_title_thumbnail: false
+extracss:
+  - /assets/blog/automark/automark.css
 tldr: >
   We enable autoresearch for LLM watermarking. Research agents propose new schemes in an isolated sandbox, and a private pipeline checks that each scheme is distortion-free and statistically sound before ranking it on detectability, robustness, and quality.
   Running frontier agents in this harness, we obtain over 50 schemes, some of which outperform prior work on all evaluated axes.
@@ -15,14 +17,15 @@ tldr: >
   We distill the agents' schemes into 39 new components, which you can explore interactively below.
 excerpt: >
   Can research agents discover better LLM watermarks? We build a harness that verifies and evaluates agent-designed watermarks, find schemes that outperform prior work, and break them down into components you can explore interactively.
+extrajs:
+  - /assets/blog/automark/data.js
+  - /assets/blog/automark/automark.js
 ---
 
-<link rel="stylesheet" href="/assets/blog/automark/automark.css">
 
 <div class="am">
 
 <p>
-This blog post summarizes our paper <a href="https://arxiv.org/abs/2609.37310">AutoMark: Enabling Autoresearch to Discover Better LLM Watermarks</a>.
 The code is available on <a href="https://github.com/eth-sri/automark">GitHub</a>.
 </p>
 
@@ -238,5 +241,3 @@ There are many desirable properties we did not include in this work, e.g., secur
 
 </div>
 
-<script src="/assets/blog/automark/data.js"></script>
-<script src="/assets/blog/automark/automark.js"></script>

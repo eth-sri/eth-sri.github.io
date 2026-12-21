@@ -235,6 +235,10 @@ Where to edit: `\_blogposts`
 
 To add a blog post follow the [Guidelines Doc](https://docs.google.com/document/d/1Gk5bx133f0bnjzbS7PiUMOj-6fhAGP8lV6ZPUL2S1yo/edit?usp=sharing).
 
+Every blog post (except `category: meta`) ends with a copyable BibTeX block, the same as on publication pages. If the post has a `pub-ref`, the BibTeX of that publication is used; otherwise an entry is generated from `blogpost-authors`, `title`, `date` and the post URL (`original_url` if set). To use your own BibTeX instead, set `citation:` in the front matter (as a `|` block); `citation: false` hides the section.
+
+Posts with a `pub-ref` also show "More details can be found in our paper ..." below the TL;DR; set `paper-note: false` if the post already says so. Posts first published elsewhere set `original_url` and `original_name` (e.g. `MathArena`); this shows "Originally published on <name>" below the TL;DR and is used in the citation. References: cite as `[@key]` anywhere in a post, with the entry in `_data/references.yml` (authors, title, url, venue). The layout numbers the references in order of first citation and adds a References list at the end. Footnotes: use Markdown footnotes (`text[^name]` and `[^name]: note`); HTML posts use the same markup by hand (see `_blogposts/putnam.html`). To cite a publication other than the post's own paper (e.g. the MathArena paper), set `citation-ref: <publication ref>`. To load extra files on one post, list them under `extracss:` and `extrajs:` (loaded with `defer`). The post body is wrapped in `<div class="blogpost-content">`, so post-specific CSS can be scoped to `.blogpost-content`. `tweet-id` takes either an `@the_sri_lab` tweet ID or a full tweet URL.
+
 ### News
 Where to edit: `\_newsposts`
 

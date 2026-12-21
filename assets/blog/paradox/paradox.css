@@ -1,0 +1,12 @@
+.good {
+    background-color: #aaffaa;
+    padding: 1px;
+    width: 40px;
+    display: inline-block;
+}
+.bad {
+    background-color: #ffaaaa;
+    padding: 1px;
+    width: 40px;
+    display: inline-block;
+}

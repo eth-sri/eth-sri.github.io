@@ -1,0 +1,32 @@
+/* Small title thumbnail, and a compact header and body on narrow screens. */
+.blogpost-thumbnail {
+  width: 30% !important;
+}
+
+@media (max-width: 768px) {
+  .blogpost-title {
+    font-size: 30px;
+  }
+
+  .blogpost-thumbnail {
+    width: 60% !important;
+  }
+
+  .page-subtitle {
+    font-size: 18px;
+  }
+
+  .tldr {
+    padding: 5% 5%;
+  }
+
+  .blogpost-col {
+    text-align: left;
+  }
+
+  .blogpost-col p,
+  .blogpost-col h3 {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}

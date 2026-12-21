@@ -1,0 +1,327 @@
+h2.category-heading {
+  font-size: 23px;
+  font-weight: 700;
+  color: #1f3a60;
+  border-bottom: 2px solid #d0d7de;
+  padding-bottom: 6px;
+  margin-top: 38px;
+  margin-bottom: 14px;
+}
+.case-block {
+  margin-top: 12px;
+  margin-bottom: 18px;
+}
+.case-block h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+.case-block h4 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+.case-meta {
+  font-size: 0.9em;
+  color: #555;
+  margin-bottom: 14px;
+}
+.case-siblings {
+  margin-top: 4px;
+  font-size: 0.92em;
+  color: #666;
+}
+.colleague-note {
+  background: #fff8e1;
+  border: 1px solid #f0c36d;
+  border-left: 4px solid #d97706;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0 14px 0;
+  font-size: 0.92em;
+  color: #5c3d00;
+}
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.status-accept {
+  background: #fde8e8;
+  color: #b42318;
+  border: 1px solid #f5b5b5;
+}
+.status-other {
+  background: #eef2f6;
+  color: #344054;
+  border: 1px solid #d0d5dd;
+}
+.case-figure {
+  margin: 14px 0 18px 0;
+  text-align: center;
+}
+.case-figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #d8dee4;
+  border-radius: 6px;
+  background: #fff;
+}
+@media (min-width: 600px) {
+  .case-figure img {
+    max-width: 80%;
+  }
+}
+details.cases-spoiler {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0 30px 0;
+}
+details.cases-spoiler[open] {
+  background: #f9fafb;
+  padding: 12px 16px 16px 16px;
+}
+details.cases-spoiler > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #1f5faa;
+  margin: 0;
+}
+details.cases-spoiler[open] > summary {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d0d7de;
+}
+.cases-spoiler-body {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 16px 14px 16px;
+}
+hr.case-sep {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 22px 0;
+}
+.faq-section {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid #d0d7de;
+}
+.faq-section h4 {
+  font-size: 19px;
+  color: #1f3a60;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+.case-block, .case-alias {
+  scroll-margin-top: 16px;
+}
+.case-anchor {
+  margin-left: 8px;
+  color: #8c959f;
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0.35;
+}
+.case-block h3:hover .case-anchor,
+.case-block h4:hover .case-anchor,
+.case-anchor:focus {
+  opacity: 1;
+  color: #1f5faa;
+}
+/* Category and paper buttons (built by the script below; without JS all cases are listed) */
+.case-nav {
+  padding: 10px 0 14px 0;
+  margin: 18px 0 8px 0;
+  border-bottom: 2px solid #d0d7de;
+}
+.case-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.case-nav button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #c4ccd6;
+  background: #f6f8fa;
+  color: #1f3a60;
+  border-radius: 16px;
+  padding: 4px 12px;
+  margin: 0;
+  line-height: 1.4;
+}
+.case-nav button:hover {
+  border-color: #1f3a60;
+}
+.case-nav-cats {
+  margin-bottom: 0;
+}
+.case-nav-cats button {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 5px 13px;
+}
+/* Papers of the selected category: a shaded panel below the category buttons */
+.case-nav-papers {
+  margin: 10px 0 0 0;
+  padding: 10px 12px;
+  background: #eef2f7;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+.case-nav-papers button {
+  font-size: 14px;
+  padding: 2px 10px;
+  background: #fff;
+}
+.case-nav button.active {
+  background: #1f3a60;
+  border-color: #1f3a60;
+  color: #fff;
+}
+.case-nav button .count {
+  opacity: 0.7;
+  font-weight: 400;
+  margin-left: 4px;
+}
+/* Papers accepted at ICLR 2027 */
+.case-nav button.accepted {
+  background: #fde8e8;
+  border-color: #f5b5b5;
+  color: #b42318;
+}
+.case-nav button.accepted:hover {
+  border-color: #b42318;
+}
+.case-nav button.accepted.active {
+  background: #b42318;
+  border-color: #b42318;
+  color: #fff;
+}
+/* Representative case of each type (accepted papers stay red) */
+.case-nav button.representative:not(.accepted) {
+  background: #e6f4ea;
+  border-color: #9fd3ae;
+  color: #1a7f37;
+}
+.case-nav button.representative:not(.accepted):hover {
+  border-color: #1a7f37;
+}
+.case-nav button.representative.active:not(.accepted) {
+  background: #1a7f37;
+  border-color: #1a7f37;
+  color: #fff;
+}
+/* Dropdown for non-accepted, non-representative cases */
+.case-nav-papers select.case-nav-more {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 2px 10px;
+  margin: 0;
+  border: 1px solid #c4ccd6;
+  border-radius: 16px;
+  background: #fff;
+  color: #1f3a60;
+  cursor: pointer;
+  max-width: 100%;
+}
+.case-nav-papers select.case-nav-more:hover {
+  border-color: #1f3a60;
+}
+.case-nav-papers select.case-nav-more.active {
+  background: #1f3a60;
+  border-color: #1f3a60;
+  color: #fff;
+}
+.case-nav-papers select.case-nav-more option {
+  background: #fff;
+  color: #1f3a60;
+}
+#cases.js-cases .case-group > h2,
+#cases.js-cases .case-block {
+  display: none;
+}
+#cases.js-cases .case-block.active,
+#cases.js-cases .case-group.show-heading > h2 {
+  display: block;
+}
+.case-pager {
+  margin: 24px 0 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid #d0d7de;
+}
+.case-pager-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+/* Long labels wrap instead of overflowing on narrow screens */
+.case-pager-row button {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(50% - 6px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+}
+.case-pager-cats button {
+  font-size: 14px;
+  font-weight: 600;
+  background: #fff;
+}
+.case-pager button {
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid #c4ccd6;
+  background: #f6f8fa;
+  color: #1f3a60;
+  border-radius: 16px;
+  padding: 4px 14px;
+  margin: 0;
+  line-height: 1.4;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.case-pager button:hover {
+  border-color: #1f3a60;
+}
+.case-pager .next {
+  margin-left: auto;
+  text-align: right;
+  align-items: flex-end;
+}
+/* Search over all submissions */
+.sub-search { margin: 10px 0 26px 0; }
+.sub-search input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 36px 8px 12px; border: 1px solid #c4ccd6; border-radius: 6px; }
+.sub-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.sub-q-wrap { position: relative; }
+.sub-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; font-size: 1.4em; line-height: 1; color: #8c959f; cursor: pointer; padding: 2px 6px; margin: 0; }
+.sub-clear:hover { color: #333; }
+.sub-clear[hidden], .sub-table-wrap[hidden] { display: none; }
+.sub-info { font-size: 0.9em; color: #555; margin: 6px 0; }
+.sub-table-wrap { max-height: 460px; overflow-y: auto; border: 1px solid #d0d7de; border-radius: 6px; }
+.sub-table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin: 0; }
+.sub-table th { position: sticky; top: 0; background: #f6f8fa; text-align: left; padding: 6px 8px; border-bottom: 1px solid #d0d7de; }
+.sub-table td { padding: 5px 8px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+.sub-table tr.has-case td { background: #fff8e1; }
+.sub-links { font-size: 0.9em; margin-top: 6px; }
+.case-caption { font-size: 0.88em; color: #555; margin-top: 6px; text-align: left; }
+.sub-none { color: #8c959f; }
+.case-refs { margin-top: 18px; padding-top: 10px; border-top: 1px solid #e6e8eb; font-size: 0.85em; color: #555; line-height: 1.5; }
+.case-refs-title { font-weight: 600; color: #333; margin-bottom: 4px; }
+.case-refs span { display: block; margin-bottom: 3px; }

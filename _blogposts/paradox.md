@@ -12,29 +12,15 @@ tldr: >
 excerpt: >
     We investigate a long-standing paradox in the field of certified training, identifying previously overlooked properties of convex relaxations which affect training success.
 tweet-id: 
+extracss:
+  - /assets/blog/paradox/paradox.css
 ---
-
-This blog post summarizes the key findings of our paper [On the Paradox Of Certified Training](https://www.sri.inf.ethz.ch/publications/jovanovic2022paradox), which was recently published in TMLR. 
 
 We attempt to explain the phenomenon where most state-of-the-art methods for certified training based on convex relaxations (such as [FastIBP](https://proceedings.neurips.cc/paper/2021/hash/988f9153ac4fd966ea302dd9ab9bae15-Abstract.html) or the latest breakthrough [SABR](https://openreview.net/forum?id=7oFuxtJtUMH)) focus on the loose interval propagation (IBP/Box), while intuitively, tighter relaxations (i.e., the ones that more tightly overapproximate the non-linearities in the network) should lead to better results. 
 This was [already](https://arxiv.org/abs/1810.12715) [observed](https://www.ijcai.org/proceedings/2019/854) [in](https://openreview.net/forum?id=Skxuk1rFwB) [many](https://www.sri.inf.ethz.ch/publications/balunovic2020bridging) [prior](https://arxiv.org/abs/2104.00447) [works](https://openreview.net/forum?id=52weXyh2yh), which proposed several hypotheses. However, the paradox was never investigated in a principled way.
 
 We start by proposing a way to quantify tightness (see the paper for details), and thoroughly reproducing the paradox: Across a wide range of settings, tighter relaxations consistently lead to lower certified robustness (in %) than the loose IBP relaxation. An example is shown in the following table, grouping equivalent methods from prior work (below we will refer to each group using the name in bold):
 
-<style>
-    .good {
-        background-color: #aaffaa;
-        padding: 1px;
-        width: 40px;
-        display: inline-block;
-    }
-    .bad {
-        background-color: #ffaaaa;
-        padding: 1px;
-        width: 40px;
-        display: inline-block;
-    }
-</style>
 
 | Relaxation | Tightness | Certified (%) 
 |-------------|:-------:|:----------: 
