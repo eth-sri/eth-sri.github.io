@@ -86,7 +86,6 @@
     label: BRIDGE
     title: 'BRIDGE: Robustness as Dynamic Generalization without Parameter Updates'
     status: Accepted at ICLR 2027
-    note: 'How our automated check detected these curves without fitting a spline first: it applies a second-difference (high-pass) filter to every extracted curve, cancelling any smooth trend and leaving only the point-to-point noise, which is then matched against common seeded random number streams.'
     body:
     - '#37930 (BRIDGE) distills a robust-RL adversarial curriculum into ADAPT, an in-context RL transformer that adapts to unseen tasks and disturbances without parameter updates.'
     - 'We look at the online-adaptation curves on held-out tasks: Fig. 3b and Fig. 4c-d (p. 8).'
