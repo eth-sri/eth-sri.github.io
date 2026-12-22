@@ -86,6 +86,7 @@
     label: BRIDGE
     title: 'BRIDGE: Robustness as Dynamic Generalization without Parameter Updates'
     status: Accepted at ICLR 2027
+    note: After our publication, the authors have reached out to us and the program chair to apologize and withdraw their submission. They claim that AI was used to generate placeholder data that was not replaced later. 
     body:
     - '#37930 (BRIDGE) distills a robust-RL adversarial curriculum into ADAPT, an in-context RL transformer that adapts to unseen tasks and disturbances without parameter updates.'
     - 'We look at the online-adaptation curves on held-out tasks: Fig. 3b and Fig. 4c-d (p. 8).'
@@ -132,6 +133,7 @@
     label: Task-State Agents
     title: Learning Task-State Abstractions for Long-Horizon Database Agents
     status: Accepted at ICLR 2027
+    note: After our publication, the authors have reached out to us and the program chair to apologize and withdraw their submission. They claim that AI silently replaced their experimental results with the random data. 
     body:
     - '#15879 TSADB gives a database agent a learned task state and trains a small PPO [@schulman2017proximal] policy that picks tools, while a frozen GPT-5 [@openai2025gpt] writes the tool arguments.'
     - We look at Fig. 2 (Spider 2.0-Lite [@lei2025spider] accuracy during training) and Fig. 9 left (reward components during training).
