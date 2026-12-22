@@ -1,6 +1,6 @@
 {% comment %}
   Citation block for blog posts, built from the front matter
-  (blogpost-authors, title, date, url; original_url/original_name if set).
+  (blogpost-authors, title, date, url).
   Precedence: `citation:` front matter (BibTeX string) > BibTeX of the publication
   `citation-ref` (cite a paper without linking it as the post's paper) > BibTeX of the
   publication `pub-ref` > generated entry.
@@ -17,12 +17,11 @@
 {%- assign cite_year = page.date | date: '%Y' -%}
 {%- assign cite_key = cite_first_last | append: cite_year | append: cite_first_word -%}
 {%- assign cite_title = page.title | replace: '&', '\&' | replace: '%', '\%' -%}
-{%- assign cite_url = page.original_url | default: page.url | absolute_url -%}
-{%- assign cite_venue = page.original_name | default: 'SRI Lab Blog' -%}
+{%- assign cite_url = page.url | absolute_url -%}
 {%- assign lb = '{' -%}
 {%- assign rb = '}' -%}
 {%- capture cite_bibtex -%}
-@misc{{ lb }}{{ cite_key }}, title={{ lb }}{{ cite_title }}{{ rb }}, author={{ lb }}{{ cite_bib_authors | join: ' and ' }}{{ rb }}, year={{ lb }}{{ cite_year }}{{ rb }}, howpublished={{ lb }}{{ cite_venue }}{{ rb }}, url={{ lb }}{{ cite_url }}{{ rb }}}
+@misc{{ lb }}{{ cite_key }}, title={{ lb }}{{ cite_title }}{{ rb }}, author={{ lb }}{{ cite_bib_authors | join: ' and ' }}{{ rb }}, year={{ lb }}{{ cite_year }}{{ rb }}, howpublished={{ lb }}SRI Lab Blog{{ rb }}, url={{ lb }}{{ cite_url }}{{ rb }}}
 {%- endcapture -%}
 {%- assign cite_pub = site.publications | where: "ref", page.pub-ref | first -%}
 {%- assign cite_ref_pub = site.publications | where: "ref", page.citation-ref | first -%}
