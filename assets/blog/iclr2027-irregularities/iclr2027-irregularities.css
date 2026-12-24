@@ -60,6 +60,12 @@ h2.category-heading {
   color: #344054;
   border: 1px solid #d0d5dd;
 }
+.status-withdrawn-post {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  cursor: help;
+}
 .case-figure {
   margin: 14px 0 18px 0;
   text-align: center;
@@ -207,18 +213,32 @@ hr.case-sep {
   border-color: #b42318;
   color: #fff;
 }
-/* Representative case of each type (accepted papers stay red) */
-.case-nav button.representative:not(.accepted) {
+/* Representative case of each type (accepted papers stay red, post-pub withdrawals stay yellow) */
+.case-nav button.representative:not(.accepted):not(.withdrawn-post) {
   background: #e6f4ea;
   border-color: #9fd3ae;
   color: #1a7f37;
 }
-.case-nav button.representative:not(.accepted):hover {
+.case-nav button.representative:not(.accepted):not(.withdrawn-post):hover {
   border-color: #1a7f37;
 }
-.case-nav button.representative.active:not(.accepted) {
+.case-nav button.representative.active:not(.accepted):not(.withdrawn-post) {
   background: #1a7f37;
   border-color: #1a7f37;
+  color: #fff;
+}
+/* Papers withdrawn after our publication */
+.case-nav button.withdrawn-post {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.case-nav button.withdrawn-post:hover {
+  border-color: #b45309;
+}
+.case-nav button.withdrawn-post.active {
+  background: #d97706;
+  border-color: #d97706;
   color: #fff;
 }
 /* Dropdown for non-accepted, non-representative cases */

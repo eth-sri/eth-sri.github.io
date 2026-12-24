@@ -1,6 +1,6 @@
 # Cases shown in _blogposts/iclr2027-irregularities.md (rendered by _includes/iclr2027-irregularities/cases.html).
 #
-# Per case: id (OpenReview forum id), number, label (short name for the buttons), title, status,
+# Per case: id (OpenReview forum id), number, label (short name for the buttons), title, status (use 'Withdrawn*' if withdrawn after our publication),
 # representative (optional, shown first), related (optional, sibling submissions), note (optional, Markdown),
 # body.
 # body items are Markdown paragraphs or figures ({figure: file in assets/blog/iclr2027-irregularities/<id>/, alt}).
@@ -85,7 +85,7 @@
     number: 37930
     label: BRIDGE
     title: 'BRIDGE: Robustness as Dynamic Generalization without Parameter Updates'
-    status: Accepted at ICLR 2027
+    status: Withdrawn*
     note: After our publication, the authors have reached out to us and the program chair to apologize and withdraw their submission. They claim that AI was used to generate placeholder data that was not replaced later. 
     body:
     - '#37930 (BRIDGE) distills a robust-RL adversarial curriculum into ADAPT, an in-context RL transformer that adapts to unseen tasks and disturbances without parameter updates.'
@@ -132,7 +132,7 @@
     number: 15879
     label: Task-State Agents
     title: Learning Task-State Abstractions for Long-Horizon Database Agents
-    status: Accepted at ICLR 2027
+    status: Withdrawn*
     note: After our publication, the authors have reached out to us and the program chair to apologize and withdraw their submission. They claim that AI silently replaced their experimental results with the random data. 
     body:
     - '#15879 TSADB gives a database agent a learned task state and trains a small PPO [@schulman2017proximal] policy that picks tools, while a frozen GPT-5 [@openai2025gpt] writes the tool arguments.'
@@ -783,7 +783,7 @@
     number: 24067
     label: GEAR
     title: 'GEAR: Generative Efficient Gap Amplification for Goal-Conditioned Reinforcement Learning'
-    status: Accepted at ICLR 2027
+    status: Withdrawn*
     representative: true
     note: After our publication, the first author withdrew the paper and published a [statement](https://anonymous.4open.science/r/Withdraw_Gear-C766/) with the actual results.
     body:
@@ -1142,7 +1142,7 @@
     number: 16081
     label: RAFA
     title: 'RAFA: Reward-Aligned Flow Tuning for Antibody and Nanobody Design'
-    status: Withdrawn
+    status: Withdrawn*
     related:
     - id: A2g2PMJBk1
       number: 16014

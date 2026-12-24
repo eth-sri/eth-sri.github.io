@@ -57,15 +57,17 @@ document.addEventListener("DOMContentLoaded", function () {
     papers.innerHTML = "";
     var others = [];
     casesOf(group).forEach(function (c) {
-      if (!c.hasAttribute("data-accepted") && !c.hasAttribute("data-representative")) {
+      if (!c.hasAttribute("data-accepted") && !c.hasAttribute("data-withdrawn-post") && !c.hasAttribute("data-representative")) {
         others.push(c);
         return;
       }
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = c.getAttribute("data-label");
-      b.title = c.querySelector("h3, h4").textContent.replace(/#$/, "").trim();
+      var isWithdrawnPost = c.hasAttribute("data-withdrawn-post");
+      b.textContent = c.getAttribute("data-label") + (isWithdrawnPost ? "*" : "");
+      b.title = isWithdrawnPost ? "Withdrawn after our publication" : c.querySelector("h3, h4").textContent.replace(/#$/, "").trim();
       if (c.hasAttribute("data-accepted")) b.classList.add("accepted");
+      if (isWithdrawnPost) b.classList.add("withdrawn-post");
       if (c.hasAttribute("data-representative")) b.classList.add("representative");
       if (c === caseEl) b.classList.add("active");
       b.addEventListener("click", function () { select(c, true); });
@@ -187,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cell(tr, String(r[6]));
       cell(tr, "#" + r[0]);
       cell(tr, '<a href="https://openreview.net/forum?id=' + r[1] + '" target="_blank" rel="noopener">' + esc(r[2]) + "</a>");
-      cell(tr, r[3]);
+      cell(tr, r[3] === "Withdrawn*" ? '<span class="status-badge status-withdrawn-post" title="Withdrawn after our publication">Withdrawn*</span>' : esc(r[3]));
       cell(tr, r[4] ? '<a href="#case-' + r[4] + '">See case</a>' : r[5] ? '<span class="sub-finding">' + esc(r[5]) + "</span>" : '<span class="sub-none">None</span>');
       body.appendChild(tr);
     });
