@@ -11,7 +11,7 @@ usemathjax: false
 tweet-id: https://x.com/nielstron/status/2134635201498378418
 tldr: "We found significant numerical irregularities in 65 ICLR submissions, 12 of which are accepted. In 35 of them, randomly generated numbers are passed off as plotted results. 
 Concerningly, such figures have become much more common since 2026, which we believe is caused by the growing use of LLMs during manuscript creation."
-tldr-note: "As of December 27, 2026, 8 submissions have been withdrawn after our reporting."
+tldr-note: "As of December 27, 2026, 14 submissions have been withdrawn after our reporting."
 excerpt: "We found significant numerical irregularities in 65 ICLR submissions, 12 of which are accepted. In 35 of them, randomly generated numbers are passed off as plotted results."
 extracss:
   - /assets/blog/iclr2027-irregularities/iclr2027-irregularities.css
