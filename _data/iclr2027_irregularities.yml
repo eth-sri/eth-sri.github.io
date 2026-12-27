@@ -17,7 +17,7 @@
     title: 'Agent-Reflex: Teaching Language Agents to Act Reflectively'
     status: Accepted at ICLR 2027
     representative: true
-    note: After our publication, the first author posted a [public apology](https://github.com/RUC-NLPIR/Agent-Reflex/issues/9) stating that Figure 4(b) was an AI-generated placeholder left by mistake. They also uploaded a [correction bundle](https://github.com/RUC-NLPIR/Agent-Reflex/blob/main/experiment_results_bundle.zip) with redacted single-run training logs for four of the six displayed methods, with ORPO having the lowest overall training reward (69% vs. 71%). They retract the comparative claims from Figure 4(b). An independent [audit](https://x.com/sheriyuo/status/2134950409735479390) also reported further irregularities in the authors' other papers and in Figure 5 of the arXiv preprint.
+    note: After our publication, the first author posted a [public apology](https://github.com/RUC-NLPIR/Agent-Reflex/issues/9) stating that Figure 4(b) was an AI-generated placeholder. They also uploaded a [correction bundle](https://github.com/RUC-NLPIR/Agent-Reflex/blob/main/experiment_results_bundle.zip) with redacted single-run training logs for four of the six displayed methods, with ORPO having the lowest overall training reward (69% vs. 71%). They retract the comparative claims from Figure 4(b). An independent [audit](https://x.com/sheriyuo/status/2134950409735479390) also reported further irregularities in the authors' other papers and in Figure 5 of the arXiv preprint.
     body:
     - '#16789 (Agent-Reflex) proposes a 3-stage training pipeline (RSD, ReSFT, ORPO) to teach LLM agents to recover from noisy tool feedback.'
     - 'Figure 4(b) (p. 9) shows RL training reward curves for ORPO and five policy-optimization baselines, each trained for 100 steps on Qwen3-8B [@yang2025qwen3]: 3 seed runs (faint) plus a bold mean each. 24 curves in total.'
@@ -66,6 +66,7 @@
     label: AIS-Bench
     title: 'AIS-Bench: An AI Scientist Benchmark for Autonomous Scientific Discovery'
     status: Accepted at ICLR 2027
+    note: After our publication, the first author reached out to us to apologize and has asked the program chairs to withdraw the paper. They state that Figure 3 contained random placeholder values used while designing the figure.
     body:
     - AIS-Bench (#39831, ICLR 2027) scores AI-scientist agents on idea reconstruction, code and reporting.
     - Sec. 4.3 / Fig. 3 (p. 8) plots structural alignment against novelty for two idea systems, ResearchAgent [@baek2025researchagent] (blue) and AI-Researcher [@tang2025ai] (red).
@@ -86,7 +87,7 @@
     label: BRIDGE
     title: 'BRIDGE: Robustness as Dynamic Generalization without Parameter Updates'
     status: Withdrawn*
-    note: After our publication, the authors have reached out to us and the program chair to apologize and withdraw their submission. They claim that AI was used to generate placeholder data that was not replaced later. 
+    note: After our publication, the authors have reached out to us and the program chair to apologize and withdraw their submission. They claim that AI was used to generate placeholder data. 
     body:
     - '#37930 (BRIDGE) distills a robust-RL adversarial curriculum into ADAPT, an in-context RL transformer that adapts to unseen tasks and disturbances without parameter updates.'
     - 'We look at the online-adaptation curves on held-out tasks: Fig. 3b and Fig. 4c-d (p. 8).'

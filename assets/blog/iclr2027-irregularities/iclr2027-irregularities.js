@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
   var q = document.getElementById("sub-q"), info = document.getElementById("sub-info"), body = document.getElementById("sub-body");
   var wrap = document.getElementById("sub-wrap"), clr = document.getElementById("sub-clear");
-  var rows = null, n2027 = 0, nPre = 0, MAX = 300;
+  var rows = null, notes = {}, n2027 = 0, nPre = 0, MAX = 300;
   function cell(tr, html) { var td = document.createElement("td"); td.innerHTML = html; tr.appendChild(td); return td; }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function render() {
@@ -192,11 +192,19 @@ document.addEventListener("DOMContentLoaded", function () {
       cell(tr, r[3] === "Withdrawn*" ? '<span class="status-badge status-withdrawn-post" title="Withdrawn after our publication">Withdrawn*</span>' : esc(r[3]));
       cell(tr, r[4] ? '<a href="#case-' + r[4] + '">See case</a>' : r[5] ? '<span class="sub-finding">' + esc(r[5]) + "</span>" : '<span class="sub-none">None</span>');
       body.appendChild(tr);
+      if (notes[r[1]]) {  // optional note (trusted HTML from the JSON), shown as a row below the paper
+        tr.classList.add("has-note");
+        var nr = document.createElement("tr");
+        nr.className = "sub-note-row" + (r[4] ? " has-case" : "");
+        cell(nr, ""); cell(nr, "");
+        cell(nr, '<span class="sub-note-label">Note</span> ' + notes[r[1]]).colSpan = 3;
+        body.appendChild(nr);
+      }
     });
     info.textContent = hits.length === 0 ? "No submission matches." : (hits.length > MAX ? "Showing " + MAX + " of " : "") + hits.length + " matching submission" + (hits.length === 1 ? "" : "s") + ".";
   }
   fetch("/assets/blog/iclr2027-irregularities/iclr2027-submissions.json").then(function (r) { return r.json(); }).then(function (d) {
-    rows = d.rows;
+    rows = d.rows; notes = d.notes || {};
     n2027 = rows.filter(function (r) { return r[6] === 2027; }).length;
     nPre = rows.length - n2027;
     render();
