@@ -890,6 +890,7 @@
     label: HaLA
     title: 'HaLA: Householder-adapted Linear Attention for Vision Transformers'
     status: Rejected
+    note: After our publication, the authors reached out to us. They state that the lower RAVLT values come from their own re-training of RAVLT, which was not disclosed in the paper, and acknowledge the omitted RAVLT-S comparisons and the errors in the MPViT-XS and RAVLT-L rows.
     body:
     - '#5626 (HaLA) proposes a coordinate-free linear attention mechanism built on RAVLT''s [@fan2025breaking] exact vision backbone, swapping only the feature map (A.9.1).'
     - HaLA's ImageNet [@deng2009imagenet], COCO [@lin2014microsoft], and ADE20K [@zhou2017scene] tables show RAVLT baseline numbers, which we compare to RAVLT's published paper.
